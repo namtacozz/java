@@ -3677,9 +3677,7 @@
       </div>
       <div class="cal-topbar-actions">
         <span class="cal-today-pill" id="cal-today-badge">Hôm nay: --/--/----</span>
-        <a class="cal-link-pill" id="cal-onedrive-link" href="https://onedrive.live.com/?id=%2Fpersonal%2Febc77c38d8c9e57d%2FDocuments%2FIT%20major%20%28Specialties%20%2D%20Business%20cooperation%29&listurl=%2Fpersonal%2Febc77c38d8c9e57d%2FDocuments&ithint=folder&migratedtospo=true&redeem=aHR0cHM6Ly8xZHJ2Lm1zL2YvYy9lYmM3N2MzOGQ4YzllNTdkL0VpVWs0aXdZa1laRmxKdXIzdmZMY0p3QnE1dHVidTQwV09yTXpSem4ybUdxSXc&ga=1" target="_blank" rel="noopener noreferrer">
-          Kho Tài Liệu OneDrive ↗
-        </a>
+
         <button type="button" class="btn-utility-toggle is-active" id="btn-cal-vfx-toggle" title="Bật/Tắt hiệu ứng Anime" aria-label="Bật/Tắt hiệu ứng Anime" style="width:38px;height:38px;min-width:38px;min-height:38px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
@@ -6456,6 +6454,1048 @@
     "correctAnswers": [
       "A"
     ]
+  },
+  {
+    "chapter": "Java Cuối kỳ — Luồng I/O & File",
+    "chapterTag": "Java CK — I/O & File",
+    "title": "Câu 75: Những phương thức nào sau đây thuộc lớp InputStreamReader? (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "read()"
+      },
+      {
+        "label": "B",
+        "text": "write()"
+      },
+      {
+        "label": "C",
+        "text": "getBuffer()"
+      },
+      {
+        "label": "D",
+        "text": "getString()"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "InputStreamReader là một lớp dùng để chuyển đổi byte stream thành character stream (thường dùng với System.in hoặc đọc dữ liệu từ file nhị phân sang ký tự). Các phương thức thường dùng trong InputStreamReader: int read() – Đọc 1 ký tự từ luồng đầu vào, trả về mã Unicode (hoặc -1 nếu hết luồng). int read(char[] cbuf, int offset, int length) – Đọc một mảng ký tự. void close() – Đóng luồng và giải phóng tài nguyên. Phân tích từng lựa chọn: read() → ✅ ĐÚNG → read() là phương thức có trong InputStreamReader, dùng để đọc",
+    "proofImage": null,
+    "id": 75,
+    "originalId": 75,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Collections & Generics",
+    "chapterTag": "Java CK — Collections",
+    "title": "Câu 76: Khi một mục trong List được double click, hoặc phím Enter trong trường văn bản được gõ, sự kiện nào diễn ra",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "ItemEvent"
+      },
+      {
+        "label": "B",
+        "text": "TextEvent"
+      },
+      {
+        "label": "C",
+        "text": "ActionEvent"
+      },
+      {
+        "label": "D",
+        "text": "AdjustmentEvent"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "❌ ItemEvent — SAI Xảy ra khi trạng thái của một mục được chọn/thay đổi, thường dùng với: Checkbox Choice (combo box) List (khi chọn, không phải double click) checkbox.addItemListener(e -> { ... }); // Dùng cho chọn/bỏ chọn ❌ TextEvent — SAI Dùng để bắt sự thay đổi nội dung của văn bản (text) trong TextArea, TextField Không liên quan đến phím Enter hay click. ✅ ActionEvent — ĐÚNG Xảy ra khi có một hành động cụ thể từ người dùng: Click nút (Button)",
+    "proofImage": null,
+    "id": 76,
+    "originalId": 76,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Đa luồng (Multithreading)",
+    "chapterTag": "Java CK — Đa luồng",
+    "title": "Câu 77: Nếu một luồng bị chặn lại bởi lời gọi hàm suspend(), muốn thực hiện thì trước đó phải gọi hàm",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "notify()"
+      },
+      {
+        "label": "B",
+        "text": "notifyAll()"
+      },
+      {
+        "label": "C",
+        "text": "resume()"
+      },
+      {
+        "label": "D",
+        "text": "wake()"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "suspend() là gì? suspend() là một phương thức cũ trong Java (Thread class), dùng để tạm dừng (pause) một luồng đang chạy. Tuy nhiên, nó đã bị deprecated (không khuyến khích dùng) từ Java 1.2 vì có thể gây deadlock. Phân tích từng đáp án: notify() → ❌ SAI Dùng trong kỹ thuật đồng bộ hóa với wait(), chứ không phải với suspend(). Chỉ đánh thức một luồng đang chờ trong wait(). notifyAll() → ❌ SAI Giống notify(), nhưng đánh thức tất cả các luồng đang chờ trong wait(). Vẫn không dùng để tiếp tục luồng bị suspend. resume(",
+    "proofImage": null,
+    "id": 77,
+    "originalId": 77,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 78: Mức ưu tiên của các luồng có thể nhận giá trị tối đa là bao nhiêu",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "1"
+      },
+      {
+        "label": "B",
+        "text": "5"
+      },
+      {
+        "label": "C",
+        "text": "10"
+      },
+      {
+        "label": "D",
+        "text": "Bao nhiêu cũng được"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Luồng:",
+    "proofImage": null,
+    "id": 78,
+    "originalId": 78,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Đa luồng (Multithreading)",
+    "chapterTag": "Java CK — Đa luồng",
+    "title": "Câu 79: Kết quả của đoạn code sau là gì?",
+    "code": "public class TestThreadTwice1 extends Thread {\npublic void run() {\nSystem.out.println(\"running...\");\n}\npublic static void main(String args[]) {\nTestThreadTwice1 t1 = new TestThreadTwice1();\nt1.start();\nt1.start();\n}\n}",
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "running..."
+      },
+      {
+        "label": "B",
+        "text": "running... running..."
+      },
+      {
+        "label": "C",
+        "text": "Exception in thread \"main\" java.lang.IllegalThreadStateException"
+      },
+      {
+        "label": "D",
+        "text": "infinite running..."
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Phân tích: start() là phương thức dùng để bắt đầu một luồng mới trong Java. Một luồng chỉ được khởi động một lần duy nhất bằng start(). Nếu gọi start() lần thứ hai trên cùng một đối tượng Thread, sẽ gây ra lỗi: Exception in thread \"main\" java.lang.IllegalThreadStateException Code: Dòng t1.start(); đầu tiên sẽ bắt đầu luồng và in \"running...\". Dòng t1.start(); lần thứ hai sẽ gây ra ngoại lệ vì bạn không thể khởi động lại một luồng đã chạy xong hoặc đang chạy. Phân tích từng lựa chọn: \"running...\" → Sai: chỉ đúng nếu",
+    "proofImage": null,
+    "id": 79,
+    "originalId": 79,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 80: a[] chỉ là tên biến tham số, không bắt buộc phải là args",
+    "code": "JVM chỉ kiểm tra kiểu dữ liệu là String[], không quan tâm tên tham số\nYou want to find out the value of the last element of an array. You write the following code. What will happen when you compile and run it?\npublic class MyAr {\npublic static void main(String argv[]) {\nint[] i = new int[5];\nSystem.out.println(i[5]);\n}\n}",
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "An error at compile time"
+      },
+      {
+        "label": "B",
+        "text": "An error at run time"
+      },
+      {
+        "label": "C",
+        "text": "The value 0 will be output"
+      },
+      {
+        "label": "D",
+        "text": "The string \"null\" will be output"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Code: public class MyAr { public static void main(String argv[]) { // Tạo mảng gồm 5 phần tử kiểu int: // Chỉ số (index) hợp lệ: 0 đến 4 int[] i = new int[5]; // Thử truy cập phần tử ở chỉ số 5 (i[5]) // ⚠️ Nhưng chỉ số 5 là **ngoài phạm vi mảng** System.out.println(i[5]); // → Gây lỗi lúc chạy chương trình } } Phân tích từng lựa chọn:",
+    "proofImage": null,
+    "id": 80,
+    "originalId": 80,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 81: Chọn các hàm constructor của label (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "Label()"
+      },
+      {
+        "label": "B",
+        "text": "Label(String labeltext)"
+      },
+      {
+        "label": "C",
+        "text": "Label(int column)"
+      },
+      {
+        "label": "D",
+        "text": "Label(int vgap, int hgap)"
+      },
+      {
+        "label": "E",
+        "text": "Label(String labeltext, int alignment)"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 81,
+    "originalId": 81,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Ngoại lệ (Exception)",
+    "chapterTag": "Java CK — Exception",
+    "title": "Câu 82: Tạo Label có văn bản và thiết lập kiểu căn lề (alignment)\nCác giá trị alignment có thể là:\nLabel.LEFT\nLabel.CENTER\nLabel.RIGHT\nUnhandled unchecked exceptions:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Terminate the application"
+      },
+      {
+        "label": "B",
+        "text": "Are ignored at runtime"
+      },
+      {
+        "label": "C",
+        "text": "Cause the program to not compile"
+      },
+      {
+        "label": "D",
+        "text": "Are handled automatically by the JVM"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Exception trong Java là gì? Exception là lỗi xảy ra trong quá trình chạy chương trình (runtime). Java chia exceptions thành 2 loại lớn: Loại Tên gọi Bắt buộc xử lý? Checked Exception Kiểm tra tại compile-time Bắt buộc dùng try-catch hoặc throws Unchecked Exception Kiểm tra tại runtime (thời gian chạy) Không bắt buộc xử lý Giới thiệu về Unchecked exceptions:",
+    "proofImage": null,
+    "id": 82,
+    "originalId": 82,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 83: JVM không tự xử lý lỗi để tiếp tục chương trình. Nó chỉ:",
+    "code": "hiển thị lỗi\nkết thúc chương trình\nCác constructor của FlowLayout (nhiều đáp án)",
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "FlowLayout exLayout = new FlowLayout(FlowLayout.RIGHT);"
+      },
+      {
+        "label": "B",
+        "text": "FlowLayout mylayout = new Layout(new FlowLayout());"
+      },
+      {
+        "label": "C",
+        "text": "FlowLayout mylayout = new FlowLayout();"
+      },
+      {
+        "label": "D",
+        "text": "FlowLayout mylayout = new FlowLayout(new FlowLayout.RIGHT());"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 83,
+    "originalId": 83,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 84: Các hàm constructor của GridLayout (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "GridLayout()"
+      },
+      {
+        "label": "B",
+        "text": "GridLayout(int rows, int columns)"
+      },
+      {
+        "label": "C",
+        "text": "GridLayout(int rows, int columns, int index)"
+      },
+      {
+        "label": "D",
+        "text": "GridLayout(int rows, int columns, int hoiongap, int verticalgap)"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 84,
+    "originalId": 84,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Swing & JDBC",
+    "chapterTag": "Java CK — Swing & JDBC",
+    "title": "Câu 85: Trong Java, biến cục bộ (local variables) phải được gán giá trị trước khi sử dụng",
+    "code": "Java không tự gán giá trị mặc định (như 0) cho biến cục bộ\nViệc sử dụng i trước khi gán (System.out.print(\"i=\" + i);) là lỗi biên dịch\nBorderLayout có tất cả bao nhiêu vùng ?",
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "4"
+      },
+      {
+        "label": "B",
+        "text": "5"
+      },
+      {
+        "label": "C",
+        "text": "6"
+      },
+      {
+        "label": "D",
+        "text": "3"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "BorderLayout là bộ quản lý bố cục (layout manager) thuộc java.awt. Nó chia vùng chứa thành 5 vùng (regions) chính. CENTER là vùng lớn nhất, và bắt buộc phải có nếu muốn layout hợp lý. Mỗi vùng chỉ chứa 1 component duy nhất. Nếu không đặt component vào một vùng nào đó → vùng đó sẽ bỏ trống.",
+    "proofImage": null,
+    "id": 85,
+    "originalId": 85,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Luồng I/O & File",
+    "chapterTag": "Java CK — I/O & File",
+    "title": "Câu 86: Chọn constructors phù hợp cho lớp BufferInputStream (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "BufferInputStream(FileInputStream in, int size)"
+      },
+      {
+        "label": "B",
+        "text": "BufferInputStream(FileInputStream fin)"
+      },
+      {
+        "label": "C",
+        "text": "BufferInputStream(FileOutputStream fout)"
+      },
+      {
+        "label": "D",
+        "text": "BufferInputStream(RandomAccessFile raf)"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 86,
+    "originalId": 86,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Luồng I/O & File",
+    "chapterTag": "Java CK — I/O & File",
+    "title": "Câu 87: CharArrayWriter là lớp thuộc java.io",
+    "code": "Là một Writer dùng bộ đệm (buffer) để ghi dữ liệu ký tự vào một mảng char nội bộ\nGiống như StringWriter, nhưng dễ dàng chuyển dữ liệu thành char[] hoặc String\nCác phương thức quan trọng của CharArrayWriter:\nBorderLayout có các vùng nào",
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "NORTH, EAST, SOUTH, WEST, CENTER"
+      },
+      {
+        "label": "B",
+        "text": "NORTH, EAST, SOUTH, WEST, MIDDLE"
+      },
+      {
+        "label": "C",
+        "text": "UPPER, BOTTOM, MIDDLE, LEFT, RIGHT"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "BorderLayout là trình quản lý bố cục (layout manager) trong Java AWT (thuộc java.awt package). Nó chia container (khung giao diện) thành 5 vùng (regions) chính: Các đáp án sai: NORTH, EAST, SOUTH, WEST, MIDDLE + MIDDLE ❌ không tồn tại trong BorderLayout UPPER, BOTTOM, MIDDLE, LEFT, RIGHT + ❌ Không phải tên hằng số trong Java AWT + UPPER, BOTTOM, MIDDLE → không hợp lệ",
+    "proofImage": null,
+    "id": 87,
+    "originalId": 87,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 88: Các hàm tạo lập để sắp hàng các thành phần giao diện của lớp FlowLayout (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "FlowLayout()"
+      },
+      {
+        "label": "B",
+        "text": "FlowLayout(int aligment, int position, int index)"
+      },
+      {
+        "label": "C",
+        "text": "FlowLayout(int aligment)"
+      },
+      {
+        "label": "D",
+        "text": "FlowLayout(int aligment, int horizongap, int verticalgap)"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 88,
+    "originalId": 88,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Collections & Generics",
+    "chapterTag": "Java CK — Collections",
+    "title": "Câu 89: Layout mặc định của panel là gì ?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Border Layout"
+      },
+      {
+        "label": "B",
+        "text": "Card Layout"
+      },
+      {
+        "label": "C",
+        "text": "FlowLayout"
+      },
+      {
+        "label": "D",
+        "text": "Grid Layout"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Panel là gì? Panel là container cơ bản trong Java AWT, dùng để chứa các thành phần giao diện khác như: Button, TextField, Label, v.v. Khi tạo Panel, nếu không set layout, Java sẽ tự động dùng FlowLayout: Là layout xếp các component theo dòng, từ trái sang phải Khi không đủ chỗ trên một dòng → xuống dòng mới Căn giữa theo mặc định Phân tích các đáp án khác: Tên biến nào sau đây hợp lệ ? case Tất cả đều sai 1MyNumber Int char",
+    "proofImage": null,
+    "id": 89,
+    "originalId": 89,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Luồng I/O & File",
+    "chapterTag": "Java CK — I/O & File",
+    "title": "Câu 90: Phương thức của lớp ByteArrayOutputStream? (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "reset( )"
+      },
+      {
+        "label": "B",
+        "text": "writeByte()"
+      },
+      {
+        "label": "C",
+        "text": "size( )"
+      },
+      {
+        "label": "D",
+        "text": "writeTo( )"
+      },
+      {
+        "label": "E",
+        "text": "getBytes()"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 90,
+    "originalId": 90,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Ngoại lệ (Exception)",
+    "chapterTag": "Java CK — Exception",
+    "title": "Câu 91: Lớp nào là lớp cơ sở cho mọi đối tượng lỗi",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "String"
+      },
+      {
+        "label": "B",
+        "text": "Error"
+      },
+      {
+        "label": "C",
+        "text": "Throwable"
+      },
+      {
+        "label": "D",
+        "text": "Exception"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "String – ❌ Sai String là lớp đại diện cho chuỗi ký tự trong Java. Nó không liên quan gì đến hệ thống lỗi (exception handling). Không thể ném (throw) hay bắt (catch) một String Error – ❌ Sai Error là một lớp con của Throwable. Nó đại diện cho những lỗi nghiêm trọng xảy ra tại runtime (ví dụ: lỗi bộ nhớ, lỗi JVM). Bạn không nên bắt (catch) Error trong hầu hết các trường hợp. Tuy là lớp dùng cho lỗi, nhưng không phải lớp cơ sở. Nó chỉ là một nhánh con của Throwable. Throwable – ✅ Đúng Đây là lớp cha trực tiếp của toàn",
+    "proofImage": null,
+    "id": 91,
+    "originalId": 91,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Đa luồng (Multithreading)",
+    "chapterTag": "Java CK — Đa luồng",
+    "title": "Câu 92: _____ là vùng nhớ chia sẻ giữa các Thread, hàm ______ được gọi mỗi lần trước khi đối tượng được thu gom rác.",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "stack, finalize()"
+      },
+      {
+        "label": "B",
+        "text": "heap, finalize()"
+      },
+      {
+        "label": "C",
+        "text": "heap, dispose()"
+      },
+      {
+        "label": "D",
+        "text": "stack, close()"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "\" _____là vùng nhớ chia sẻ giữa các Thread\" Heap (bộ nhớ heap) là vùng nhớ được chia sẻ giữa nhiều thread trong Java. Đây là nơi các đối tượng (objects) được lưu trữ. Vì là vùng nhớ chung, nên các Thread có thể truy cập cùng một đối tượng, dẫn đến cần kiểm soát đồng bộ (synchronization). Ngược lại: Stack là vùng nhớ riêng biệt cho từng thread, dùng để lưu các biến cục bộ, lời gọi hàm. \"Hàm ______ được gọi mỗi lần trước khi đối tượng được thu gom rác.\"",
+    "proofImage": null,
+    "id": 92,
+    "originalId": 92,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 93: Câu nào là phương thức khởi tạo hợp lệ? (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "File(String path);"
+      },
+      {
+        "label": "B",
+        "text": "File(String path, String name);"
+      },
+      {
+        "label": "C",
+        "text": "RandomAccessFile(File)"
+      },
+      {
+        "label": "D",
+        "text": "File(RandomAccessFile name)"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 93,
+    "originalId": 93,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Ngoại lệ (Exception)",
+    "chapterTag": "Java CK — Exception",
+    "title": "Câu 94: Finally clause:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Are executed only after a try block executes with no exceptions"
+      },
+      {
+        "label": "B",
+        "text": "Are always executed after try and catch blocks"
+      },
+      {
+        "label": "C",
+        "text": "Are only executed if an exception is thrown but no matching catch clause is found"
+      },
+      {
+        "label": "D",
+        "text": "Are only executed if a catch clause is executed"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "finally trong Java: finally là một khối (clause) trong cấu trúc xử lý ngoại lệ (try-catch-finally) của Java, và có đặc điểm rất quan trọng: finally luôn được thực thi sau khi khối try và catch kết thúc – bất kể có ngoại lệ hay không, hoặc ngoại lệ có được bắt hay không. Cấu trúc tổng quát: try { // code có thể gây lỗi } catch (ExceptionType e) { // xử lý lỗi nếu có } finally { // luôn chạy, dùng để đóng tài nguyên, dọn dẹp, giải phóng bộ nhớ, v.v. } Phân tích từng lựa chọn: Are executed only after a try block execu",
+    "proofImage": null,
+    "id": 94,
+    "originalId": 94,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Luồng I/O & File",
+    "chapterTag": "Java CK — I/O & File",
+    "title": "Câu 95: Phương thức nào sau đây thuộc về lớp RandomAccessFile? (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "peek()"
+      },
+      {
+        "label": "B",
+        "text": "seek()"
+      },
+      {
+        "label": "C",
+        "text": "getFilePointer( )"
+      },
+      {
+        "label": "D",
+        "text": "find()"
+      },
+      {
+        "label": "E",
+        "text": "length()"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là B.",
+    "proofImage": null,
+    "id": 95,
+    "originalId": 95,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 96: Chọn tất cả các phương thức add() đúng của lớp Container (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "Component add(Component comp)"
+      },
+      {
+        "label": "B",
+        "text": "Component add(Component comp, int index)"
+      },
+      {
+        "label": "C",
+        "text": "Component add(Component comp, int rows, int cols)"
+      },
+      {
+        "label": "D",
+        "text": "Component add(Component comp, Object constraints)"
+      },
+      {
+        "label": "E",
+        "text": "Component add(Component comp, Object constraints, int count)"
+      },
+      {
+        "label": "F",
+        "text": "Component add(Component comp, Object constraints, int index)"
+      },
+      {
+        "label": "G",
+        "text": "Tất cả đều đúng"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 96,
+    "originalId": 96,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 97: Hãy chọn Các component của GUI (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "Containers"
+      },
+      {
+        "label": "B",
+        "text": "textfields"
+      },
+      {
+        "label": "C",
+        "text": "dropdownList"
+      },
+      {
+        "label": "D",
+        "text": "labels"
+      },
+      {
+        "label": "E",
+        "text": "textareas"
+      },
+      {
+        "label": "F",
+        "text": "dialog"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 97,
+    "originalId": 97,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 98: Lớp nào là lớp luồng I/O?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Lớp System.out."
+      },
+      {
+        "label": "B",
+        "text": "Lớp System.console"
+      },
+      {
+        "label": "C",
+        "text": "Lớp System.in."
+      },
+      {
+        "label": "D",
+        "text": "Lớp System.err."
+      },
+      {
+        "label": "E",
+        "text": "Lớp System.stream"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 98,
+    "originalId": 98,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Đa luồng (Multithreading)",
+    "chapterTag": "Java CK — Đa luồng",
+    "title": "Câu 99: Các constructor thường được sử dụng của lớp Thread",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Thread()"
+      },
+      {
+        "label": "B",
+        "text": "Thread(String name)"
+      },
+      {
+        "label": "C",
+        "text": "Thread(Runnable r)"
+      },
+      {
+        "label": "D",
+        "text": "Thread(Runnable r,String name)"
+      },
+      {
+        "label": "E",
+        "text": "Thread(String name, Runnable r)"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 99,
+    "originalId": 99,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 100: Các nguồn gây ra sự kiện của ItemEvent là (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "Button"
+      },
+      {
+        "label": "B",
+        "text": "List"
+      },
+      {
+        "label": "C",
+        "text": "TextField"
+      },
+      {
+        "label": "D",
+        "text": "Choice"
+      },
+      {
+        "label": "E",
+        "text": "CheckBox"
+      },
+      {
+        "label": "F",
+        "text": "CheckboxMenuItem"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là B.",
+    "proofImage": null,
+    "id": 100,
+    "originalId": 100,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
+    "chapterTag": "Java CK — OOP & Cú pháp",
+    "title": "Câu 101: Khi cần loại ra khỏi phần tử chứa một thành phần giao diện thì sử dụng các hàm  (nhiều đáp án)",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "void remove(int index)"
+      },
+      {
+        "label": "B",
+        "text": "void remove(Container cont, int index)"
+      },
+      {
+        "label": "C",
+        "text": "void remove(Component comp)"
+      },
+      {
+        "label": "D",
+        "text": "void removeAll()"
+      },
+      {
+        "label": "E",
+        "text": "void remove(Container cont, Component comp)"
+      },
+      {
+        "label": "F",
+        "text": "void remove(Container cont, Component comp, int index)"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Đáp án chính xác theo tài liệu ôn tập Java là A.",
+    "proofImage": null,
+    "id": 101,
+    "originalId": 101,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Luồng I/O & File",
+    "chapterTag": "Java CK — I/O & File",
+    "title": "Câu 102: Giả sử việc xử lý ngoại lệ đã được cài đặt. Câu nào sau đây sẽ tạo một đối tượng của lớp RandomAccessFile?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "RandomAccessFile ra=new RandomAccessFile(\"a.txt\",\"rw\");"
+      },
+      {
+        "label": "B",
+        "text": "RandomAccessFile ra=new RandomAccessFile(new DataInputStream());"
+      },
+      {
+        "label": "C",
+        "text": "RandomAccessFile ra=new RandomAccessFile(\"a.txt\");"
+      },
+      {
+        "label": "D",
+        "text": "RandomAccessFile ra=new RandomAccessFile(new File(\"a.txt\");"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "RandomAccessFile là gì? Là một lớp trong Java dùng để đọc và ghi dữ liệu vào file tại bất kỳ vị trí nào trong file (random access). Khác với FileReader, BufferedReader hay FileWriter, lớp này hỗ trợ cả đọc lẫn ghi và có thể nhảy đến bất kỳ byte nào trong file. Cú pháp khởi tạo hợp lệ: RandomAccessFile raf = new RandomAccessFile(\"tên_file\", \"chế_độ\"); tên_file: chuỗi tên file hoặc đối tượng File chế_độ: \"r\" (chỉ đọc) hoặc \"rw\" (đọc và ghi) Phân tích từng lựa chọn: RandomAccessFile ra = new RandomAccessFile(new DataI",
+    "proofImage": null,
+    "id": 102,
+    "originalId": 102,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": "Java Cuối kỳ — Swing & JDBC",
+    "chapterTag": "Java CK — Swing & JDBC",
+    "title": "Câu 103: Có bao nhiêu loại JDBC Driver",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "1"
+      },
+      {
+        "label": "B",
+        "text": "2"
+      },
+      {
+        "label": "C",
+        "text": "3"
+      },
+      {
+        "label": "D",
+        "text": "4"
+      },
+      {
+        "label": "E",
+        "text": "5"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Cho đoạn mã sau: int x = 11; do { x += 20; } while (x < 10); 1 10 11 0",
+    "proofImage": null,
+    "id": 103,
+    "originalId": 103,
+    "prompt": "Chọn một phương án đúng nhất:"
   }
 ];
 
@@ -9720,6 +10760,1232 @@
     ],
     "explanation": "Trong `System.IO`, nếu chỉ thực hiện một thao tác đơn lẻ thì nên dùng lớp tĩnh `File`. Tuy nhiên, khi cần thực hiện NHIỀU thao tác (multiple operations) trên cùng một file, sử dụng lớp thể hiện `FileInfo` sẽ nhanh và hiệu quả hơn rất nhiều vì việc kiểm tra quyền truy cập và bảo mật hệ thống tệp chỉ thực hiện một lần khi tạo đối tượng.",
     "proofImage": "images/proofs_net/net_proof_46.png"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 97: Choose the correct statement among the following?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "A property can be a static member whereas an indexer is always an instance member"
+      },
+      {
+        "label": "B",
+        "text": "All of the mentioned"
+      },
+      {
+        "label": "C",
+        "text": "A get accessor of a property corresponds to a method with no parameters whereas get accessor of an indexer corresponds to a method with the same formal parameters lists as the indexer"
+      },
+      {
+        "label": "D",
+        "text": "It is an error for indexer to declare a local variable with the same name as indexer parameters"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là B: All of the mentioned.",
+    "proofImage": null,
+    "id": 97,
+    "originalId": 97,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — C# OOP & Nâng cao",
+    "chapterTag": ".NET CK — C# OOP",
+    "title": "Câu 98: What application supports all standard Windows application User Interface elements?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "DLL Forms"
+      },
+      {
+        "label": "B",
+        "text": "Windows controllers"
+      },
+      {
+        "label": "C",
+        "text": "WinForms"
+      },
+      {
+        "label": "D",
+        "text": "Window boxes"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: WinForms.",
+    "proofImage": null,
+    "id": 98,
+    "originalId": 98,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — C# OOP & Nâng cao",
+    "chapterTag": ".NET CK — C# OOP",
+    "title": "Câu 99: Which of the following are possible values for the Checked property of a CheckBox control?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Checked / Unchecked"
+      },
+      {
+        "label": "B",
+        "text": "Checked / NotChecked"
+      },
+      {
+        "label": "C",
+        "text": "True / False"
+      },
+      {
+        "label": "D",
+        "text": "Indeterminate"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: True / False.",
+    "proofImage": null,
+    "id": 99,
+    "originalId": 99,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — C# OOP & Nâng cao",
+    "chapterTag": ".NET CK — C# OOP",
+    "title": "Câu 100: Choose the incorrect statement about the delegate?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Delegates are used to invoke methods that have the same signatures"
+      },
+      {
+        "label": "B",
+        "text": "Delegates are type safe"
+      },
+      {
+        "label": "C",
+        "text": "Delegates are of reference types"
+      },
+      {
+        "label": "D",
+        "text": "Delegate cannot use with event"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là D: Delegate cannot use with event.",
+    "proofImage": null,
+    "id": 100,
+    "originalId": 100,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 101: Operator used to free the memory when memory is allocated?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "new"
+      },
+      {
+        "label": "B",
+        "text": "delete"
+      },
+      {
+        "label": "C",
+        "text": "None of the mentioned"
+      },
+      {
+        "label": "D",
+        "text": "free"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là B: delete.",
+    "proofImage": null,
+    "id": 101,
+    "originalId": 101,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Windows Forms & UI",
+    "chapterTag": ".NET CK — WinForms",
+    "title": "Câu 102: Which of the following class provides information about an existing entity in a context?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "DbSet"
+      },
+      {
+        "label": "B",
+        "text": "DbContext"
+      },
+      {
+        "label": "C",
+        "text": "DbEntityEntry"
+      },
+      {
+        "label": "D",
+        "text": "DbInfo"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: DbEntityEntry.",
+    "proofImage": null,
+    "id": 102,
+    "originalId": 102,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 103: Which of the following is NOT TRUE about the Entity Framework?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "It automatically generates the classes from the model and updates these classes dynamically when the model is changed"
+      },
+      {
+        "label": "B",
+        "text": "It takes care of database connectivity"
+      },
+      {
+        "label": "C",
+        "text": "It does not provide any mechanism to track changes to the model’s objects"
+      },
+      {
+        "label": "D",
+        "text": "It provides query syntax for querying the model"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: It does not provide any mechanism to track changes to the model’s objects.",
+    "proofImage": null,
+    "id": 103,
+    "originalId": 103,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 104: What is the conversion a value type into a corresponding reference type by storing the variable in a System.Object called?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Wrapper"
+      },
+      {
+        "label": "B",
+        "text": "UnWrapper"
+      },
+      {
+        "label": "C",
+        "text": "Boxing"
+      },
+      {
+        "label": "D",
+        "text": "Unboxing"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: Boxing.",
+    "proofImage": null,
+    "id": 104,
+    "originalId": 104,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 105: Choose the correct one",
+    "code": "int[] numbers = { 5, 4, 11, 3, 9, 8, 6, 7, 2, 0 };  var nums = numbers.Skip(4);foreach (var n in nums){    Console.Write(n + \" \");}",
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "5 4 11 3 9 8"
+      },
+      {
+        "label": "B",
+        "text": "5 4 11 3"
+      },
+      {
+        "label": "C",
+        "text": "Another Answer"
+      },
+      {
+        "label": "D",
+        "text": "9 8 6 7 2 0"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là D: 9 8 6 7 2 0.",
+    "proofImage": null,
+    "id": 105,
+    "originalId": 105,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — C# OOP & Nâng cao",
+    "chapterTag": ".NET CK — C# OOP",
+    "title": "Câu 106: You are reviewing the code of a C# application that handles exceptions. Which of the following statements are correct about the way exception handling works in the .NET Framework?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "A try block must have at least a catch block or a finally block associated with it"
+      },
+      {
+        "label": "B",
+        "text": "A try block must have at least a catch block associated with it"
+      },
+      {
+        "label": "C",
+        "text": "A try block must have at least a finally block associated with it"
+      },
+      {
+        "label": "D",
+        "text": "A try block must have at least a catch block and a finally block associated with it"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là A: A try block must have at least a catch block or a finally block associated with it.",
+    "proofImage": null,
+    "id": 106,
+    "originalId": 106,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — ADO.NET & Dữ liệu",
+    "chapterTag": ".NET CK — ADO.NET",
+    "title": "Câu 107: Which of the following statements is correct about the C# code? (All necessary namespaces have already been used; a connection to the database has been established successfully through SqlConnection; the database already has a table Student with some data.)",
+    "code": "private static void GetListStudent(SqlConnection cnn){    string query = \"select * from Student\";    SqlCommand cmd = new SqlCommand(query, cnn);    SqlDataReader reader;    cnn.Open();    reader = cmd.ExecuteNonQuery();    while (reader.Read())    {        for (int i = 0; i < reader.FieldCount; ++i)        {            Console.Write(\"{0} = {1}\", reader.GetName(i).Trim(), reader.GetValue(i).ToString().Trim());        }        Console.WriteLine();    }    cnn.Close();}",
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "The code has a compile error"
+      },
+      {
+        "label": "B",
+        "text": "The code will throw an exception if it is excuted"
+      },
+      {
+        "label": "C",
+        "text": "The code will be executed successfully but nothing will be printed out"
+      },
+      {
+        "label": "D",
+        "text": "The code will be executed successfully and will print the content of the Student table"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là A: The code has a compile error.",
+    "proofImage": null,
+    "id": 107,
+    "originalId": 107,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 108: Which of the following statement is TRUE?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "EF cannot execute raw sql queries to the database"
+      },
+      {
+        "label": "B",
+        "text": "EF can track multiple entities with the same key value"
+      },
+      {
+        "label": "C",
+        "text": "EF builds and executes INSERT, UPDATE or DELETE commands based on the entity state of an entity"
+      },
+      {
+        "label": "D",
+        "text": "Database views, table-valued functions cannot be used with EF 6"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: EF builds and executes INSERT, UPDATE or DELETE commands based on the entity state of an entity.",
+    "proofImage": null,
+    "id": 108,
+    "originalId": 108,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — C# OOP & Nâng cao",
+    "chapterTag": ".NET CK — C# OOP",
+    "title": "Câu 109: The correct way to implement the property which reports the error “invalid index” if user attempts to cross bounds of the array for a student class with 5 integers.",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "class student{ int[] scores = new int[5] { 23, 42, 54, 11, 65 }; public int this[int index] { get { if (index < 5) return scores[index]; } }}"
+      },
+      {
+        "label": "B",
+        "text": "class student{ int[] scores = new int[5] { 23, 42, 54, 11, 65 }; public int this[int index] { set { if (index < 5) return scores[index]; else { Console.WriteLine(\"invalid index\"); return 0; } } }}"
+      },
+      {
+        "label": "C",
+        "text": "class student{ int[] scores = new int[5] { 23, 42, 54, 11, 65 }; public int this[int index] { get { if (index < 5) return scores[index]; else { System.Console.WriteLine(\"invalid index\"); return 0; } } set { if (index < 5) scores[index] = value; else System.Console.WriteLine(\"invalid index\"); } }}"
+      },
+      {
+        "label": "D",
+        "text": "None of the mentioned"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: class student{ int[] scores = new int[5] { 23, 42, 54, 11, 65 }; public int this[int index] { get { if (index < 5) return scores[index]; else { System.Console.WriteLine(\"invalid index\"); return 0; } } set { if (index < 5) scores[index] = value; else System.Console.WriteLine(\"invalid index\"); } }}.",
+    "proofImage": null,
+    "id": 109,
+    "originalId": 109,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Windows Forms & UI",
+    "chapterTag": ".NET CK — WinForms",
+    "title": "Câu 110: Which window is used to modify values for various solutions, project forms, and controls?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Solution Explorer window"
+      },
+      {
+        "label": "B",
+        "text": "Program.cs"
+      },
+      {
+        "label": "C",
+        "text": "Properties window"
+      },
+      {
+        "label": "D",
+        "text": "Windows Form Designer"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: Properties window.",
+    "proofImage": null,
+    "id": 110,
+    "originalId": 110,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — C# OOP & Nâng cao",
+    "chapterTag": ".NET CK — C# OOP",
+    "title": "Câu 111: Which of the following interactive event procedures are true?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Delegate – User – Event handling – Update GUI"
+      },
+      {
+        "label": "B",
+        "text": "User – Event object – Event handling – Update GUI"
+      },
+      {
+        "label": "C",
+        "text": "User – Event handling – Event object – Update GUI"
+      },
+      {
+        "label": "D",
+        "text": "Event object – Delegate – Event handling – User – Update GUI"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là B: User – Event object – Event handling – Update GUI.",
+    "proofImage": null,
+    "id": 111,
+    "originalId": 111,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — C# OOP & Nâng cao",
+    "chapterTag": ".NET CK — C# OOP",
+    "title": "Câu 112: Given class sample is inherited by class sample1. Which are the correct statements about construction of object of class sample?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "While creating the object firstly constructor of class sample1 will be called followed by constructor of class sample"
+      },
+      {
+        "label": "B",
+        "text": "The order of calling constructors depend on whether constructors in class sample and sample1 are private or public"
+      },
+      {
+        "label": "C",
+        "text": "While creating the object firstly the constructor of class sample will be called followed by constructor of class sample1"
+      },
+      {
+        "label": "D",
+        "text": "The constructor of only sample class will be called"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là A: While creating the object firstly constructor of class sample1 will be called followed by constructor of class sample.",
+    "proofImage": null,
+    "id": 112,
+    "originalId": 112,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 113: modelBuilder    .Entity<Student>()    .HasRequired<Standard>(s => s.Standard)    .WithMany(s => s.Students)    .HasForeignKey(s => s.StdId);",
+    "code": "The above code configures _____ relationship between Student and Standard.",
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "One-to-One"
+      },
+      {
+        "label": "B",
+        "text": "One-to-many"
+      },
+      {
+        "label": "C",
+        "text": "One-to-Zero or One"
+      },
+      {
+        "label": "D",
+        "text": "Many-to-Many"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là B: One-to-many.",
+    "proofImage": null,
+    "id": 113,
+    "originalId": 113,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 114: Is it possible to create an entity model without a pre-existing database?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "No"
+      },
+      {
+        "label": "B",
+        "text": "Yes"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là B: Yes.",
+    "proofImage": null,
+    "id": 114,
+    "originalId": 114,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 115: What advanced control would you use to enter a Social Security number or telephone number?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "MaskedTextBox"
+      },
+      {
+        "label": "B",
+        "text": "ListView"
+      },
+      {
+        "label": "C",
+        "text": "OpenTextBox"
+      },
+      {
+        "label": "D",
+        "text": "CheckListBox"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là A: MaskedTextBox.",
+    "proofImage": null,
+    "id": 115,
+    "originalId": 115,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — ADO.NET & Dữ liệu",
+    "chapterTag": ".NET CK — ADO.NET",
+    "title": "Câu 116: Query alternative to the following LINQ code in SQL is _____",
+    "code": "FROM p IN db.PurchasesWHERE p.Customer.Address.State == \"WA\" || p.Customer == NULLWHERE p.PurchaseItems.Sum (pi => pi.SaleAmount) > 1000SELECT p",
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "SELECT p.*FROM Purchase p LEFT OUTER JOIN Customer c INNER JOIN Address a ON c.AddressID = a.ID ON p.CustomerID = c.IDWHERE (a.State = 'WA' || p.CustomerID IS NULL) AND p.ID IN ( SELECT PurchaseID FROM PurchaseItem GROUP BY PurchaseID WHERE SUM (SaleAmount) > 1000 )"
+      },
+      {
+        "label": "B",
+        "text": "None of the mentioned"
+      },
+      {
+        "label": "C",
+        "text": "SELECT p.*FROM Purchase p LEFT OUTER JOIN Customer c INNER JOIN Address a ON c.AddressID = a.ID ON p.CustomerID = c.IDWHERE (a.State = 'WA' || p.CustomerID IS NULL) AND p.ID IN ( SELECT PurchaseID FROM PurchaseItem GROUP BY PurchaseID HAVING SUM (SaleAmount) < 1000 )"
+      },
+      {
+        "label": "D",
+        "text": "SELECT p.*FROM Purchase p LEFT OUTER JOIN Customer c INNER JOIN Address a ON c.AddressID = a.ID ON p.CustomerID = c.IDWHERE (a.State = 'WA' || p.CustomerID IS NULL) AND p.ID IN ( SELECT PurchaseID FROM PurchaseItem GROUP BY PurchaseID HAVING SUM (SaleAmount) > 1000 )"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là D: SELECT p.*FROM Purchase p LEFT OUTER JOIN Customer c INNER JOIN Address a ON c.AddressID = a.ID ON p.CustomerID = c.IDWHERE (a.State = 'WA' || p.CustomerID IS NULL) AND p.ID IN ( SELECT PurchaseID FROM PurchaseItem GROUP BY PurchaseID HAVING SUM (SaleAmount) > 1000 ).",
+    "proofImage": null,
+    "id": 116,
+    "originalId": 116,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Windows Forms & UI",
+    "chapterTag": ".NET CK — WinForms",
+    "title": "Câu 117: Which property of form to get or set the button control that will be clicked when the user presses the Esc key?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "CancelButton"
+      },
+      {
+        "label": "B",
+        "text": "EscButton"
+      },
+      {
+        "label": "C",
+        "text": "AcceptButton"
+      },
+      {
+        "label": "D",
+        "text": "AbortButton"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là A: CancelButton.",
+    "proofImage": null,
+    "id": 117,
+    "originalId": 117,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 118: When a function fun() is to receive an int, a single & a double and it is to return a decimal, the correct definition is?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "decimal fun(int i, single j, double k){}"
+      },
+      {
+        "label": "B",
+        "text": "static decimal fun(int i, single, double k){}"
+      },
+      {
+        "label": "C",
+        "text": "static fun(int i, single j, double k){ return decimal;}"
+      },
+      {
+        "label": "D",
+        "text": "decimal static fun(int i, single j, double k){}"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là B: static decimal fun(int i, single, double k){}.",
+    "proofImage": null,
+    "id": 118,
+    "originalId": 118,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 119: How many types of db migrations are supported by EF 6 Code-First approach?",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "Code based"
+      },
+      {
+        "label": "B",
+        "text": "Automated"
+      },
+      {
+        "label": "C",
+        "text": "Another Answer"
+      },
+      {
+        "label": "D",
+        "text": "Configuration based"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là A, B: Code based; Automated.",
+    "proofImage": null,
+    "id": 119,
+    "originalId": 119,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 120: You are developing a Windows–based application that will be deployed by several customers. The customers would like to have flexibility in specifying settings such as where the database is located. You need a solution with minimum coding. Where should you store this setting?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Resource file"
+      },
+      {
+        "label": "B",
+        "text": "XML file deployed with the executable"
+      },
+      {
+        "label": "C",
+        "text": "web.config"
+      },
+      {
+        "label": "D",
+        "text": "app.config"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là D: app.config.",
+    "proofImage": null,
+    "id": 120,
+    "originalId": 120,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Windows Forms & UI",
+    "chapterTag": ".NET CK — WinForms",
+    "title": "Câu 121: Which event is used to initialize variables and perform tasks before a Windows Form is displayed to the user?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Shown"
+      },
+      {
+        "label": "B",
+        "text": "Enter"
+      },
+      {
+        "label": "C",
+        "text": "FormOpen"
+      },
+      {
+        "label": "D",
+        "text": "Load"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là D: Load.",
+    "proofImage": null,
+    "id": 121,
+    "originalId": 121,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Windows Forms & UI",
+    "chapterTag": ".NET CK — WinForms",
+    "title": "Câu 122: What event does an input device initiate to determine when the user has placed an input device over the Windows Form?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "KeyPress"
+      },
+      {
+        "label": "B",
+        "text": "Click"
+      },
+      {
+        "label": "C",
+        "text": "Leave"
+      },
+      {
+        "label": "D",
+        "text": "Enter"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là D: Enter.",
+    "proofImage": null,
+    "id": 122,
+    "originalId": 122,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Windows Forms & UI",
+    "chapterTag": ".NET CK — WinForms",
+    "title": "Câu 123: When using DataReader, what do you need to provide for the data, in the form of a display, variable array, or another table?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "service"
+      },
+      {
+        "label": "B",
+        "text": "constraint"
+      },
+      {
+        "label": "C",
+        "text": "destination"
+      },
+      {
+        "label": "D",
+        "text": "query"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là D: query.",
+    "proofImage": null,
+    "id": 123,
+    "originalId": 123,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 124: What are the Command Object Methods?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "ExecuteReader"
+      },
+      {
+        "label": "B",
+        "text": "ExecuteNonQuery"
+      },
+      {
+        "label": "C",
+        "text": "All of the above"
+      },
+      {
+        "label": "D",
+        "text": "ExecuteScalar"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: All of the above.",
+    "proofImage": null,
+    "id": 124,
+    "originalId": 124,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — ADO.NET & Dữ liệu",
+    "chapterTag": ".NET CK — ADO.NET",
+    "title": "Câu 125: What are the three main objects of DataSet?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "DataReader, DataAdapter, and Command"
+      },
+      {
+        "label": "B",
+        "text": "DataTable, DataColumn, and type"
+      },
+      {
+        "label": "C",
+        "text": "DataTable, DataRelation, and DataAdapter"
+      },
+      {
+        "label": "D",
+        "text": "DataTable, DataColumn, and DataRelation"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là D: DataTable, DataColumn, and DataRelation.",
+    "proofImage": null,
+    "id": 125,
+    "originalId": 125,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Windows Forms & UI",
+    "chapterTag": ".NET CK — WinForms",
+    "title": "Câu 126: What common Windows Forms container control is used to contain other controls but has no inherent functionality?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Panel"
+      },
+      {
+        "label": "B",
+        "text": "Groupbox"
+      },
+      {
+        "label": "C",
+        "text": "TabControl"
+      },
+      {
+        "label": "D",
+        "text": "SplitContainer"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là A: Panel.",
+    "proofImage": null,
+    "id": 126,
+    "originalId": 126,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — ADO.NET & Dữ liệu",
+    "chapterTag": ".NET CK — ADO.NET",
+    "title": "Câu 127: Which method of SqlCommand is used to execute non-query statements into SQL Server?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "UpdateWithoutQuery()"
+      },
+      {
+        "label": "B",
+        "text": "ExecuteUpdateQuery()"
+      },
+      {
+        "label": "C",
+        "text": "ExecuteNoneQuery()"
+      },
+      {
+        "label": "D",
+        "text": "ExecuteWithoutQuery()"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: ExecuteNoneQuery().",
+    "proofImage": null,
+    "id": 127,
+    "originalId": 127,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — C# OOP & Nâng cao",
+    "chapterTag": ".NET CK — C# OOP",
+    "title": "Câu 128: Which of the following is the wrong statement about exception handling in C#.NET?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "finally clause is used to perform cleanup operations of closing network and database connections"
+      },
+      {
+        "label": "B",
+        "text": "The statements in finally will execute whether an exception occurs or not"
+      },
+      {
+        "label": "C",
+        "text": "A program can contain multiple finally clauses"
+      },
+      {
+        "label": "D",
+        "text": "All of the mentioned"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là C: A program can contain multiple finally clauses.",
+    "proofImage": null,
+    "id": 128,
+    "originalId": 128,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Windows Forms & UI",
+    "chapterTag": ".NET CK — WinForms",
+    "title": "Câu 129: Which of the following events may happen many times in Main Window of a Windows Forms Application?",
+    "code": null,
+    "image": null,
+    "isMultiple": true,
+    "options": [
+      {
+        "label": "A",
+        "text": "Deactivate event"
+      },
+      {
+        "label": "B",
+        "text": "Activate event"
+      },
+      {
+        "label": "C",
+        "text": "Load event"
+      },
+      {
+        "label": "D",
+        "text": "Closing event"
+      },
+      {
+        "label": "E",
+        "text": "Close event"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là A, B: Deactivate event; Activate event.",
+    "proofImage": null,
+    "id": 129,
+    "originalId": 129,
+    "prompt": "Chọn nhiều phương án đúng:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Tổng hợp C# & .NET",
+    "chapterTag": ".NET CK — Tổng hợp",
+    "title": "Câu 130: Which of the following code snippets would traverse through all result objects?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "foreach (USER USER in userResults){ if (USER.Role == 'admin') { // do whatever you need }}"
+      },
+      {
+        "label": "B",
+        "text": "None of the mentioned"
+      },
+      {
+        "label": "C",
+        "text": "while (USER USER in userResults){ if (USER.Role == 'admin') { // do whatever you need }}"
+      },
+      {
+        "label": "D",
+        "text": "for (USER USER in userResults){ if (USER.Role == 'admin') { // do whatever you need }}"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là A: foreach (USER USER in userResults){ if (USER.Role == 'admin') { // do whatever you need }}.",
+    "proofImage": null,
+    "id": 130,
+    "originalId": 130,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — Windows Forms & UI",
+    "chapterTag": ".NET CK — WinForms",
+    "title": "Câu 131: Which of the following common UI elements may be contained within a MenuStrip in a Windows Forms application?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "ToolStripMenuItem"
+      },
+      {
+        "label": "B",
+        "text": "All of the mentioned"
+      },
+      {
+        "label": "C",
+        "text": "ToolStripSeparator"
+      },
+      {
+        "label": "D",
+        "text": "ToolStrip MarkTextBox"
+      },
+      {
+        "label": "E",
+        "text": "ToolStripComboBox"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là B: All of the mentioned.",
+    "proofImage": null,
+    "id": 131,
+    "originalId": 131,
+    "prompt": "Chọn một phương án đúng nhất:"
+  },
+  {
+    "chapter": ".NET Cuối kỳ — C# OOP & Nâng cao",
+    "chapterTag": ".NET CK — C# OOP",
+    "title": "Câu 132: Choose the wrong statement about structures in C#.NET?",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "A structure cannot be empty"
+      },
+      {
+        "label": "B",
+        "text": "Structures can implement an interface but they cannot inherit from another structure"
+      },
+      {
+        "label": "C",
+        "text": "Structure members cannot be declared as protected"
+      },
+      {
+        "label": "D",
+        "text": "Structures can be declared within a procedure"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Theo đề thi cuối kỳ .NET (DUT 2025), đáp án đúng là D: Structures can be declared within a procedure.",
+    "proofImage": null,
+    "id": 132,
+    "originalId": 132,
+    "prompt": "Chọn một phương án đúng nhất:"
   }
 ];
 
@@ -12133,6 +14399,516 @@
     ],
     "explanation": "Cân bằng tải nguồn lực (Resource Leveling) tận dụng thời gian dự trữ (Float) để dời các công việc sang khoảng thời gian nhân sự rảnh, tránh phân bổ vượt mức (Over-allocation).",
     "proofImage": null
+  },
+  {
+    "id": 71,
+    "originalId": 71,
+    "chapter": "QLDA Cuối kỳ — Agile Scrum (Slide 4)",
+    "chapterTag": "QLDA CK — Agile Scrum",
+    "title": "Câu 71: Theo bài giảng QLDA với Agile Scrum (Slide 4), 3 vai trò (Roles) cốt lõi trong một Scrum Team gồm những ai?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Project Manager, Tech Lead và QA"
+      },
+      {
+        "label": "B",
+        "text": "Product Owner, Scrum Master và Development Team (Developers)"
+      },
+      {
+        "label": "C",
+        "text": "Sponsor, Khách hàng và Kế toán"
+      },
+      {
+        "label": "D",
+        "text": "Business Analyst, DBA và DevOps"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Scrum định nghĩa 3 vai trò bình đẳng và bổ trợ nhau: Product Owner (tối ưu giá trị & Product Backlog), Scrum Master (bảo vệ quy trình, gỡ bỏ rào cản) và Development Team (tự tổ chức xây dựng Increment).",
+    "proofImage": null
+  },
+  {
+    "id": 72,
+    "originalId": 72,
+    "chapter": "QLDA Cuối kỳ — Agile Scrum (Slide 4)",
+    "chapterTag": "QLDA CK — Agile Scrum",
+    "title": "Câu 72: Sự kiện nào diễn ra vào cuối mỗi Sprint nhằm giúp Scrum Team nhìn lại quy trình làm việc, con người, công cụ và đề ra cải tiến cho Sprint tiếp theo?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Sprint Planning"
+      },
+      {
+        "label": "B",
+        "text": "Sprint Review"
+      },
+      {
+        "label": "C",
+        "text": "Sprint Retrospective"
+      },
+      {
+        "label": "D",
+        "text": "Daily Stand-up"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Sprint Review tập trung vào sản phẩm (Product Increment) cùng Stakeholders; còn Sprint Retrospective tập trung vào nội bộ nhóm và quy trình để cải tiến liên tục.",
+    "proofImage": null
+  },
+  {
+    "id": 73,
+    "originalId": 73,
+    "chapter": "QLDA Cuối kỳ — Agile Scrum (Slide 4)",
+    "chapterTag": "QLDA CK — Agile Scrum",
+    "title": "Câu 73: Trong Scrum, biểu đồ Burndown Chart (Sprint Burndown) thể hiện điều gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Lượng công việc còn lại (story points / giờ) theo từng ngày trong Sprint so với đường lý tưởng"
+      },
+      {
+        "label": "B",
+        "text": "Tổng tiền lương phải trả cho từng thành viên"
+      },
+      {
+        "label": "C",
+        "text": "Cấu trúc phân cấp nhân sự của tập đoàn"
+      },
+      {
+        "label": "D",
+        "text": "Số lượng bảng trong cơ sở dữ liệu"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Sprint Burndown Chart trực quan hóa khối lượng công việc còn lại theo thời gian trong Sprint, giúp nhóm nhận biết sớm nguy cơ không kịp hoàn thành Sprint Backlog.",
+    "proofImage": null
+  },
+  {
+    "id": 74,
+    "originalId": 74,
+    "chapter": "QLDA Cuối kỳ — Ước lượng Dự án (Slide 5)",
+    "chapterTag": "QLDA CK — Ước lượng",
+    "title": "Câu 74: Theo Slide 5 (Ước lượng dự án), độ đo LOC (Lines of Code) thuộc nhóm độ đo nào và có nhược điểm lớn nhất là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Độ đo hướng kích thước; phụ thuộc mạnh vào ngôn ngữ lập trình và phong cách viết code"
+      },
+      {
+        "label": "B",
+        "text": "Độ đo hướng chức năng; không phụ thuộc vào ngôn ngữ lập trình"
+      },
+      {
+        "label": "C",
+        "text": "Độ đo mức độ hài lòng của khách hàng"
+      },
+      {
+        "label": "D",
+        "text": "Độ đo rủi ro tài chính"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "LOC là độ đo hướng kích thước (Size-oriented metric). Nhược điểm lớn là cùng một chức năng nhưng viết bằng Python/C# sẽ có số dòng code rất khác so với C/Assembly.",
+    "proofImage": null
+  },
+  {
+    "id": 75,
+    "originalId": 75,
+    "chapter": "QLDA Cuối kỳ — Ước lượng Dự án (Slide 5)",
+    "chapterTag": "QLDA CK — Ước lượng",
+    "title": "Câu 75: Điểm chức năng (Function Point - FP) khắc phục nhược điểm của LOC bằng cách ước lượng dựa trên yếu tố nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Số lượng lập trình viên mới tuyển"
+      },
+      {
+        "label": "B",
+        "text": "Các đặc trưng chức năng nhìn từ góc độ người dùng (đầu vào, đầu ra, truy vấn, tệp logic nội, giao diện ngoài) không phụ thuộc ngôn ngữ lập trình"
+      },
+      {
+        "label": "C",
+        "text": "Tốc độ xung nhịp CPU của máy chủ"
+      },
+      {
+        "label": "D",
+        "text": "Số lượng trang hợp đồng pháp lý"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Function Point là độ đo hướng chức năng (Function-oriented), tính từ 5 thành phần nghiệp vụ (EI, EO, EQ, ILF, EIF) nhân hệ số phức tạp, nên ước lượng được sớm ngay từ giai đoạn yêu cầu.",
+    "proofImage": null
+  },
+  {
+    "id": 76,
+    "originalId": 76,
+    "chapter": "QLDA Cuối kỳ — Ước lượng Dự án (Slide 5)",
+    "chapterTag": "QLDA CK — Ước lượng",
+    "title": "Câu 76: Mô hình ước lượng COCOMO (Constructive Cost Model) phân loại dự án phần mềm thành 3 chế độ (modes) nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Waterfall, Agile và Hybrid"
+      },
+      {
+        "label": "B",
+        "text": "Organic (nhỏ, quen thuộc), Semi-detached (trung bình) và Embedded (phức tạp, ràng buộc chặt phần cứng/thời gian thực)"
+      },
+      {
+        "label": "C",
+        "text": "Alpha, Beta và Production"
+      },
+      {
+        "label": "D",
+        "text": "Đơn giản, Rủi ro và Thất bại"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "COCOMO của Barry Boehm chia dự án thành 3 chế độ dựa trên độ phức tạp và ràng buộc: Organic, Semi-detached và Embedded để tính Effort (người-tháng) và Thời gian phát triển.",
+    "proofImage": null
+  },
+  {
+    "id": 77,
+    "originalId": 77,
+    "chapter": "QLDA Cuối kỳ — Ước lượng Dự án (Slide 5)",
+    "chapterTag": "QLDA CK — Ước lượng",
+    "title": "Câu 77: Kỹ thuật Planning Poker trong Agile/Scrum thường sử dụng dãy số nào để ước lượng độ phức tạp (Story Points)?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Dãy số nguyên liên tiếp 1, 2, 3, 4, 5, 6"
+      },
+      {
+        "label": "B",
+        "text": "Dãy Fibonacci biến thể (1, 2, 3, 5, 8, 13, 21...)"
+      },
+      {
+        "label": "C",
+        "text": "Dãy số chẵn 2, 4, 6, 8, 10"
+      },
+      {
+        "label": "D",
+        "text": "Chỉ dùng hai mức 0 và 100"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Dãy Fibonacci phản ánh sự gia tăng độ bất định khi công việc càng lớn, giúp nhóm dễ thống nhất mức tương đối thay vì tranh cãi tiểu tiết giữa 14 hay 15.",
+    "proofImage": null
+  },
+  {
+    "id": 78,
+    "originalId": 78,
+    "chapter": "QLDA Cuối kỳ — Lịch trình Dự án (Slide 6)",
+    "chapterTag": "QLDA CK — Lịch trình",
+    "title": "Câu 78: Trong Slide 6 (Lịch trình dự án), phương pháp PPP (Phased Project Planning) chia dự án thành nhiều pha nhằm mục đích chính gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Bỏ qua giai đoạn kiểm thử để giao hàng sớm"
+      },
+      {
+        "label": "B",
+        "text": "Có các điểm kiểm tra (Milestones / Gates) ở cuối mỗi pha để đánh giá kết quả trước khi duyệt chuyển sang pha kế tiếp"
+      },
+      {
+        "label": "C",
+        "text": "Chỉ cho phép một người làm toàn bộ dự án"
+      },
+      {
+        "label": "D",
+        "text": "Tự động tăng ngân sách sau mỗi tuần"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "PPP chia dự án theo từng giai đoạn có cổng kiểm soát rõ ràng giúp giảm rủi ro đầu tư dàn trải và kiểm soát chất lượng từng chặng.",
+    "proofImage": null
+  },
+  {
+    "id": 79,
+    "originalId": 79,
+    "chapter": "QLDA Cuối kỳ — Lịch trình Dự án (Slide 6)",
+    "chapterTag": "QLDA CK — Lịch trình",
+    "title": "Câu 79: Khi dự án bị chậm ở một công việc trên Đường găng (Critical Path), hai kỹ thuật nén lịch trình (Schedule Compression) thường dùng là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Crashing (tăng nguồn lực/chi phí để rút ngắn) và Fast Tracking (làm song song các công việc vốn tuần tự)"
+      },
+      {
+        "label": "B",
+        "text": "Outsourcing và Benchmarking"
+      },
+      {
+        "label": "C",
+        "text": "Acceptance và Avoidance"
+      },
+      {
+        "label": "D",
+        "text": "Refactoring và Debugging"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Crashing rút ngắn thời gian bằng cách bơm thêm nguồn lực (tăng chi phí); Fast Tracking cho làm gối đầu/song song các pha/tác vụ (tăng rủi ro phải làm lại).",
+    "proofImage": null
+  },
+  {
+    "id": 80,
+    "originalId": 80,
+    "chapter": "QLDA Cuối kỳ — Quản lý Cấu hình & Rủi ro (Slide 7)",
+    "chapterTag": "QLDA CK — Cấu hình (SCM)",
+    "title": "Câu 80: Theo Slide 7, Quản lý cấu hình phần mềm (SCM - Software Configuration Management) nhằm kiểm soát vấn đề gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Kiểm soát sự thay đổi của mã nguồn, tài liệu và các phiên bản sản phẩm một cách có hệ thống trong suốt vòng đời dự án"
+      },
+      {
+        "label": "B",
+        "text": "Chỉ dùng để cài đặt phần cứng mạng LAN"
+      },
+      {
+        "label": "C",
+        "text": "Thay thế hoàn toàn vai trò của Product Owner"
+      },
+      {
+        "label": "D",
+        "text": "Tính toán tiền thưởng cuối năm"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "SCM giúp nhận diện các hạng mục cấu hình (CI), kiểm soát phiên bản (Version Control), kiểm soát thay đổi (Change Control), thiết lập Baseline và kiểm toán cấu hình.",
+    "proofImage": null
+  },
+  {
+    "id": 81,
+    "originalId": 81,
+    "chapter": "QLDA Cuối kỳ — Quản lý Cấu hình & Rủi ro (Slide 7)",
+    "chapterTag": "QLDA CK — Cấu hình (SCM)",
+    "title": "Câu 81: Trong Quản lý cấu hình phần mềm (SCM), khái niệm 'Baseline' (Đường cơ sở) là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Một bản nháp chưa được kiểm tra của lập trình viên"
+      },
+      {
+        "label": "B",
+        "text": "Một đặc tả hoặc sản phẩm đã được rà soát, phê duyệt chính thức làm mốc chuẩn cho các phát triển tiếp theo và chỉ đổi qua quy trình kiểm soát thay đổi"
+      },
+      {
+        "label": "C",
+        "text": "Bản sao lưu tạm thời tự động xóa sau 24 giờ"
+      },
+      {
+        "label": "D",
+        "text": "Danh sách các lỗi bị bỏ qua"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Baseline là cột mốc phiên bản đã được đóng băng và phê duyệt chính thức (như SRS Baseline, Release 1.0); mọi sửa đổi sau mốc này phải đi qua quy trình Change Control.",
+    "proofImage": null
+  },
+  {
+    "id": 82,
+    "originalId": 82,
+    "chapter": "QLDA Cuối kỳ — Làm việc Nhóm (Slide 8)",
+    "chapterTag": "QLDA CK — Làm việc nhóm",
+    "title": "Câu 82: Theo Slide 8 (Tầm quan trọng của làm việc nhóm), 5 bậc trong Tháp nhu cầu Maslow sắp xếp từ thấp lên cao là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Sinh lý → An toàn → Xã hội (thuộc về) → Được tôn trọng → Tự khẳng định (Self-actualization)"
+      },
+      {
+        "label": "B",
+        "text": "Tự khẳng định → An toàn → Sinh lý → Xã hội → Tôn trọng"
+      },
+      {
+        "label": "C",
+        "text": "Lương thưởng → Nghỉ phép → Thăng chức → Tự do → Danh tiếng"
+      },
+      {
+        "label": "D",
+        "text": "An toàn → Sinh lý → Tôn trọng → Xã hội → Tự khẳng định"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Tháp nhu cầu Maslow gồm 5 tầng từ cơ bản đến cao nhất: Sinh lý (Physiological) → An toàn (Safety) → Xã hội/Gắn kết (Love/Belonging) → Được tôn trọng (Esteem) → Tự thể hiện/Khẳng định bản thân (Self-actualization).",
+    "proofImage": null
+  },
+  {
+    "id": 83,
+    "originalId": 83,
+    "chapter": "QLDA Cuối kỳ — Làm việc Nhóm (Slide 8)",
+    "chapterTag": "QLDA CK — Làm việc nhóm",
+    "title": "Câu 83: Mô hình phát triển nhóm Tuckman gồm 5 giai đoạn theo đúng trình tự nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Forming → Storming → Norming → Performing → Adjourning"
+      },
+      {
+        "label": "B",
+        "text": "Storming → Forming → Performing → Norming → Adjourning"
+      },
+      {
+        "label": "C",
+        "text": "Initiating → Planning → Executing → Monitoring → Closing"
+      },
+      {
+        "label": "D",
+        "text": "Norming → Forming → Storming → Adjourning → Performing"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "5 giai đoạn phát triển đội nhóm của Bruce Tuckman: Hình thành (Forming) → Xung đột/Sóng gió (Storming) → Ổn định chuẩn mực (Norming) → Hiệu suất cao (Performing) → Giải tán/Kết thúc (Adjourning).",
+    "proofImage": null
+  },
+  {
+    "id": 84,
+    "originalId": 84,
+    "chapter": "QLDA Cuối kỳ — Quản lý Cấu hình & Rủi ro (Slide 7)",
+    "chapterTag": "QLDA CK — Cấu hình (SCM)",
+    "title": "Câu 84: Bốn hoạt động chính của quy trình Quản lý cấu hình phần mềm (SCM) gồm những bước nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Nhận diện cấu hình (Identification), Kiểm soát thay đổi/phiên bản (Control), Kiểm toán cấu hình (Audit) và Báo cáo trạng thái (Status Accounting)"
+      },
+      {
+        "label": "B",
+        "text": "Lập trình, Biên dịch, Đóng gói và Bán hàng"
+      },
+      {
+        "label": "C",
+        "text": "Phỏng vấn, Khảo sát, Ký hợp đồng và Thanh lý"
+      },
+      {
+        "label": "D",
+        "text": "Thuê ngoài, Mua bảo hiểm, Né tránh và Chấp nhận"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "4 trụ cột kinh điển của SCM là Configuration Identification, Change/Version Control, Configuration Status Accounting và Configuration Auditing.",
+    "proofImage": null
+  },
+  {
+    "id": 85,
+    "originalId": 85,
+    "chapter": "QLDA Cuối kỳ — Agile Scrum (Slide 4)",
+    "chapterTag": "QLDA CK — Agile Scrum",
+    "title": "Câu 85: Trong Scrum, khái niệm 'Definition of Done' (DoD) có vai trò gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Thỏa thuận chung rõ ràng về bộ tiêu chí chất lượng (code review, test, tài liệu...) mà một hạng mục công việc phải đạt để được coi là hoàn thành"
+      },
+      {
+        "label": "B",
+        "text": "Ngày hết hạn hợp đồng của công ty"
+      },
+      {
+        "label": "C",
+        "text": "Danh sách các tính năng bị hủy bỏ"
+      },
+      {
+        "label": "D",
+        "text": "Lịch nghỉ lễ hằng năm của nhóm"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Definition of Done (DoD) đảm bảo tính minh bạch và chất lượng đồng nhất: khi một Product Backlog Item đạt DoD, nó thực sự sẵn sàng để phát hành (Potentially Shippable Increment).",
+    "proofImage": null
   }
 ];
 
@@ -13863,6 +16639,516 @@
       "A"
     ],
     "explanation": "Kỹ sư kiểm thử (Testers) căn cứ vào phần mô tả chi tiết yêu cầu chức năng và phi chức năng trong SRS để thiết kế các kịch bản kiểm thử (Test cases).",
+    "proofImage": null
+  },
+  {
+    "id": 51,
+    "originalId": 51,
+    "chapter": "CNPM Cuối kỳ — Kiểm thử Phần mềm (Chap 7)",
+    "chapterTag": "CNPM CK — Kiểm thử",
+    "title": "Câu 51: Thứ tự các mức độ kiểm thử (Testing Levels) chuẩn từ nhỏ đến lớn trong quy trình phát triển phần mềm là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Kiểm thử hệ thống → Kiểm thử đơn vị → Kiểm thử tích hợp → Kiểm thử chấp nhận"
+      },
+      {
+        "label": "B",
+        "text": "Kiểm thử đơn vị (Unit) → Kiểm thử tích hợp (Integration) → Kiểm thử hệ thống (System) → Kiểm thử chấp nhận (Acceptance)"
+      },
+      {
+        "label": "C",
+        "text": "Kiểm thử chấp nhận → Kiểm thử tích hợp → Kiểm thử đơn vị → Kiểm thử hệ thống"
+      },
+      {
+        "label": "D",
+        "text": "Kiểm thử tích hợp → Kiểm thử đơn vị → Kiểm thử chấp nhận → Kiểm thử hệ thống"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Theo bài giảng Chương 7 (Kiểm thử phần mềm), kiểm thử đi từ mức nhỏ nhất là từng hàm/module (Unit Testing), ghép nối các module (Integration Testing), toàn bộ hệ thống hoàn chỉnh (System Testing) và cuối cùng là khách hàng nghiệm thu (Acceptance Testing).",
+    "proofImage": null
+  },
+  {
+    "id": 52,
+    "originalId": 52,
+    "chapter": "CNPM Cuối kỳ — Kiểm thử Phần mềm (Chap 7)",
+    "chapterTag": "CNPM CK — Kiểm thử",
+    "title": "Câu 52: Kỹ thuật Phân vùng tương đương (Equivalence Partitioning) thuộc nhóm phương pháp kiểm thử nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Kiểm thử hộp trắng (White-box testing)"
+      },
+      {
+        "label": "B",
+        "text": "Kiểm thử hộp đen (Black-box testing)"
+      },
+      {
+        "label": "C",
+        "text": "Kiểm thử tĩnh (Static analysis)"
+      },
+      {
+        "label": "D",
+        "text": "Kiểm thử hồi quy phần cứng"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Phân vùng tương đương (Equivalence Partitioning) và Phân tích giá trị biên (Boundary Value Analysis) là hai kỹ thuật cốt lõi của Kiểm thử hộp đen vì chỉ dựa vào miền giá trị đầu vào/đầu ra trong đặc tả mà không cần đọc mã nguồn.",
+    "proofImage": null
+  },
+  {
+    "id": 53,
+    "originalId": 53,
+    "chapter": "CNPM Cuối kỳ — Kiểm thử Phần mềm (Chap 7)",
+    "chapterTag": "CNPM CK — Kiểm thử",
+    "title": "Câu 53: Với ô nhập tuổi hợp lệ từ 18 đến 60, nếu áp dụng kỹ thuật Phân tích giá trị biên (Boundary Value Analysis), bộ giá trị biên cần kiểm tra gồm những giá trị nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Chỉ cần kiểm tra 18 và 60"
+      },
+      {
+        "label": "B",
+        "text": "17, 18, 19 và 59, 60, 61"
+      },
+      {
+        "label": "C",
+        "text": "Chỉ cần kiểm tra 25 và 40"
+      },
+      {
+        "label": "D",
+        "text": "0 và 100"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Lỗi lập trình thường xảy ra tại các điểm biên (nhầm < với <=). Phân tích giá trị biên kiểm tra ngay tại biên, ngay dưới biên và ngay trên biên: (17, 18, 19) và (59, 60, 61).",
+    "proofImage": null
+  },
+  {
+    "id": 54,
+    "originalId": 54,
+    "chapter": "CNPM Cuối kỳ — Kiểm thử Phần mềm (Chap 7)",
+    "chapterTag": "CNPM CK — Kiểm thử",
+    "title": "Câu 54: Độ phủ nhánh (Branch Coverage) và Độ phủ câu lệnh (Statement Coverage) là tiêu chí đánh giá của phương pháp kiểm thử nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Kiểm thử hộp đen (Black-box)"
+      },
+      {
+        "label": "B",
+        "text": "Kiểm thử chấp nhận người dùng (UAT)"
+      },
+      {
+        "label": "C",
+        "text": "Kiểm thử hộp trắng (White-box)"
+      },
+      {
+        "label": "D",
+        "text": "Kiểm thử Alpha/Beta"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Kiểm thử hộp trắng (White-box / Structural testing) kiểm tra cấu trúc luồng điều khiển bên trong mã nguồn, đo bằng độ phủ câu lệnh, độ phủ nhánh (if/else) và độ phủ đường đi.",
+    "proofImage": null
+  },
+  {
+    "id": 55,
+    "originalId": 55,
+    "chapter": "CNPM Cuối kỳ — Kiểm thử Phần mềm (Chap 7)",
+    "chapterTag": "CNPM CK — Kiểm thử",
+    "title": "Câu 55: Mục đích chính của Kiểm thử hồi quy (Regression Testing) là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Đo tốc độ mạng của máy chủ triển khai"
+      },
+      {
+        "label": "B",
+        "text": "Đảm bảo các thay đổi hoặc bản vá lỗi mới không làm hỏng các chức năng vốn đang chạy đúng trước đó"
+      },
+      {
+        "label": "C",
+        "text": "Thay thế hoàn toàn việc viết tài liệu đặc tả SRS"
+      },
+      {
+        "label": "D",
+        "text": "Tìm lỗi chính tả trong tài liệu hướng dẫn sử dụng"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Regression Testing chạy lại các bộ test cũ sau khi sửa lỗi hoặc thêm tính năng mới để chắc chắn không phát sinh lỗi dây chuyền lên phần hệ thống đã ổn định.",
+    "proofImage": null
+  },
+  {
+    "id": 56,
+    "originalId": 56,
+    "chapter": "CNPM Cuối kỳ — Kiểm thử Phần mềm (Chap 7)",
+    "chapterTag": "CNPM CK — Kiểm thử",
+    "title": "Câu 56: Trong kiểm thử tích hợp (Integration Testing), hai chiến lược tiếp cận kinh điển là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Top-down (dùng Stub) và Bottom-up (dùng Driver)"
+      },
+      {
+        "label": "B",
+        "text": "Alpha testing và Beta testing"
+      },
+      {
+        "label": "C",
+        "text": "Static testing và Stress testing"
+      },
+      {
+        "label": "D",
+        "text": "Waterfall và Spiral"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Tích hợp Top-down bắt đầu từ module cấp cao nhất và mô phỏng các module con bằng Stub; tích hợp Bottom-up bắt đầu từ module cấp thấp nhất và dùng Driver để gọi kiểm thử.",
+    "proofImage": null
+  },
+  {
+    "id": 57,
+    "originalId": 57,
+    "chapter": "CNPM Cuối kỳ — Kiểm thử Phần mềm (Chap 7)",
+    "chapterTag": "CNPM CK — Kiểm thử",
+    "title": "Câu 57: Sự khác biệt giữa Kiểm thử Alpha (Alpha Testing) và Kiểm thử Beta (Beta Testing) là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Alpha thực hiện tại môi trường nhà phát triển (nội bộ); Beta thực hiện tại môi trường thực tế của người dùng cuối"
+      },
+      {
+        "label": "B",
+        "text": "Alpha chỉ dành cho phần cứng, Beta chỉ dành cho phần mềm"
+      },
+      {
+        "label": "C",
+        "text": "Beta thực hiện trước Unit Test"
+      },
+      {
+        "label": "D",
+        "text": "Alpha do khách hàng tự viết mã nguồn"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Cả Alpha và Beta đều thuộc Kiểm thử chấp nhận: Alpha chạy trong môi trường kiểm soát của công ty phát triển, còn Beta phát hành cho nhóm người dùng thật trải nghiệm trên môi trường thực.",
+    "proofImage": null
+  },
+  {
+    "id": 58,
+    "originalId": 58,
+    "chapter": "CNPM Cuối kỳ — Kiểm thử Phần mềm (Chap 7)",
+    "chapterTag": "CNPM CK — Kiểm thử",
+    "title": "Câu 58: Phát biểu nào phân biệt đúng giữa Verification (Xác minh) và Validation (Thẩm định)?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Verification: 'Are we building the product right?' (đúng đặc tả); Validation: 'Are we building the right product?' (đúng nhu cầu người dùng)"
+      },
+      {
+        "label": "B",
+        "text": "Verification luôn làm sau khi bàn giao; Validation làm trước khi viết code"
+      },
+      {
+        "label": "C",
+        "text": "Hai khái niệm hoàn toàn đồng nghĩa"
+      },
+      {
+        "label": "D",
+        "text": "Validation chỉ kiểm tra lỗi cú pháp biên dịch"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Theo chuẩn CNPM (Boehm): Verification kiểm tra sản phẩm có tuân thủ đúng tài liệu đặc tả/thiết kế không; Validation kiểm tra sản phẩm có giải quyết đúng nhu cầu thực tế của khách hàng không.",
+    "proofImage": null
+  },
+  {
+    "id": 59,
+    "originalId": 59,
+    "chapter": "CNPM Cuối kỳ — Lập trình & Bảo trì (Chap 6)",
+    "chapterTag": "CNPM CK — Lập trình & Bảo trì",
+    "title": "Câu 59: Trong giai đoạn lập trình (Chap06_LapTrinh), chuẩn viết mã (Coding Standards) mang lại lợi ích trực tiếp nhất nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Tăng kích thước tệp thực thi lên gấp đôi"
+      },
+      {
+        "label": "B",
+        "text": "Giúp mã nguồn thống nhất, dễ đọc, dễ kiểm tra chéo (code review) và giảm chi phí bảo trì về sau"
+      },
+      {
+        "label": "C",
+        "text": "Loại bỏ hoàn toàn nhu cầu kiểm thử phần mềm"
+      },
+      {
+        "label": "D",
+        "text": "Biến mọi ngôn ngữ thông dịch thành ngôn ngữ máy"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Coding Standards (quy tắc đặt tên, thụt lề, chú thích, cấu trúc hàm) giúp nhiều thành viên trong nhóm đọc hiểu mã nguồn của nhau nhanh chóng và giảm lỗi khi bảo trì.",
+    "proofImage": null
+  },
+  {
+    "id": 60,
+    "originalId": 60,
+    "chapter": "CNPM Cuối kỳ — Lập trình & Bảo trì (Chap 6)",
+    "chapterTag": "CNPM CK — Lập trình & Bảo trì",
+    "title": "Câu 60: Việc sửa đổi phần mềm để thích nghi với sự thay đổi của hệ điều hành, phần cứng hoặc cơ sở dữ liệu mới được gọi là loại bảo trì nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Bảo trì hiệu chỉnh (Corrective Maintenance)"
+      },
+      {
+        "label": "B",
+        "text": "Bảo trì thích nghi (Adaptive Maintenance)"
+      },
+      {
+        "label": "C",
+        "text": "Bảo trì hoàn thiện (Perfective Maintenance)"
+      },
+      {
+        "label": "D",
+        "text": "Bảo trì phòng ngừa (Preventive Maintenance)"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Corrective = sửa lỗi; Adaptive = thích nghi môi trường (OS/DB/phần cứng mới); Perfective = nâng cấp tính năng/hiệu năng theo yêu cầu mới; Preventive = tái cấu trúc chống lỗi tiềm ẩn.",
+    "proofImage": null
+  },
+  {
+    "id": 61,
+    "originalId": 61,
+    "chapter": "CNPM Cuối kỳ — Kỹ thuật Đặc tả & Thiết kế",
+    "chapterTag": "CNPM CK — Đặc tả & Thiết kế",
+    "title": "Câu 61: Trong thiết kế kiến trúc phần mềm, hai thước đo chất lượng module quan trọng nhất cần hướng tới là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "High Coupling (kết nối chặt) và Low Cohesion (gắn kết thấp)"
+      },
+      {
+        "label": "B",
+        "text": "Low Coupling (kết nối lỏng) và High Cohesion (gắn kết nội tại cao)"
+      },
+      {
+        "label": "C",
+        "text": "Càng nhiều biến toàn cục càng tốt"
+      },
+      {
+        "label": "D",
+        "text": "Gộp toàn bộ mã nguồn vào một hàm duy nhất"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Low Coupling giúp các module ít phụ thuộc chéo (sửa một nơi không kéo sập nơi khác), còn High Cohesion đảm bảo mỗi module chỉ làm tốt một nhiệm vụ rõ ràng.",
+    "proofImage": null
+  },
+  {
+    "id": 62,
+    "originalId": 62,
+    "chapter": "CNPM Cuối kỳ — Kỹ thuật Đặc tả & Thiết kế",
+    "chapterTag": "CNPM CK — Đặc tả & Thiết kế",
+    "title": "Câu 62: Sơ đồ DFD (Data Flow Diagram) trong phân tích hướng cấu trúc KHÔNG biểu diễn thành phần nào sau đây?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Tác nhân ngoài (External Entity)"
+      },
+      {
+        "label": "B",
+        "text": "Tiến trình xử lý (Process) và Kho dữ liệu (Data Store)"
+      },
+      {
+        "label": "C",
+        "text": "Luồng dữ liệu (Data Flow)"
+      },
+      {
+        "label": "D",
+        "text": "Luồng điều khiển tuần tự if-else và vòng lặp chi tiết"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "DFD tập trung mô hình hóa sự di chuyển và biến đổi dữ liệu (Tác nhân ngoài, Tiến trình, Kho dữ liệu, Luồng dữ liệu), không biểu diễn logic rẽ nhánh điều khiển chi tiết như Flowchart.",
+    "proofImage": null
+  },
+  {
+    "id": 63,
+    "originalId": 63,
+    "chapter": "CNPM Cuối kỳ — Kiểm thử Phần mềm (Chap 7)",
+    "chapterTag": "CNPM CK — Kiểm thử",
+    "title": "Câu 63: Kiểm thử tải (Load Testing) và Kiểm thử áp lực (Stress Testing) thuộc nhóm kiểm thử nào?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Kiểm thử hiệu năng (Performance Testing — phi chức năng)"
+      },
+      {
+        "label": "B",
+        "text": "Kiểm thử đơn vị (Unit Testing)"
+      },
+      {
+        "label": "C",
+        "text": "Kiểm thử giao diện người dùng (UI Layout)"
+      },
+      {
+        "label": "D",
+        "text": "Kiểm thử cú pháp mã nguồn"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Load Testing (đo đáp ứng dưới tải dự kiến) và Stress Testing (đẩy vượt ngưỡng tải để xem giới hạn sập/phục hồi) thuộc nhóm Kiểm thử hiệu năng phi chức năng.",
+    "proofImage": null
+  },
+  {
+    "id": 64,
+    "originalId": 64,
+    "chapter": "CNPM Cuối kỳ — Quy trình & Quản lý",
+    "chapterTag": "CNPM CK — Quy trình",
+    "title": "Câu 64: Trong Scrum, cuộc họp ngắn tối đa 15 phút mỗi ngày để các thành viên đồng bộ tiến độ và nêu trở ngại (impediments) gọi là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Sprint Retrospective"
+      },
+      {
+        "label": "B",
+        "text": "Daily Scrum (Daily Stand-up)"
+      },
+      {
+        "label": "C",
+        "text": "Sprint Review"
+      },
+      {
+        "label": "D",
+        "text": "Sprint Planning"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Daily Scrum là sự kiện 15 phút hằng ngày của nhóm phát triển để rà soát tiến độ hướng tới Sprint Goal và phát hiện sớm các vướng mắc.",
+    "proofImage": null
+  },
+  {
+    "id": 65,
+    "originalId": 65,
+    "chapter": "CNPM Cuối kỳ — Lập trình & Bảo trì (Chap 6)",
+    "chapterTag": "CNPM CK — Lập trình & Bảo trì",
+    "title": "Câu 65: Tái cấu trúc mã nguồn (Refactoring) được định nghĩa chính xác nhất là gì?",
+    "prompt": "Chọn một phương án đúng nhất:",
+    "code": null,
+    "image": null,
+    "isMultiple": false,
+    "options": [
+      {
+        "label": "A",
+        "text": "Cải thiện cấu trúc thiết kế bên trong của mã nguồn mà KHÔNG làm thay đổi hành vi quan sát được bên ngoài"
+      },
+      {
+        "label": "B",
+        "text": "Viết lại toàn bộ phần mềm bằng ngôn ngữ lập trình khác"
+      },
+      {
+        "label": "C",
+        "text": "Thêm thật nhiều tính năng mới cùng lúc để tăng giá bán"
+      },
+      {
+        "label": "D",
+        "text": "Xóa toàn bộ unit test để biên dịch nhanh hơn"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Refactoring làm code sạch, giảm trùng lặp và dễ bảo trì hơn trong khi vẫn giữ nguyên hoàn toàn hành vi đầu vào/đầu ra đã kiểm thử.",
     "proofImage": null
   }
 ];
@@ -17526,228 +20812,707 @@
     // =========================================================================
     // Exam Calendar Home & Multi-Format Study Hub (8 Exams — Dec 2026)
     // =========================================================================
-    const ONEDRIVE_ROOT_URL = 'https://onedrive.live.com/?id=%2Fpersonal%2Febc77c38d8c9e57d%2FDocuments%2FIT%20major%20%28Specialties%20%2D%20Business%20cooperation%29&listurl=%2Fpersonal%2Febc77c38d8c9e57d%2FDocuments&ithint=folder&migratedtospo=true&redeem=aHR0cHM6Ly8xZHJ2Lm1zL2YvYy9lYmM3N2MzOGQ4YzllNTdkL0VpVWs0aXdZa1laRmxKdXIzdmZMY0p3QnE1dHVidTQwV09yTXpSem4ybUdxSXc&ga=1';
-    const NET_SHAREPOINT_URL = 'https://dutudn-my.sharepoint.com/shared?listurl=https%3A%2F%2Fdutudn%2Dmy%2Esharepoint%2Ecom%2Fpersonal%2Fdhphuong%5Fdut%5Fudn%5Fvn%2FDocuments&id=%2Fpersonal%2Fdhphuong%5Fdut%5Fudn%5Fvn%2FDocuments%2FLMS%5FDUT%2FSlide%5FGiaoTrinh%2FSlide%2FSlide%5FNET%5FLTWindows&shareLink=1&ga=1&share=cgphftD0Q3X0Sr6PWAre8iy1EgUD5FIGUBLEFlkDO7XRXoaz9w';
-
     const EXAM_SCHEDULE = [
+  {
+    "id": "cnpm",
+    "code": "1221790.2610.23.89",
+    "name": "Công nghệ phần mềm",
+    "shortName": "CNPM",
+    "date": "2026-12-09",
+    "time": "9h00",
+    "room": "C1.201",
+    "session": "2C2",
+    "format": "Trắc nghiệm",
+    "shortFormat": "TN",
+    "formatType": "tn",
+    "quizSubjectId": "cnpm",
+    "hasGuide": true,
+    "topics": [
       {
-        id: 'cnpm',
-        code: '1221790.2610.23.89',
-        name: 'Công nghệ phần mềm',
-        shortName: 'CNPM',
-        date: '2026-12-09',
-        time: '9h00',
-        room: 'C1.201',
-        session: '2C2',
-        format: 'Trắc nghiệm',
-        shortFormat: 'TN',
-        formatType: 'tn',
-        quizSubjectId: 'cnpm',
-        hasGuide: false,
-        resources: [
-          { label: 'OneDrive — Công nghệ phần mềm (Semester 04)', sub: 'BaiGiang, Software_Engineering_Public, Midterm & Final exam, SRS Template, K22', url: ONEDRIVE_ROOT_URL }
+        "title": "1. Tổng quan CNPM & Vòng đời Phần mềm (Bài 1–2)",
+        "items": [
+          "4 mục tiêu FQCD: Đúng chức năng người dùng, Chất lượng đạt chuẩn, Giá thành trong giới hạn, Đúng tiến độ.",
+          "So sánh mô hình: Waterfall (yêu cầu rõ, ít đổi), Prototype (làm rõ yêu cầu), Spiral (trọng tâm rủi ro), Unified Process (góc nhìn quản lý & kỹ thuật; 4 pha Inception–Elaboration–Construction–Transition)."
         ]
       },
       {
-        id: 'pttkhdt',
-        code: '1222160.2610.23.89',
-        name: 'Phân tích và thiết kế hướng đối tượng',
-        shortName: 'PT&TKHDT',
-        date: '2026-12-11',
-        time: '9h00',
-        room: 'H207',
-        session: '2C2',
-        format: 'Tự luận',
-        shortFormat: 'TL',
-        formatType: 'tl',
-        quizSubjectId: null,
-        hasGuide: true,
-        resources: [
-          { label: 'OneDrive — Phân tích & T.kế hướng đối tượng (Semester 04)', sub: '16 Slides, Midterm & Final exam, Test, My exercise, Ebook, BUỔI 2 - UML', url: ONEDRIVE_ROOT_URL }
-        ],
-        topics: [
-          { title: '1. Biểu đồ Use Case & Kịch bản', items: ['Xác định Actor (tác nhân chính/phụ) và Use Case từ đặc tả bài toán.', 'Phân biệt <<include>> (bắt buộc luôn gọi), <<extend>> (tùy chọn có điều kiện) và Generalization.', 'Viết đặc tả Use Case chuẩn: Pre-condition, Main Flow, Alternative/Exception Flow, Post-condition.'] },
-          { title: '2. Biểu đồ Lớp (Class Diagram)', items: ['Xác định Lớp thực thể (Entity), Lớp biên (Boundary), Lớp điều khiển (Control).', 'Quan hệ: Association (bội số 1..*, 0..1), Aggregation (rỗng — tồn tại độc lập), Composition (đặc — phụ thuộc vòng đời), Inheritance.', 'Chuyển đổi Class Diagram sang lược đồ CSDL quan hệ (khóa chính, khóa ngoại, tách bảng N-N).'] },
-          { title: '3. Biểu đồ Tương tác & Hành vi', items: ['Sequence Diagram: Lifeline, Activation bar, Sync/Async message, Return, Loop/Alt fragment.', 'Activity Diagram: Swimlane phân vai, Fork/Join (song song), Decision/Merge.', 'State Machine Diagram: Trạng thái, sự kiện chuyển trạng thái, Guard condition.'] },
-          { title: '4. Nguyên lý Thiết kế & GoF Patterns', items: ['GRASP: Information Expert, Creator, Low Coupling, High Cohesion, Controller.', 'SOLID: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.', 'Patterns hay thi: Singleton, Factory Method, Strategy, Observer, MVC.'] }
-        ],
-        qaList: [
-          { id: 'oo1', q: 'Phân biệt quan hệ <<include>> và <<extend>> trong Use Case Diagram?', a: '<<include>> biểu diễn hành vi bắt buộc luôn được thực hiện mỗi khi Use Case gốc chạy (mũi tên hướng từ gốc sang bị gọi). <<extend>> biểu diễn hành vi mở rộng tùy chọn, chỉ chạy khi thỏa điều kiện tại Extension Point (mũi tên hướng từ mở rộng về gốc).' },
-          { id: 'oo2', q: 'Phân biệt Aggregation (tập hợp) và Composition (hợp thành)?', a: 'Cả hai đều biểu diễn quan hệ "toàn thể - bộ phận" (has-a). Aggregation (hình thoi rỗng) cho phép phần tử con tồn tại độc lập khi đối tượng cha bị hủy (ví dụ: Khoa - Sinh viên). Composition (hình thoi đặc) ràng buộc vòng đời chặt: cha bị hủy thì con cũng bị hủy theo (ví dụ: Hóa đơn - Chi tiết hóa đơn).' },
-          { id: 'oo3', q: 'Khi chuyển Class Diagram sang bảng CSDL, xử lý quan hệ Nhiều-Nhiều (M-N) và Kế thừa thế nào?', a: 'Quan hệ M-N phải tách thành bảng trung gian chứa cặp khóa ngoại trỏ về 2 bảng gốc. Quan hệ kế thừa có 3 chiến lược: (1) Một bảng duy nhất cho cả cây kế thừa (Single Table), (2) Mỗi lớp cụ thể một bảng, hoặc (3) Mỗi lớp một bảng nối khóa chính (Table per Type).' },
-          { id: 'oo4', q: 'Trong Sequence Diagram, khi nào dùng khung alt, opt và loop?', a: 'alt (Alternatives) dùng cho rẽ nhánh if-else nhiều điều kiện; opt (Option) dùng cho nhánh if đơn không có else; loop dùng cho vòng lặp thao tác lặp lại theo điều kiện.' },
-          { id: 'oo5', q: 'Thế nào là Low Coupling và High Cohesion trong GRASP?', a: 'Low Coupling (kết nối lỏng): giảm sự phụ thuộc trực tiếp giữa các lớp để sửa một lớp ít ảnh hưởng lớp khác. High Cohesion (gắn kết cao): mỗi lớp chỉ tập trung vào một nhóm trách nhiệm liên quan chặt chẽ, dễ bảo trì và tái sử dụng.' },
-          { id: 'oo6', q: 'Trình bày 5 nguyên lý SOLID ngắn gọn?', a: 'S: Một lớp 1 lý do thay đổi; O: Mở cho mở rộng, đóng cho sửa đổi; L: Lớp con thay thế được lớp cha không phá vỡ hành vi; I: Tách nhỏ interface thay vì một interface phình to; D: Phụ thuộc vào abstraction (interface), không phụ thuộc chi tiết cài đặt.' },
-          { id: 'oo7', q: 'Khi nào áp dụng Strategy Pattern và Observer Pattern?', a: 'Strategy khi cần thay đổi linh hoạt thuật toán/hành vi lúc chạy (ví dụ: nhiều phương thức thanh toán). Observer khi cần cơ chế thông báo tự động 1-nhiều: khi đối tượng Subject đổi trạng thái, các Observer đăng ký tự động cập nhật.' },
-          { id: 'oo8', q: 'Các bước làm bài tự luận vẽ Use Case & Class Diagram từ đề bài văn bản?', a: 'Bước 1: Gạch chân danh từ để tìm Actor & Lớp thực thể. Bước 2: Gạch chân động từ để tìm Use Case & Phương thức. Bước 3: Xác định quan hệ & bội số. Bước 4: Rà soát lại đầy đủ thuộc tính, kiểu dữ liệu, phạm vi (+/-/#) trên Class Diagram.' }
+        "title": "2. Agile & Scrum (Bài 3)",
+        "items": [
+          "Hoan nghênh thay đổi yêu cầu ngay cả ở giai đoạn muộn.",
+          "3 vai trò Scrum (PO, Scrum Master, Dev Team) & 4 sự kiện (Sprint Planning, Daily Scrum 15p, Sprint Review trình diễn sản phẩm, Sprint Retrospective cải tiến quy trình)."
         ]
       },
       {
-        id: 'kndmst',
-        code: '1222810.2610.23.89',
-        name: 'Khởi nghiệp và đổi mới sáng tạo',
-        shortName: 'KN&DMST',
-        date: '2026-12-17',
-        time: '7h00',
-        room: 'E2.201',
-        session: '1C1',
-        format: 'Thuyết trình Startup',
-        shortFormat: 'Thuyết trình',
-        formatType: 'present',
-        quizSubjectId: null,
-        hasGuide: true,
-        resources: [
-          { label: 'Live Demo sản phẩm Startup: ViTudy', sub: 'https://namtacozz.github.io/ViTudy/', url: 'https://namtacozz.github.io/ViTudy/' }
-        ],
-        topics: [
-          { title: '1. Vấn đề & Giải pháp Startup ViTudy', items: ['Vấn đề: Sinh viên/người tự học phải mở hàng loạt tab PDF, sổ tay, nháp rời rạc gây phân mảnh tập trung.', 'Giải pháp: Mặt bàn học vô tận 60fps GPU (pan/zoom, Minimap) + Sách mở đôi 2.5D lật trang uốn cong + Ghi chú công thức KaTeX, OCR (Tesseract.js) và giấy nháp trên cùng một không gian.', 'Công nghệ lõi: Next.js 15, React 19, Three.js, pdfjs-dist, KaTeX, IndexedDB (offline) & Supabase.'] },
-          { title: '2. Mô hình Kinh doanh & 9 Ô BMC (Chương 3)', items: ['3 câu hỏi cốt lõi mô hình kinh doanh (TS. Nguyễn Quang Như Quỳnh): (1) Kiếm tiền thế nào (Revenue Stream Mix)? (2) Cân đối dòng thu với cơ cấu chi phí ra sao? (3) Thích ứng thế nào khi một nhân tố thay đổi?', 'Customer Segments & Value Propositions: Sinh viên ĐH/người tự học cần không gian đọc PDF/DOCX/XLSX liền mạch, không chuyển tab.', 'Revenue Streams: Freemium (miễn phí bản web cá nhân) + Pro/Team (đồng bộ Cloud Supabase, OCR nâng cao, phòng học nhóm).'] },
-          { title: '3. Thiết kế Sản phẩm Tối thiểu MVP (Chương 4)', items: ['Tập trung đúng tính năng lõi giải quyết nỗi đau chính (Mặt bàn kéo thả vô tận + Sách 2.5D + Minimap), tránh ôm đồm tính năng phụ.', 'Kiểm chứng giả thuyết theo vòng lặp Build–Measure–Learn qua bản Live Demo thực tế để đo mức độ giữ chân người học.'] },
-          { title: '4. Báo cáo cá nhân & Chu trình Phản tư Gibbs', items: ['6 bước Gibbs: Description (Mô tả) → Feelings (Cảm xúc) → Evaluation (Đánh giá) → Analysis (Phân tích) → Conclusion (Kết luận) → Action Plan (Kế hoạch hành động).', 'Yêu cầu học thuật: Mọi nhận định liên quan tài liệu tham khảo phải trích dẫn trực tiếp trong đoạn văn và liệt kê đầy đủ ở cuối bài.'] }
-        ],
-        qaList: [
-          { id: 'kn1', q: 'Sản phẩm ViTudy giải quyết nỗi đau (Pain Point) gì cho khách hàng mục tiêu?', a: 'Người học hiện nay bị phân mảnh ngữ cảnh khi phải chuyển liên tục giữa trình đọc PDF, ứng dụng ghi chú, bảng tính và giấy nháp. ViTudy gom toàn bộ lên một mặt bàn vô tận 60fps với sách 2.5D mở đôi, giữ mạch tập trung liên tục.' },
-          { id: 'kn2', q: 'Điểm khác biệt cạnh tranh (USP) của ViTudy so với Notion hay GoodNotes là gì?', a: 'Notion thiên về văn bản tuyến tính, GoodNotes phụ thuộc thiết bị bảng vẽ; ViTudy chạy trực tiếp trên trình duyệt với cơ chế mặt bàn không gian 2.5D (pan/zoom, minimap, tách trang rời, lật trang 3D, đọc trực tiếp PDF/Word/Excel + KaTeX).' },
-          { id: 'kn3', q: '3 câu hỏi cốt lõi khi trình bày Mô hình kinh doanh (Chương 3) là gì?', a: '(1) Bạn kiếm tiền như thế nào (Revenue Stream Mix)? (2) Bạn cân đối các dòng thu nhập với cơ cấu chi phí ra sao? (3) Bạn điều chỉnh và thích ứng thế nào nếu một cấu phần trong mô hình thay đổi?' },
-          { id: 'kn4', q: 'MVP (Minimum Viable Product) của ViTudy gồm những gì và kiểm chứng ra sao?', a: 'MVP tập trung vào lõi: Mặt bàn kéo thả vô tận, trình đọc PDF/sách mở đôi 2.5D, Minimap điều hướng và lưu trạng thái cục bộ. Đã deploy bản Live Demo (namtacozz.github.io/ViTudy) để thu phản hồi trực tiếp từ sinh viên.' },
-          { id: 'kn5', q: 'Mô hình tạo doanh thu (Revenue Streams) của ViTudy có khả thi không?', a: 'Áp dụng mô hình Freemium: miễn phí trải nghiệm trên trình duyệt (lưu IndexedDB) để thu hút người dùng nhanh; thu phí gói Pro/Team theo tháng cho đồng bộ Cloud Supabase, OCR tài liệu (Tesseract) và phòng học nhóm trực tuyến.' },
-          { id: 'kn6', q: 'Chu trình phản tư Gibbs gồm 6 giai đoạn nào khi viết báo cáo cá nhân?', a: '1. Mô tả (Description) → 2. Cảm xúc (Feelings) → 3. Đánh giá (Evaluation) → 4. Phân tích (Analysis) → 5. Kết luận (Conclusion) → 6. Kế hoạch hành động (Action Plan).' }
+        "title": "3. Phân tích, Đặc tả Yêu cầu & SRS (Bài 4–6)",
+        "items": [
+          "Yêu cầu chức năng (WHAT), Yêu cầu phi chức năng (sản phẩm/quá trình/ngoại lai — phải gắn độ đo metrics cụ thể), Yêu cầu miền (Domain).",
+          "Cấu trúc chuẩn SRS IEEE: Mở đầu, Mô tả tổng quan, Yêu cầu cụ thể (quan trọng nhất), Giao diện ngoại vi, Phụ lục & Chỉ mục.",
+          "Thẩm định yêu cầu (Validation) kiểm tra tính đúng, đủ, nhất quán trước khi thiết kế."
         ]
       },
       {
-        id: 'net',
-        code: '1223050.2610.23.89',
-        name: 'Lập trình .NET',
-        shortName: '.NET',
-        date: '2026-12-19',
-        time: '9h00',
-        room: 'H206',
-        session: '2C2',
-        format: 'TN + Code & Vấn đáp',
-        shortFormat: 'TN + Code',
-        formatType: 'tn-code',
-        quizSubjectId: 'net',
-        hasGuide: true,
-        resources: [
-          { label: 'Slide .NET LT Windows (SharePoint Thầy/Cô — cần tài khoản DUT)', sub: 'LMS_DUT/Slide_GiaoTrinh/Slide/Slide_NET_LTWindows', url: NET_SHAREPOINT_URL },
-          { label: 'OneDrive — Lập trình .NET (Semester 04)', sub: 'Midterm & Final exam, NET_Programming_Public, Thư mục Vấn đáp', url: ONEDRIVE_ROOT_URL }
-        ],
-        topics: [
-          { title: '1. C# OOP & Từ khóa cốt lõi', items: ['Phân biệt const (compile-time) vs readonly (runtime/constructor).', 'Phân biệt ref (phải khởi tạo trước) vs out (gán trong hàm) vs params.', 'Phân biệt virtual/override (đa hình động) vs new (ẩn phương thức); abstract class vs interface.'] },
-          { title: '2. Delegate, Event, Lambda & LINQ', items: ['Delegate (Action, Func, Predicate), Multicast Delegate và Event (đóng gói ngăn gán đè bên ngoài).', 'LINQ to Objects / Entities: Where, Select, OrderBy, GroupBy, FirstOrDefault vs SingleOrDefault, Deferred Execution.'] },
-          { title: '3. ADO.NET, Entity Framework & WinForms', items: ['ADO.NET Connected (SqlConnection, SqlCommand, SqlDataReader) vs Disconnected (SqlDataAdapter, DataSet).', 'Luôn bọc SqlConnection trong using(...) để tự động Dispose và dùng SqlParameter chống SQL Injection.', 'WinForms: DataGridView BindingSource, Validate sự kiện, tránh đóng băng UI bằng async/await.'] }
-        ],
-        qaList: [
-          { id: 'nt1', q: 'Phân biệt const và readonly trong C#?', a: 'const mặc định là static và bắt buộc biết giá trị ngay lúc biên dịch (compile-time). readonly có thể gán giá trị lúc khai báo hoặc bên trong Constructor (runtime), sau đó không thể thay đổi.' },
-          { id: 'nt2', q: 'Khi vấn đáp code WinForms/ADO.NET, làm sao tránh SQL Injection và rò rỉ kết nối?', a: 'Bọc SqlConnection và SqlCommand trong khối using (tự gọi Dispose() đóng kết nối kể cả khi có ngoại lệ) và truyền tham số qua cmd.Parameters.AddWithValue(...) thay vì nối chuỗi SQL.' },
-          { id: 'nt3', q: 'Phân biệt ExecuteReader, ExecuteNonQuery và ExecuteScalar trong ADO.NET?', a: 'ExecuteReader dùng cho SELECT trả về nhiều dòng (SqlDataReader); ExecuteNonQuery dùng cho INSERT/UPDATE/DELETE trả về số dòng ảnh hưởng; ExecuteScalar trả về 1 giá trị đơn lẻ (như COUNT(*)).' },
-          { id: 'nt4', q: 'Event khác Delegate ở điểm nào khi thầy hỏi vấn đáp?', a: 'Event là một lớp vỏ đóng gói quanh Delegate: bên ngoài lớp chỉ được phép đăng ký (+=) hoặc hủy đăng ký (-=), không thể gán đè (=) hay kích hoạt (Invoke) trực tiếp từ bên ngoài.' },
-          { id: 'nt5', q: 'FirstOrDefault() khác SingleOrDefault() thế nào trong LINQ?', a: 'FirstOrDefault() trả về phần tử đầu tiên khớp (hoặc mặc định nếu rỗng) dù có nhiều phần tử khớp. SingleOrDefault() ném ngoại lệ nếu có từ 2 phần tử khớp trở lên.' },
-          { id: 'nt6', q: 'Khi chạy tác vụ nặng trên WinForms, vì sao dùng async/await thay vì gọi đồng bộ?', a: 'Gọi đồng bộ sẽ chặn UI Thread làm form bị treo (Not Responding). Dùng async/await giải phóng UI Thread trong lúc chờ I/O hoặc Task, sau đó tự đồng bộ lại ngữ cảnh để cập nhật control an toàn.' }
-        ]
-      },
-      {
-        id: 'java',
-        code: '1223060.2610.23.89',
-        name: 'Lập trình Java',
-        shortName: 'Java',
-        date: '2026-12-21',
-        time: '9h00',
-        room: 'C1.201',
-        session: '2C2',
-        format: 'Trắc nghiệm',
-        shortFormat: 'TN',
-        formatType: 'tn',
-        quizSubjectId: 'java',
-        hasGuide: false,
-        resources: [
-          { label: 'OneDrive — Lập trình Java (Semester 04)', sub: 'Tài Liệu Học Phần, Midterm exam, Final exam, Bài Tập Thực Hành', url: ONEDRIVE_ROOT_URL }
-        ]
-      },
-      {
-        id: 'qlda',
-        code: '1223080.2610.23.89',
-        name: 'Quản lý dự án CNTT',
-        shortName: 'QLDA',
-        date: '2026-12-23',
-        time: '9h00',
-        room: 'C1.201',
-        session: '2C2',
-        format: 'Trắc nghiệm',
-        shortFormat: 'TN',
-        formatType: 'tn',
-        quizSubjectId: 'qlda',
-        hasGuide: false,
-        resources: [
-          { label: 'OneDrive — Quản lý dự án CNTT (Semester 06)', sub: 'Slides, Docs, QLDA - Agile Scrum.m4a, QLDA - Thi cuối kỳ.m4a', url: ONEDRIVE_ROOT_URL }
-        ]
-      },
-      {
-        id: 'gtnm',
-        code: '1223180.2610.23.89',
-        name: 'Giao tiếp người máy (HCI)',
-        shortName: 'GTNM',
-        date: '2026-12-26',
-        time: '9h00',
-        room: 'F407',
-        session: '2C2',
-        format: 'Vấn đáp',
-        shortFormat: 'Vấn đáp',
-        formatType: 'oral',
-        quizSubjectId: null,
-        hasGuide: true,
-        resources: [],
-        topics: [
-          { title: '1. Tổng quan HCI (Chương 1 — Thầy Đặng Hoài Phương)', items: ['HCI nghiên cứu sự tương tác giữa người và máy tính (bao gồm cả phần cứng và phần mềm).', 'Giao diện quyết định ngay từ đầu việc người dùng có chịu sử dụng phần mềm hay không.', 'Nguyên tắc vàng: "Dễ sử dụng = Quen thuộc" — người dùng nhận ra được các Thành ngữ giao diện (Interface Idioms) đã quen dùng.'] },
-          { title: '2. Người dùng & Tâm lý sử dụng (Chương 2)', items: ['Instant Gratification (Thỏa mãn tức thì): Người dùng muốn biết dùng ngay lập tức hoặc thực hiện được một chức năng chính ngay khi mở app.', 'Satisficing: Người dùng thích mất ít thời gian để đạt kết quả chấp nhận được hơn là mất nhiều thời gian để đạt kết quả hoàn hảo.', 'Deferred Choices (Trì hoãn lựa chọn): Không bắt người dùng nhập quá nhiều dữ liệu ngay đầu (ví dụ: đăng nhập nhanh bằng liên kết).'] },
-          { title: '3. Tổ chức Nội dung & Kiến trúc Thông tin (Chương 3)', items: ['Information Architecture là nghệ thuật tổ chức không gian thông tin: Nội dung được tổ chức qua Danh từ; Tác vụ qua Động từ.', 'Danh sách đối tượng (emails, sách, giao dịch...) & Danh sách tác vụ: Các tác vụ thường dùng nhất phải được đưa ra trước.'] },
-          { title: '4. Bố cục Giao diện (Chương 4)', items: ['Phân cấp trực quan (Visual Hierarchy): Làm nổi bật nội dung/chức năng quan trọng nhất bằng kích thước to hơn, hiệu ứng 3D hoặc chuyển động.', 'Phân nhóm (Grouping): Gom nội dung liên quan theo nguyên lý Gestalt.', 'Dòng trực quan (Visual Flow) & Visual Framework: Sử dụng nhất quán một khung bố cục căn bản cho mọi trang.'] },
-          { title: '5. Định hướng & Tác vụ (Chương 5 & 6)', items: ['Biển chỉ đường (Signposts): Breadcrumb, tiêu đề, menu active giúp người dùng xác định vị trí hiện tại.', 'Chi phí định hướng (Navigation Cost): Tối ưu cho số đông người dùng, giảm số bước chuyển trang.', 'Button & Control: Ưu tiên button/control truyền thống, nổi khối rõ, phản hồi trạng thái khi di chuột/bấm.'] },
-          { title: '6. Nhập liệu & Đồ họa Thông tin (Chương 7 & 8)', items: ['Nguyên tắc nhập liệu: Tránh bắt nhập dữ liệu thủ công, cung cấp giá trị mặc định và danh sách chọn.', 'Các mẫu thiết kế nhập liệu: Forgiving Format, Structured Format, Fill-in-the-Blanks, Input Hints, Input Prompt, Autocompletion, Dropdown Chooser.', 'Đồ họa thông tin: Dùng bản đồ, biểu đồ, bảng trực quan thay cho chữ dài ("A picture is worth a thousand words").'] }
-        ],
-        qaList: [
-          { id: 'hc1', q: 'Vì sao trong Chương 1 nói "Dễ sử dụng = Quen thuộc" và Interface Idioms là gì?', a: 'Người dùng chuyển thói quen từ các phần mềm họ đã biết sang phần mềm mới. Interface Idioms (Thành ngữ giao diện) là các quy ước thiết kế phổ biến (như biểu tượng kính lúp = tìm kiếm, giỏ hàng = mua sắm) giúp người dùng nhận ra chức năng ngay mà không cần học lại.' },
-          { id: 'hc2', q: 'Giải thích 3 đặc điểm tâm lý người dùng: Instant Gratification, Satisficing và Deferred Choices?', a: 'Instant Gratification: muốn dùng được ngay chức năng chính khi mới mở. Satisficing: chấp nhận phương án đủ tốt miễn nhanh và tốn ít công sức. Deferred Choices: trì hoãn việc bắt người dùng khai báo/nhập liệu chi tiết khi chưa thật sự cần.' },
-          { id: 'hc3', q: 'Phân cấp trực quan (Visual Hierarchy) và Dòng trực quan (Visual Flow) là gì?', a: 'Visual Hierarchy là cách làm nổi bật nội dung quan trọng nhất bằng kích thước lớn hơn, màu sắc tương phản, hiệu ứng 3D hoặc chuyển động. Visual Flow là trình tự mắt người dùng quét qua giao diện theo các điểm nhấn đó.' },
-          { id: 'hc4', q: 'Biển chỉ đường (Signposts) và Chi phí định hướng (Navigation Cost) trong Chương 5?', a: 'Signposts là các dấu hiệu trên giao diện (Breadcrumb, tiêu đề trang, tab đang chọn) giúp người dùng biết "Tôi đang ở đâu?". Navigation Cost là công sức tìm kiếm và chuyển trang — thiết kế tốt phải giảm tối đa chi phí này cho số đông người dùng.' },
-          { id: 'hc5', q: 'Kể tên các nguyên tắc và mẫu thiết kế giao diện nhập liệu (Chương 7)?', a: 'Nguyên tắc: Tránh bắt nhập dữ liệu, cung cấp mặc định, ưu tiên danh sách lựa chọn. Mẫu thiết kế: Forgiving Format (nhận nhiều định dạng), Structured Format, Fill-in-the-Blanks, Input Hints/Prompt, Autocompletion, Dropdown Chooser.' },
-          { id: 'hc6', q: 'Phân biệt Information Architecture theo góc độ Nội dung và Tác vụ (Chương 3)?', a: 'Nội dung trả lời "Hệ thống chứa gì?" (thường biểu diễn bằng Danh từ — sách, hóa đơn, email). Tác vụ trả lời "Người dùng làm gì?" (thường là Động từ — tìm kiếm, đặt hàng, và tác vụ dùng nhiều nhất phải đặt ra trước).' },
-          { id: 'hc7', q: 'Luật Fitts và Luật Hick ứng dụng thế nào khi thiết kế Button và Menu?', a: 'Luật Fitts: nút bấm hay dùng cần kích thước đủ lớn và đặt ở vị trí dễ chạm/click. Luật Hick: giảm số lượng lựa chọn đồng cấp bằng cách phân nhóm hợp lý để rút ngắn thời gian ra quyết định của người dùng.' },
-          { id: 'hc8', q: 'Kể tên các tiêu chí Usability và Heuristic phổ biến của Jakob Nielsen?', a: '5 tiêu chí Usability: Dễ học, Hiệu quả, Dễ nhớ, Ít lỗi, Hài lòng. Heuristic nổi bật: Hiển thị trạng thái hệ thống rõ ràng; Trao quyền Undo; Nhất quán & chuẩn mực; Ngăn ngừa lỗi; Nhận biết thay vì bắt nhớ.' }
-        ]
-      },
-      {
-        id: 'pbl',
-        code: '1223070.2610.23.89A',
-        name: 'PBL - Dự án Công nghệ phần mềm',
-        shortName: 'PBL (XimiLib)',
-        date: '2026-12-29',
-        time: '7h00',
-        room: 'E2.301',
-        session: '1A1',
-        format: 'Vấn đáp Dự án',
-        shortFormat: 'Vấn đáp',
-        formatType: 'oral',
-        quizSubjectId: null,
-        hasGuide: true,
-        resources: [
-          { label: 'OneDrive — PBL 3 Dự án CNPM (Semester 04)', sub: 'YeuCau_PBL_3_Dự án CNPM.docx, My team PBL3 - Library Management, Report', url: ONEDRIVE_ROOT_URL }
-        ],
-        topics: [
-          { title: '1. Tổng quan XimiLib v1.1.0 & Phân công Nhóm', items: ['Tên hệ thống: XimiLib — Hệ thống Quản lý Thư viện (Thư viện làng Xì Mi).', 'Stack: Java 21 LTS (Swing + FlatLaf) + Apache Maven 3.8+ + MySQL 8.0+ (JDBC thuần DriverManager).', 'Nhóm tác giả: Nguyễn Việt Nhật (Tech Lead — Clean Architecture, RBAC), Lê Võ Thành Nam (BE — Mượn-Trả, FSM, VietQR SePay), Phan Vũ Xuân Kiên (FE/DB — 23 bảng MySQL, FlatLaf, Digital Card).'] },
-          { title: '2. Cơ sở dữ liệu 23 bảng & Quy trình Migrations', items: ['Chuỗi 5 migrations tuần tự: V1__initial_schema → V2__srs_schema_updates → V3__enforce_bcrypt_passwords → V4__report_and_search_indexes → V5__srs_alignment_and_audit.', 'Dữ liệu mẫu: Nạp sẵn 221 đầu sách qua seed_books.sql.', 'Transaction: Tắt autoCommit (commit/rollback) khi lập/trả phiếu mượn nhiều sách để bảo đảm toàn vẹn dữ liệu.'] },
-          { title: '3. Bảo mật BCrypt (BR-10), RBAC & FSM Mượn–Trả', items: ['Chính sách mật khẩu BR-10: Mã hóa BCrypt (tối thiểu 8 ký tự, gồm ≥1 chữ hoa, ≥1 số, ≥1 ký tự đặc biệt).', '3 vai trò RBAC: Admin (Toàn quyền hệ thống), Thủ thư (Kho sách, Mượn/Trả, Gia hạn, Phạt), Độc giả (Tra cứu, Lịch sử, Thẻ thư viện QR).', 'FSM Mượn–Trả + Thanh toán VietQR qua SePay API + 100% PreparedStatement chống SQL Injection.'] }
-        ],
-        qaList: [
-          { id: 'pb1', q: 'Vì sao nhóm chọn Clean Architecture cho ứng dụng Desktop Java Swing XimiLib?', a: 'Giúp tách biệt hoàn toàn giao diện Swing FlatLaf khỏi logic nghiệp vụ và truy vấn SQL (JDBC). Nhờ đó có thể kiểm thử từng nghiệp vụ Mượn-Trả/RBAC độc lập và bảo trì dễ dàng không bị rối code trong Form.' },
-          { id: 'pb2', q: 'Nghiệp vụ Mượn–Trả áp dụng FSM (Finite State Machine) như thế nào?', a: 'Mỗi phiếu mượn/bản sao sách chỉ được chuyển qua các trạng thái hợp lệ (ví dụ: Đang chờ → Đang mượn → Đã trả / Quá hạn → Đã thanh toán phạt), chặn mọi thao tác nhảy cóc hoặc trả sách 2 lần.' },
-          { id: 'pb3', q: 'Hệ thống tổ chức Migrations CSDL và bảo mật mật khẩu theo quy tắc BR-10 ra sao?', a: 'CSDL gồm 23 bảng MySQL được quản lý qua 5 file migration (V1→V5) kèm seed 221 đầu sách. Mật khẩu người dùng được băm bằng BCrypt ở V3, tuân thủ BR-10 (tối thiểu 8 ký tự, có chữ hoa, số và ký tự đặc biệt).' },
-          { id: 'pb4', q: 'Khi lập phiếu mượn nhiều cuốn sách cùng lúc, làm sao đảm bảo toàn vẹn dữ liệu trong MySQL?', a: 'Sử dụng JDBC Transaction: tắt autoCommit (conn.setAutoCommit(false)), thực hiện chèn phiếu mượn + chi tiết + trừ tồn kho sách. Nếu bất kỳ bước nào lỗi thì rollback(), thành công hết mới commit().' },
-          { id: 'pb5', q: 'Cơ chế thanh toán VietQR qua SePay API và Thẻ thư viện QR hoạt động thế nào?', a: 'Hệ thống sinh mã VietQR kèm mã giao dịch duy nhất theo số tiền phạt, sau đó đối soát trạng thái giao dịch qua SePay API (polling kiểm tra định kỳ) để tự động xác nhận thanh toán và cập nhật phiếu. Độc giả cũng có Digital Card QR để quét nhanh.' },
-          { id: 'pb6', q: 'Trong Java Swing, làm sao tránh đơ giao diện khi gọi DB hoặc gọi SePay API?', a: 'Tuân thủ quy tắc Event Dispatch Thread (EDT): mọi tác vụ I/O mạng/DB chạy trên luồng nền (SwingWorker / ExecutorService), chỉ cập nhật giao diện FlatLaf qua SwingUtilities.invokeLater().' }
+        "title": "4. Lập trình, Bảo trì & Kiểm thử (Chap 6–7)",
+        "items": [
+          "Coding Standards + Refactoring (cải thiện cấu trúc không đổi hành vi) + 4 loại bảo trì (Corrective, Adaptive, Perfective, Preventive).",
+          "4 cấp độ kiểm thử: Unit → Integration (Top-down/Stub vs Bottom-up/Driver) → System → Acceptance (Alpha/Beta).",
+          "Hộp đen (Phân vùng tương đương, Giá trị biên) vs Hộp trắng (Độ phủ lệnh, Độ phủ nhánh) + Kiểm thử hồi quy (Regression)."
         ]
       }
-    ];
+    ],
+    "qaList": [
+      {
+        "id": "cn1",
+        "q": "Phân biệt Verification và Validation trong Công nghệ phần mềm?",
+        "a": "Verification ('Are we building the product right?') kiểm tra sản phẩm có tuân thủ đúng đặc tả/thiết kế kỹ thuật hay không. Validation ('Are we building the right product?') kiểm tra sản phẩm có đáp ứng đúng nhu cầu thực tế của khách hàng hay không."
+      },
+      {
+        "id": "cn2",
+        "q": "Phân biệt Kiểm thử Hộp đen (Black-box) và Hộp trắng (White-box)?",
+        "a": "Hộp đen kiểm thử chức năng đầu vào/đầu ra dựa trên tài liệu đặc tả/SRS (dùng Phân vùng tương đương, Giá trị biên) mà không xem code. Hộp trắng kiểm tra cấu trúc luồng điều khiển bên trong mã nguồn (độ phủ câu lệnh, độ phủ nhánh)."
+      },
+      {
+        "id": "cn3",
+        "q": "Khi nào áp dụng Kiểm thử hồi quy (Regression Testing) và mục đích là gì?",
+        "a": "Thực hiện mỗi khi sửa lỗi, thêm tính năng mới hoặc Refactoring để chắc chắn thay đổi mới không vô tình làm hỏng các chức năng đã chạy đúng trước đó."
+      },
+      {
+        "id": "cn4",
+        "q": "Phân biệt 4 loại bảo trì phần mềm (Corrective, Adaptive, Perfective, Preventive)?",
+        "a": "Corrective: sửa lỗi sau bàn giao; Adaptive: thích nghi môi trường OS/DB/phần cứng mới; Perfective: nâng cấp tính năng/hiệu năng theo yêu cầu mới; Preventive: tái cấu trúc phòng ngừa lỗi tiềm ẩn."
+      },
+      {
+        "id": "cn5",
+        "q": "Tại sao mọi yêu cầu phi chức năng (NFR) trong SRS phải gắn độ đo (metrics)?",
+        "a": "Vì các mô tả định tính như 'nhanh', 'thân thiện', 'an toàn' rất mơ hồ và dễ gây tranh chấp khi nghiệm thu; gắn con số cụ thể (thời gian phản hồi < 2s, chịu tải 500 user đồng thời) giúp kiểm thử và nghiệm thu khách quan."
+      },
+      {
+        "id": "cn6",
+        "q": "Phân biệt chiến lược tích hợp Top-down và Bottom-up?",
+        "a": "Top-down đi từ module điều khiển cấp cao xuống và dùng Stub để giả lập module con chưa viết. Bottom-up đi từ module cấp thấp lên và dùng Driver để gọi kiểm thử module con."
+      }
+    ]
+  },
+  {
+    "id": "pttkhdt",
+    "code": "1222160.2610.23.89",
+    "name": "Phân tích và thiết kế hướng đối tượng",
+    "shortName": "PT&TKHDT",
+    "date": "2026-12-11",
+    "time": "9h00",
+    "room": "H207",
+    "session": "2C2",
+    "format": "Tự luận",
+    "shortFormat": "TL",
+    "formatType": "tl",
+    "quizSubjectId": null,
+    "hasGuide": true,
+    "topics": [
+      {
+        "title": "1. Use Case & Yêu cầu (OOAD 4)",
+        "items": [
+          "Xác định Actor chính/phụ và Use Case từ đặc tả nghiệp vụ.",
+          "Quan hệ: <<include>> (bắt buộc luôn gọi), <<extend>> (tùy chọn tại Extension Point), Generalization (kế thừa Actor/Use Case: lớp con kế thừa toàn bộ liên kết của lớp cha)."
+        ]
+      },
+      {
+        "title": "2. Cấu trúc Tĩnh & Class Diagram (OOAD 5)",
+        "items": [
+          "Association (bội số 1..*, 0..1), ràng buộc {xor} khi đối tượng chỉ tham gia 1 trong nhiều liên kết, tự liên kết (self-association).",
+          "Aggregation (thoi rỗng — tồn tại độc lập) vs Composition (thoi đặc — phụ thuộc vòng đời).",
+          "Chuyển Class Diagram sang CSDL quan hệ: tách bảng trung gian cho M-N; 3 cách ánh xạ kế thừa."
+        ]
+      },
+      {
+        "title": "3. Mô hình Động: Interaction, Activity & State (OOAD 6)",
+        "items": [
+          "Sequence Diagram: Lifeline, Activation bar, Sync/Async message, khung alt (if-else), opt (if đơn), loop (vòng lặp).",
+          "Activity Diagram: Swimlane phân vai, Fork/Join (song song), Decision/Merge.",
+          "State Machine Diagram: Trạng thái, sự kiện chuyển trạng thái, Guard condition [điều kiện]."
+        ]
+      },
+      {
+        "title": "4. Kiến trúc, Component & Package Diagram (OOAD 7 + Đề Test)",
+        "items": [
+          "Package Diagram: nhóm các lớp liên quan; <<import>> cho phép truy cập phần tử giữa các package; tránh gom phần tử ổn định và không ổn định chung gói; ServiceLayer không chứa UI.",
+          "Component Diagram: gồm class, interface, artifact; Provided Interface (kẹo mút tròn) vs Required Interface (ổ cắm bán nguyệt).",
+          "Delegation Connector (chuyển tiếp yêu cầu từ Port vào thành phần bên trong) vs Assembly Connector (nối interface giữa 2 component)."
+        ]
+      },
+      {
+        "title": "5. 9 Mẫu GRASP (OOAD 8 + Đề GRASP)",
+        "items": [
+          "Creator: B tạo A nếu B chứa/tổng hợp A, B ghi nhận A, B dùng sát A hoặc có dữ liệu khởi tạo A.",
+          "Information Expert: giao trách nhiệm cho lớp có đủ thông tin cần thiết.",
+          "Controller: lớp đầu tiên sau tầng UI nhận thông điệp hệ thống (Facade hoặc Use-Case Controller).",
+          "Low Coupling & High Cohesion: khi tăng Cohesion thì Coupling giảm, giúp hệ thống dễ thích ứng thay đổi."
+        ]
+      },
+      {
+        "title": "6. SOLID & GoF Design Patterns (OOAD 8–9)",
+        "items": [
+          "SOLID: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.",
+          "GoF hay ra đề tự luận: Singleton, Factory Method, Strategy (đổi thuật toán lúc chạy), Observer (cập nhật 1-nhiều), MVC."
+        ]
+      }
+    ],
+    "qaList": [
+      {
+        "id": "oo1",
+        "q": "Phân biệt quan hệ <<include>> và <<extend>> trong Use Case Diagram?",
+        "a": "<<include>> biểu diễn hành vi bắt buộc luôn được gọi mỗi khi Use Case gốc chạy (mũi tên hướng từ gốc sang bị gọi). <<extend>> biểu diễn hành vi mở rộng tùy chọn, chỉ chạy khi thỏa điều kiện tại Extension Point (mũi tên hướng từ mở rộng về gốc)."
+      },
+      {
+        "id": "oo2",
+        "q": "Trong Use Case Diagram, khi Actor B kế thừa Actor A (mũi tên tổng quát hóa từ B về A) thì điều gì đúng?",
+        "a": "Actor B (lớp con) kế thừa toàn bộ các liên kết (associations) của A và có thể thực thi tất cả Use Case mà A thực hiện được, cộng thêm các Use Case riêng của B."
+      },
+      {
+        "id": "oo3",
+        "q": "Phân biệt Aggregation (tập hợp), Composition (hợp thành) và ràng buộc {xor} trong Class Diagram?",
+        "a": "Aggregation (thoi rỗng) cho phép thành phần con tồn tại độc lập khi cha bị hủy. Composition (thoi đặc) ràng buộc vòng đời chặt: cha bị hủy thì con hủy theo. Ràng buộc {xor} quy định tại một thời điểm đối tượng chỉ được tham gia tối đa một trong các liên kết được nhóm {xor}."
+      },
+      {
+        "id": "oo4",
+        "q": "Phân biệt Delegation Connector và Assembly Connector trong UML Component Diagram (Đề Architecture)?",
+        "a": "Delegation Connector nằm bên trong một Component để chuyển tiếp yêu cầu từ Port bên ngoài vào thành phần/cài đặt bên trong. Assembly Connector nối trực tiếp Required Interface của Component này với Provided Interface của Component khác."
+      },
+      {
+        "id": "oo5",
+        "q": "Trong Package Diagram, dấu hiệu nào cho thấy một Package bị thiếu tính gắn kết (lacks cohesion) và rủi ro khi gom chung phần tử ổn định/không ổn định?",
+        "a": "Dấu hiệu thiếu cohesion là Package chứa nhiều phần tử không liên quan, ít hoặc không cộng tác với nhau. Nếu gom phần tử hay thay đổi (unstable) chung với phần tử ổn định (stable), mọi sửa đổi thường xuyên có nguy cơ phá vỡ các tính năng ổn định."
+      },
+      {
+        "id": "oo6",
+        "q": "Theo mẫu GRASP Creator, khi nào lớp B chịu trách nhiệm tạo thể hiện lớp A?",
+        "a": "Giao trách nhiệm tạo A cho B khi B chứa hoặc tổng hợp A, B ghi nhận (records) A, B sử dụng sát sao (closely uses) A, hoặc B nắm giữ dữ liệu khởi tạo cho A."
+      },
+      {
+        "id": "oo7",
+        "q": "Mối quan hệ điển hình giữa Coupling và Cohesion trong GRASP là gì, và mẫu nào giúp giảm tác động khi hệ thống thay đổi?",
+        "a": "Khi Cohesion (tính gắn kết) tăng thì Coupling (sự phụ thuộc) thường giảm. Cặp mẫu Low Coupling và High Cohesion là cốt lõi khi cần giảm thiểu tác động lan truyền của sự thay đổi."
+      },
+      {
+        "id": "oo8",
+        "q": "Vai trò của GRASP Controller Pattern là gì?",
+        "a": "Controller quyết định đối tượng đầu tiên nằm ngay sau tầng giao diện (UI layer) sẽ tiếp nhận và điều phối thông điệp sự kiện từ tầng UI, tránh đưa logic nghiệp vụ vào giao diện."
+      },
+      {
+        "id": "oo9",
+        "q": "Khi chuyển Class Diagram sang lược đồ CSDL quan hệ, xử lý quan hệ M-N và Kế thừa thế nào?",
+        "a": "Quan hệ M-N tách thành bảng trung gian chứa cặp khóa ngoại. Kế thừa dùng 1 trong 3 cách: (1) Single Table cho cả cây, (2) Class Table per Concrete Class, hoặc (3) Table per Type nối khóa chính."
+      },
+      {
+        "id": "oo10",
+        "q": "Trong Sequence Diagram, khi nào dùng khung alt, opt và loop?",
+        "a": "alt (Alternatives) dùng cho rẽ nhánh if-else nhiều điều kiện; opt (Option) dùng cho nhánh if đơn không có else; loop dùng cho đoạn tương tác lặp lại theo điều kiện."
+      }
+    ]
+  },
+  {
+    "id": "kndmst",
+    "code": "1222810.2610.23.89",
+    "name": "Khởi nghiệp và đổi mới sáng tạo",
+    "shortName": "KN&DMST",
+    "date": "2026-12-17",
+    "time": "7h00",
+    "room": "E2.201",
+    "session": "1C1",
+    "format": "Thuyết trình Startup",
+    "shortFormat": "Thuyết trình",
+    "formatType": "present",
+    "quizSubjectId": null,
+    "hasGuide": true,
+    "topics": [
+      {
+        "title": "1. Vấn đề & Giải pháp Startup ViTudy",
+        "items": [
+          "Vấn đề: Sinh viên/người tự học phải mở hàng loạt tab PDF, sổ tay, nháp rời rạc gây phân mảnh tập trung.",
+          "Giải pháp: Mặt bàn học vô tận 60fps GPU (pan/zoom, Minimap) + Sách mở đôi 2.5D lật trang uốn cong + Ghi chú công thức KaTeX, OCR (Tesseract.js) và giấy nháp trên cùng một không gian.",
+          "Công nghệ lõi: Next.js 15, React 19, Three.js, pdfjs-dist, KaTeX, IndexedDB (offline) & Supabase."
+        ]
+      },
+      {
+        "title": "2. Mô hình Kinh doanh & 9 Ô BMC (Chương 3)",
+        "items": [
+          "3 câu hỏi cốt lõi mô hình kinh doanh: (1) Kiếm tiền thế nào (Revenue Stream Mix)? (2) Cân đối dòng thu với cơ cấu chi phí ra sao? (3) Thích ứng thế nào khi một nhân tố thay đổi?",
+          "Customer Segments & Value Propositions: Sinh viên ĐH/người tự học cần không gian đọc PDF/DOCX/XLSX liền mạch, không chuyển tab.",
+          "Revenue Streams: Freemium (miễn phí bản web cá nhân) + Pro/Team (đồng bộ Cloud Supabase, OCR nâng cao, phòng học nhóm)."
+        ]
+      },
+      {
+        "title": "3. Thiết kế Sản phẩm Tối thiểu MVP (Chương 4)",
+        "items": [
+          "Tập trung đúng tính năng lõi giải quyết nỗi đau chính (Mặt bàn kéo thả vô tận + Sách 2.5D + Minimap), tránh ôm đồm tính năng phụ.",
+          "Kiểm chứng giả thuyết theo vòng lặp Build–Measure–Learn qua bản chạy thực tế để đo mức độ giữ chân người học."
+        ]
+      },
+      {
+        "title": "4. Báo cáo cá nhân & Chu trình Phản tư Gibbs",
+        "items": [
+          "6 bước Gibbs: Description (Mô tả) → Feelings (Cảm xúc) → Evaluation (Đánh giá) → Analysis (Phân tích) → Conclusion (Kết luận) → Action Plan (Kế hoạch hành động).",
+          "Yêu cầu học thuật: Mọi nhận định liên quan tài liệu tham khảo phải trích dẫn trực tiếp trong đoạn văn và liệt kê đầy đủ ở cuối bài."
+        ]
+      }
+    ],
+    "qaList": [
+      {
+        "id": "kn1",
+        "q": "Sản phẩm ViTudy giải quyết nỗi đau (Pain Point) gì cho khách hàng mục tiêu?",
+        "a": "Người học hiện nay bị phân mảnh ngữ cảnh khi phải chuyển liên tục giữa trình đọc PDF, ứng dụng ghi chú, bảng tính và giấy nháp. ViTudy gom toàn bộ lên một mặt bàn vô tận 60fps với sách 2.5D mở đôi, giữ mạch tập trung liên tục."
+      },
+      {
+        "id": "kn2",
+        "q": "Điểm khác biệt cạnh tranh (USP) của ViTudy so với Notion hay GoodNotes là gì?",
+        "a": "Notion thiên về văn bản tuyến tính, GoodNotes phụ thuộc thiết bị bảng vẽ; ViTudy chạy trực tiếp trên trình duyệt với cơ chế mặt bàn không gian 2.5D (pan/zoom, minimap, tách trang rời, lật trang 3D, đọc trực tiếp PDF/Word/Excel + KaTeX)."
+      },
+      {
+        "id": "kn3",
+        "q": "3 câu hỏi cốt lõi khi trình bày Mô hình kinh doanh (Chương 3) là gì?",
+        "a": "(1) Bạn kiếm tiền như thế nào (Revenue Stream Mix)? (2) Bạn cân đối các dòng thu nhập với cơ cấu chi phí ra sao? (3) Bạn điều chỉnh và thích ứng thế nào nếu một cấu phần trong mô hình thay đổi?"
+      },
+      {
+        "id": "kn4",
+        "q": "MVP (Minimum Viable Product) của ViTudy gồm những gì và kiểm chứng ra sao?",
+        "a": "MVP tập trung vào lõi: Mặt bàn kéo thả vô tận, trình đọc PDF/sách mở đôi 2.5D, Minimap điều hướng và lưu trạng thái cục bộ. Đã đưa bản chạy thực tế cho sinh viên dùng thử để thu phản hồi và cải tiến."
+      },
+      {
+        "id": "kn5",
+        "q": "Mô hình tạo doanh thu (Revenue Streams) của ViTudy có khả thi không?",
+        "a": "Áp dụng mô hình Freemium: miễn phí trải nghiệm trên trình duyệt (lưu IndexedDB) để thu hút người dùng nhanh; thu phí gói Pro/Team theo tháng cho đồng bộ Cloud Supabase, OCR tài liệu (Tesseract) và phòng học nhóm trực tuyến."
+      },
+      {
+        "id": "kn6",
+        "q": "Chu trình phản tư Gibbs gồm 6 giai đoạn nào khi viết báo cáo cá nhân?",
+        "a": "1. Mô tả (Description) → 2. Cảm xúc (Feelings) → 3. Đánh giá (Evaluation) → 4. Phân tích (Analysis) → 5. Kết luận (Conclusion) → 6. Kế hoạch hành động (Action Plan)."
+      }
+    ]
+  },
+  {
+    "id": "net",
+    "code": "1223050.2610.23.89",
+    "name": "Lập trình .NET",
+    "shortName": ".NET",
+    "date": "2026-12-19",
+    "time": "9h00",
+    "room": "H206",
+    "session": "2C2",
+    "format": "TN + Code & Vấn đáp",
+    "shortFormat": "TN + Code",
+    "formatType": "tn-code",
+    "quizSubjectId": "net",
+    "hasGuide": true,
+    "topics": [
+      {
+        "title": "1. C# OOP, Struct, Property & Indexer (Đề CK 2025)",
+        "items": [
+          "Property có thể là static member, còn Indexer (this[int i]) luôn là instance member.",
+          "Struct là value type, có thể triển khai interface nhưng KHÔNG thể kế thừa từ struct/class khác.",
+          "Phân biệt const (compile-time) vs readonly (runtime/constructor); virtual/override (đa hình) vs new (ẩn)."
+        ]
+      },
+      {
+        "title": "2. Windows Forms & Sự kiện Vòng đời",
+        "items": [
+          "Form Load chỉ chạy 1 lần khi mở Form; Activate / Deactivate có thể xảy ra nhiều lần khi chuyển qua lại giữa các cửa sổ.",
+          "MenuStrip chứa ToolStripMenuItem, ToolStripSeparator, ToolStripComboBox, ToolStripTextBox.",
+          "Duyệt kết quả bằng foreach và tránh treo UI khi gọi DB bằng async/await."
+        ]
+      },
+      {
+        "title": "3. ADO.NET, LINQ & Xử lý Ngoại lệ",
+        "items": [
+          "DataSet hỗ trợ kiến trúc Disconnected (ngắt kết nối), DataReader hỗ trợ Connected (chỉ đọc tiến tới).",
+          "Bọc SqlConnection trong using(...) để tự động Dispose và dùng SqlParameter chống SQL Injection.",
+          "Khối finally luôn thực thi kể cả có hay không có ngoại lệ (dùng để đóng kết nối DB/mạng)."
+        ]
+      }
+    ],
+    "qaList": [
+      {
+        "id": "nt1",
+        "q": "Phân biệt Property và Indexer, Struct và Class trong C# (theo đề CK .NET 2025)?",
+        "a": "Property có thể khai báo static hoặc instance, còn Indexer luôn là instance member. Struct là value type trên stack, có thể implement interface nhưng không kế thừa được từ struct/class khác (trừ ngầm định ValueType)."
+      },
+      {
+        "id": "nt2",
+        "q": "Trong WinForms, sự kiện nào xảy ra nhiều lần trên Main Window và sự kiện nào chỉ xảy ra một lần?",
+        "a": "Load chỉ xảy ra 1 lần khi nạp Form; Closing/Closed xảy ra khi đóng. Activate và Deactivate xảy ra nhiều lần mỗi khi cửa sổ nhận hoặc mất tiêu điểm (focus)."
+      },
+      {
+        "id": "nt3",
+        "q": "Phân biệt kiến trúc Connected (DataReader) và Disconnected (DataSet/DataAdapter) trong ADO.NET?",
+        "a": "SqlDataReader giữ kết nối liên tục với DB để đọc tuần tự từng dòng (nhanh, nhẹ). DataSet lưu dữ liệu cục bộ trên RAM theo mô hình Disconnected, làm việc xong mới đồng bộ lại qua DataAdapter."
+      },
+      {
+        "id": "nt4",
+        "q": "Khi vấn đáp code WinForms/ADO.NET, làm sao tránh SQL Injection và rò rỉ kết nối?",
+        "a": "Bọc SqlConnection và SqlCommand trong khối using (hoặc đóng trong finally) và truyền tham số qua cmd.Parameters.AddWithValue(...) thay vì nối chuỗi SQL."
+      },
+      {
+        "id": "nt5",
+        "q": "Phân biệt ExecuteReader, ExecuteNonQuery và ExecuteScalar trong ADO.NET?",
+        "a": "ExecuteReader dùng cho SELECT trả về nhiều dòng; ExecuteNonQuery dùng cho INSERT/UPDATE/DELETE trả về số dòng ảnh hưởng; ExecuteScalar trả về 1 giá trị đơn lẻ (như COUNT(*))."
+      },
+      {
+        "id": "nt6",
+        "q": "FirstOrDefault() khác SingleOrDefault() thế nào trong LINQ?",
+        "a": "FirstOrDefault() trả về phần tử đầu tiên khớp (hoặc mặc định nếu rỗng) dù có nhiều phần tử khớp. SingleOrDefault() ném ngoại lệ nếu có từ 2 phần tử khớp trở lên."
+      }
+    ]
+  },
+  {
+    "id": "java",
+    "code": "1223060.2610.23.89",
+    "name": "Lập trình Java",
+    "shortName": "Java",
+    "date": "2026-12-21",
+    "time": "9h00",
+    "room": "C1.201",
+    "session": "2C2",
+    "format": "Trắc nghiệm",
+    "shortFormat": "TN",
+    "formatType": "tn",
+    "quizSubjectId": "java",
+    "hasGuide": true,
+    "topics": [
+      {
+        "title": "1. OOP, Static, Overload vs Override & String",
+        "items": [
+          "Overloading: cùng tên, khác danh sách tham số (trong cùng lớp). Overriding: cùng tên, cùng tham số, cùng kiểu trả về ở lớp con.",
+          "Static method thuộc về lớp, không truy cập trực tiếp biến instance; biến cục bộ bắt buộc gán giá trị trước khi dùng.",
+          "String là bất biến (immutable); string literal dùng chung String Pool, còn new String(...) tạo đối tượng mới trên Heap."
+        ]
+      },
+      {
+        "title": "2. Luồng I/O (java.io) & Xử lý Ngoại lệ",
+        "items": [
+          "InputStreamReader chuyển đổi byte stream sang character stream (phương thức read(), close()).",
+          "BufferedInputStream, ByteArrayOutputStream, CharArrayWriter, RandomAccessFile.",
+          "Mọi đối tượng lỗi/ngoại lệ đều kế thừa từ java.lang.Throwable (chia thành Error và Exception). Khối finally luôn chạy trừ khi System.exit()."
+        ]
+      },
+      {
+        "title": "3. Đa luồng (Multithreading) & Giao diện Swing/AWT",
+        "items": [
+          "Thread priority nằm trong khoảng 1 (MIN_PRIORITY) đến 10 (MAX_PRIORITY), mặc định là 5.",
+          "wait()/notify()/notifyAll() dùng trong khối synchronized; suspend()/resume() đã bị deprecated.",
+          "Sự kiện GUI: ActionEvent (click Button, nhấn Enter TextField, double-click List), ItemEvent (Checkbox/Choice), AdjustmentEvent (Scrollbar). Layout mặc định của Panel/JPanel là FlowLayout."
+        ]
+      },
+      {
+        "title": "4. JDBC & Thực hành Cuối kỳ",
+        "items": [
+          "4 loại JDBC Driver (Type 1–4; phổ biến nhất Type 4 Pure Java / Thin Driver).",
+          "Quy trình chuẩn: Nạp Driver → DriverManager.getConnection → PreparedStatement → executeQuery/executeUpdate → đóng ResultSet/Connection."
+        ]
+      }
+    ],
+    "qaList": [
+      {
+        "id": "jv1",
+        "q": "Phân biệt Overloading và Overriding trong Java?",
+        "a": "Overloading (nạp chồng) xảy ra khi nhiều phương thức cùng tên nhưng khác danh sách tham số. Overriding (ghi đè) xảy ra ở lớp con khi viết lại phương thức có cùng tên, cùng danh sách tham số và kiểu trả về tương thích với lớp cha."
+      },
+      {
+        "id": "jv2",
+        "q": "InputStreamReader dùng để làm gì và có những phương thức nào thường thi?",
+        "a": "InputStreamReader là cầu nối chuyển byte stream (như System.in hoặc FileInputStream) thành character stream; các phương thức chính gồm int read(), int read(char[] cbuf, int off, int len) và void close()."
+      },
+      {
+        "id": "jv3",
+        "q": "Mức độ ưu tiên (Priority) của Thread trong Java có giá trị từ bao nhiêu đến bao nhiêu?",
+        "a": "Từ 1 (Thread.MIN_PRIORITY) đến 10 (Thread.MAX_PRIORITY), mặc định khi tạo mới là 5 (Thread.NORM_PRIORITY)."
+      },
+      {
+        "id": "jv4",
+        "q": "Phân biệt ActionEvent, ItemEvent và AdjustmentEvent trong Java AWT/Swing?",
+        "a": "ActionEvent phát sinh khi bấm Button, nhấn Enter ở TextField hoặc double-click List; ItemEvent phát sinh khi chọn/bỏ chọn Checkbox/Choice/JComboBox; AdjustmentEvent dùng cho thanh trượt Scrollbar."
+      },
+      {
+        "id": "jv5",
+        "q": "Layout mặc định của Panel/JPanel và JFrame là gì?",
+        "a": "Panel và JPanel mặc định dùng FlowLayout; Frame và JFrame (contentPane) mặc định dùng BorderLayout."
+      },
+      {
+        "id": "jv6",
+        "q": "Có mấy loại JDBC Driver và loại nào dùng phổ biến nhất trong thực tế?",
+        "a": "Có 4 loại JDBC Driver (Type 1 JDBC-ODBC Bridge, Type 2 Native-API, Type 3 Network Protocol, Type 4 Thin/Pure Java Driver). Type 4 dùng phổ biến nhất vì viết 100% bằng Java, kết nối trực tiếp tới CSDL."
+      }
+    ]
+  },
+  {
+    "id": "qlda",
+    "code": "1223080.2610.23.89",
+    "name": "Quản lý dự án CNTT",
+    "shortName": "QLDA",
+    "date": "2026-12-23",
+    "time": "9h00",
+    "room": "C1.201",
+    "session": "2C2",
+    "format": "Trắc nghiệm",
+    "shortFormat": "TN",
+    "formatType": "tn",
+    "quizSubjectId": "qlda",
+    "hasGuide": true,
+    "topics": [
+      {
+        "title": "1. Khởi tạo, Phạm vi (SOW, WBS, RTM) & 5 Giai đoạn",
+        "items": [
+          "5 giai đoạn: Conception & Initiation → Definition & Planning → Launch/Execution → Performance & Control → Project Close.",
+          "WBS tuân thủ Quy tắc 100% (phân rã theo Deliverables); Scope Statement ghi rõ Out-of-Scope chống Scope Creep; RTM liên kết yêu cầu với Test Case ID."
+        ]
+      },
+      {
+        "title": "2. Agile Scrum trong QLDA (Slide 4)",
+        "items": [
+          "3 vai trò (PO, Scrum Master, Dev Team), Product Backlog, Sprint Backlog, Definition of Done (DoD).",
+          "Sprint Burndown Chart theo dõi lượng công việc còn lại; Sprint Review (xem sản phẩm) vs Sprint Retrospective (cải tiến quy trình)."
+        ]
+      },
+      {
+        "title": "3. Ước lượng: LOC, Function Point & COCOMO (Slide 5)",
+        "items": [
+          "LOC (hướng kích thước, phụ thuộc ngôn ngữ) vs Function Point (hướng chức năng EI/EO/EQ/ILF/EIF, độc lập ngôn ngữ).",
+          "COCOMO 3 chế độ: Organic, Semi-detached, Embedded. Planning Poker dùng dãy Fibonacci."
+        ]
+      },
+      {
+        "title": "4. Lịch trình, PERT/CPM, Earned Value & Nén tiến độ (Slide 6)",
+        "items": [
+          "PERT: T_E = (O + 4M + P)/6, độ lệch chuẩn σ = (P − O)/6; Đường găng (Critical Path) có Float = 0.",
+          "EVM: CPI = EV/AC (>1 tiết kiệm), SPI = EV/PV (<1 chậm). Nén tiến độ: Crashing (tăng chi phí) vs Fast Tracking (song song, tăng rủi ro)."
+        ]
+      },
+      {
+        "title": "5. Quản lý Cấu hình (SCM), Rủi ro & Làm việc Nhóm (Slide 7–8)",
+        "items": [
+          "SCM: Nhận diện, Kiểm soát thay đổi/phiên bản, Báo cáo trạng thái, Kiểm toán cấu hình; Baseline là mốc chuẩn đã phê duyệt.",
+          "Rủi ro: Exposure = P × I; Risk Owner, Trigger; Contingency Reserve (Known-Unknowns) vs Management Reserve (Unknown-Unknowns).",
+          "Đội nhóm: Tháp Maslow (5 tầng), Tuckman (Forming → Storming → Norming → Performing → Adjourning), Định luật Brooks n(n-1)/2."
+        ]
+      }
+    ],
+    "qaList": [
+      {
+        "id": "ql1",
+        "q": "Phân biệt ước lượng theo LOC và Function Point (FP) trong Slide 5?",
+        "a": "LOC đo số dòng lệnh (phụ thuộc ngôn ngữ và cách viết code, khó ước lượng sớm). Function Point đo độ phức tạp chức năng từ góc nhìn người dùng (EI, EO, EQ, ILF, EIF), độc lập ngôn ngữ và ước lượng được ngay từ giai đoạn đặc tả."
+      },
+      {
+        "id": "ql2",
+        "q": "Khi dự án chậm tiến độ trên Đường găng, Crashing khác Fast Tracking thế nào?",
+        "a": "Crashing bổ sung thêm nguồn lực/giờ công để rút ngắn thời gian thực hiện (làm tăng chi phí). Fast Tracking cho làm song song các công việc vốn nối tiếp (không tốn thêm chi phí trực tiếp nhưng tăng rủi ro phải làm lại)."
+      },
+      {
+        "id": "ql3",
+        "q": "Quản lý cấu hình phần mềm (SCM) gồm 4 hoạt động nào và Baseline là gì?",
+        "a": "4 hoạt động: Nhận diện cấu hình, Kiểm soát thay đổi/phiên bản, Báo cáo trạng thái và Kiểm toán cấu hình. Baseline là phiên bản đặc tả hoặc sản phẩm đã phê duyệt chính thức làm mốc chuẩn, chỉ thay đổi qua quy trình Change Control."
+      },
+      {
+        "id": "ql4",
+        "q": "Phân biệt Contingency Reserve và Management Reserve?",
+        "a": "Contingency Reserve dùng cho rủi ro đã nhận diện (Known-Unknowns) nằm trong đường cơ sở chi phí và thuộc thẩm quyền PM. Management Reserve dùng cho biến cố bất ngờ chưa lường trước (Unknown-Unknowns) và cần Sponsor phê duyệt."
+      },
+      {
+        "id": "ql5",
+        "q": "Tháp nhu cầu Maslow và 5 giai đoạn Tuckman trong Slide 8?",
+        "a": "Maslow từ thấp đến cao: Sinh lý → An toàn → Xã hội → Được tôn trọng → Tự khẳng định. Tuckman: Forming (Hình thành) → Storming (Xung đột) → Norming (Ổn định) → Performing (Hiệu suất cao) → Adjourning (Kết thúc)."
+      },
+      {
+        "id": "ql6",
+        "q": "Công thức PERT Beta và chỉ số EVM (CPI, SPI) đọc thế nào?",
+        "a": "T_E = (O + 4M + P)/6; σ = (P − O)/6. CPI = EV/AC (> 1 là tiết kiệm, < 1 là vượt ngân sách); SPI = EV/PV (> 1 là nhanh tiến độ, < 1 là chậm tiến độ)."
+      }
+    ]
+  },
+  {
+    "id": "gtnm",
+    "code": "1223180.2610.23.89",
+    "name": "Giao tiếp người máy (HCI)",
+    "shortName": "GTNM",
+    "date": "2026-12-26",
+    "time": "9h00",
+    "room": "F407",
+    "session": "2C2",
+    "format": "Vấn đáp",
+    "shortFormat": "Vấn đáp",
+    "formatType": "oral",
+    "quizSubjectId": null,
+    "hasGuide": true,
+    "topics": [
+      {
+        "title": "1. Tổng quan HCI (Chương 1 — Thầy Đặng Hoài Phương)",
+        "items": [
+          "HCI nghiên cứu sự tương tác giữa người và máy tính (bao gồm cả phần cứng và phần mềm).",
+          "Giao diện quyết định ngay từ đầu việc người dùng có chịu sử dụng phần mềm hay không.",
+          "Nguyên tắc vàng: 'Dễ sử dụng = Quen thuộc' — người dùng nhận ra được các Thành ngữ giao diện (Interface Idioms) đã quen dùng."
+        ]
+      },
+      {
+        "title": "2. Người dùng & Tâm lý sử dụng (Chương 2)",
+        "items": [
+          "Instant Gratification (Thỏa mãn tức thì): Người dùng muốn biết dùng ngay lập tức hoặc thực hiện được một chức năng chính ngay khi mở app.",
+          "Satisficing: Người dùng thích mất ít thời gian để đạt kết quả chấp nhận được hơn là mất nhiều thời gian để đạt kết quả hoàn hảo.",
+          "Deferred Choices (Trì hoãn lựa chọn): Không bắt người dùng nhập quá nhiều dữ liệu ngay đầu (ví dụ: đăng nhập nhanh bằng liên kết)."
+        ]
+      },
+      {
+        "title": "3. Tổ chức Nội dung & Kiến trúc Thông tin (Chương 3)",
+        "items": [
+          "Information Architecture là nghệ thuật tổ chức không gian thông tin: Nội dung được tổ chức qua Danh từ; Tác vụ qua Động từ.",
+          "Danh sách đối tượng (emails, sách, giao dịch...) & Danh sách tác vụ: Các tác vụ thường dùng nhất phải được đưa ra trước."
+        ]
+      },
+      {
+        "title": "4. Bố cục Giao diện (Chương 4)",
+        "items": [
+          "Phân cấp trực quan (Visual Hierarchy): Làm nổi bật nội dung/chức năng quan trọng nhất bằng kích thước to hơn, hiệu ứng 3D hoặc chuyển động.",
+          "Phân nhóm (Grouping): Gom nội dung liên quan theo nguyên lý Gestalt.",
+          "Dòng trực quan (Visual Flow) & Visual Framework: Sử dụng nhất quán một khung bố cục căn bản cho mọi trang."
+        ]
+      },
+      {
+        "title": "5. Định hướng & Tác vụ (Chương 5 & 6)",
+        "items": [
+          "Biển chỉ đường (Signposts): Breadcrumb, tiêu đề, menu active giúp người dùng xác định vị trí hiện tại.",
+          "Chi phí định hướng (Navigation Cost): Tối ưu cho số đông người dùng, giảm số bước chuyển trang.",
+          "Button & Control: Ưu tiên button/control truyền thống, nổi khối rõ, phản hồi trạng thái khi di chuột/bấm."
+        ]
+      },
+      {
+        "title": "6. Nhập liệu & Đồ họa Thông tin (Chương 7 & 8)",
+        "items": [
+          "Nguyên tắc nhập liệu: Tránh bắt nhập dữ liệu thủ công, cung cấp giá trị mặc định và danh sách chọn.",
+          "Các mẫu thiết kế nhập liệu: Forgiving Format, Structured Format, Fill-in-the-Blanks, Input Hints, Input Prompt, Autocompletion, Dropdown Chooser.",
+          "Đồ họa thông tin: Dùng bản đồ, biểu đồ, bảng trực quan thay cho chữ dài ('A picture is worth a thousand words')."
+        ]
+      }
+    ],
+    "qaList": [
+      {
+        "id": "hc1",
+        "q": "Vì sao trong Chương 1 nói 'Dễ sử dụng = Quen thuộc' và Interface Idioms là gì?",
+        "a": "Người dùng chuyển thói quen từ các phần mềm họ đã biết sang phần mềm mới. Interface Idioms (Thành ngữ giao diện) là các quy ước thiết kế phổ biến (như biểu tượng kính lúp = tìm kiếm, giỏ hàng = mua sắm) giúp người dùng nhận ra chức năng ngay mà không cần học lại."
+      },
+      {
+        "id": "hc2",
+        "q": "Giải thích 3 đặc điểm tâm lý người dùng: Instant Gratification, Satisficing và Deferred Choices?",
+        "a": "Instant Gratification: muốn dùng được ngay chức năng chính khi mới mở. Satisficing: chấp nhận phương án đủ tốt miễn nhanh và tốn ít công sức. Deferred Choices: trì hoãn việc bắt người dùng khai báo/nhập liệu chi tiết khi chưa thật sự cần."
+      },
+      {
+        "id": "hc3",
+        "q": "Phân cấp trực quan (Visual Hierarchy) và Dòng trực quan (Visual Flow) là gì?",
+        "a": "Visual Hierarchy là cách làm nổi bật nội dung quan trọng nhất bằng kích thước lớn hơn, màu sắc tương phản, hiệu ứng 3D hoặc chuyển động. Visual Flow là trình tự mắt người dùng quét qua giao diện theo các điểm nhấn đó."
+      },
+      {
+        "id": "hc4",
+        "q": "Biển chỉ đường (Signposts) và Chi phí định hướng (Navigation Cost) trong Chương 5?",
+        "a": "Signposts là các dấu hiệu trên giao diện (Breadcrumb, tiêu đề trang, tab đang chọn) giúp người dùng biết 'Tôi đang ở đâu?'. Navigation Cost là công sức tìm kiếm và chuyển trang — thiết kế tốt phải giảm tối đa chi phí này cho số đông người dùng."
+      },
+      {
+        "id": "hc5",
+        "q": "Kể tên các nguyên tắc và mẫu thiết kế giao diện nhập liệu (Chương 7)?",
+        "a": "Nguyên tắc: Tránh bắt nhập dữ liệu, cung cấp mặc định, ưu tiên danh sách lựa chọn. Mẫu thiết kế: Forgiving Format (nhận nhiều định dạng), Structured Format, Fill-in-the-Blanks, Input Hints/Prompt, Autocompletion, Dropdown Chooser."
+      },
+      {
+        "id": "hc6",
+        "q": "Phân biệt Information Architecture theo góc độ Nội dung và Tác vụ (Chương 3)?",
+        "a": "Nội dung trả lời 'Hệ thống chứa gì?' (thường biểu diễn bằng Danh từ — sách, hóa đơn, email). Tác vụ trả lời 'Người dùng làm gì?' (thường là Động từ — tìm kiếm, đặt hàng, và tác vụ dùng nhiều nhất phải đặt ra trước)."
+      },
+      {
+        "id": "hc7",
+        "q": "Luật Fitts và Luật Hick ứng dụng thế nào khi thiết kế Button và Menu?",
+        "a": "Luật Fitts: nút bấm hay dùng cần kích thước đủ lớn và đặt ở vị trí dễ chạm/click. Luật Hick: giảm số lượng lựa chọn đồng cấp bằng cách phân nhóm hợp lý để rút ngắn thời gian ra quyết định của người dùng."
+      },
+      {
+        "id": "hc8",
+        "q": "Kể tên các tiêu chí Usability và Heuristic phổ biến của Jakob Nielsen?",
+        "a": "5 tiêu chí Usability: Dễ học, Hiệu quả, Dễ nhớ, Ít lỗi, Hài lòng. Heuristic nổi bật: Hiển thị trạng thái hệ thống rõ ràng; Trao quyền Undo; Nhất quán & chuẩn mực; Ngăn ngừa lỗi; Nhận biết thay vì bắt nhớ."
+      }
+    ]
+  },
+  {
+    "id": "pbl",
+    "code": "1223070.2610.23.89A",
+    "name": "PBL - Dự án Công nghệ phần mềm",
+    "shortName": "PBL (XimiLib)",
+    "date": "2026-12-29",
+    "time": "7h00",
+    "room": "E2.301",
+    "session": "1A1",
+    "format": "Vấn đáp Dự án",
+    "shortFormat": "Vấn đáp",
+    "formatType": "oral",
+    "quizSubjectId": null,
+    "hasGuide": true,
+    "topics": [
+      {
+        "title": "1. Yêu cầu Đồ án Liên môn PBL 3 (Khoa CNTT)",
+        "items": [
+          "Tích hợp kiến thức 4 học phần: PT&TKHDT + Cơ sở dữ liệu + CNPM + Lập trình Java/.NET.",
+          "7 bước thực hiện: Chọn nhóm → Xác định yêu cầu (Wireframe) → Thiết kế (DB schema, kiến trúc 3-layer/MVP/MVC) → Xây dựng (Git) → Kiểm thử (Test case) → Triển khai → Báo cáo (A4, Unicode Times New Roman 14).",
+          "Sản phẩm bắt buộc: Có UI tương tác, kết nối CSDL, Đăng nhập & Phân quyền, áp dụng mô hình kiến trúc và có tài liệu đặc tả/thiết kế."
+        ]
+      },
+      {
+        "title": "2. Tổng quan Dự án XimiLib v1.1.0",
+        "items": [
+          "Tên hệ thống: XimiLib — Hệ thống Quản lý Thư viện (Thư viện làng Xì Mi).",
+          "Stack: Java 21 LTS (Swing + FlatLaf) + Apache Maven 3.8+ + MySQL 8.0+ (JDBC thuần DriverManager).",
+          "Nhóm tác giả: Nguyễn Việt Nhật (Tech Lead — Clean Architecture, RBAC), Lê Võ Thành Nam (BE — Mượn-Trả, FSM, VietQR SePay), Phan Vũ Xuân Kiên (FE/DB — 23 bảng MySQL, FlatLaf, Digital Card)."
+        ]
+      },
+      {
+        "title": "3. Cơ sở dữ liệu 23 bảng & Quy trình Migrations",
+        "items": [
+          "Chuỗi 5 migrations tuần tự: V1__initial_schema → V2__srs_schema_updates → V3__enforce_bcrypt_passwords → V4__report_and_search_indexes → V5__srs_alignment_and_audit.",
+          "Dữ liệu mẫu: Nạp sẵn 221 đầu sách qua seed_books.sql.",
+          "Transaction: Tắt autoCommit (commit/rollback) khi lập/trả phiếu mượn nhiều sách để bảo đảm toàn vẹn dữ liệu."
+        ]
+      },
+      {
+        "title": "4. Bảo mật BCrypt (BR-10), RBAC & FSM Mượn–Trả",
+        "items": [
+          "Chính sách mật khẩu BR-10: Mã hóa BCrypt (tối thiểu 8 ký tự, gồm ≥1 chữ hoa, ≥1 số, ≥1 ký tự đặc biệt).",
+          "3 vai trò RBAC: Admin (Toàn quyền hệ thống), Thủ thư (Kho sách, Mượn/Trả, Gia hạn, Phạt), Độc giả (Tra cứu, Lịch sử, Thẻ thư viện QR).",
+          "FSM Mượn–Trả + Thanh toán VietQR qua SePay API + 100% PreparedStatement chống SQL Injection."
+        ]
+      }
+    ],
+    "qaList": [
+      {
+        "id": "pb1",
+        "q": "Vì sao nhóm chọn Clean Architecture cho ứng dụng Desktop Java Swing XimiLib?",
+        "a": "Giúp tách biệt hoàn toàn giao diện Swing FlatLaf khỏi logic nghiệp vụ và truy vấn SQL (JDBC). Nhờ đó có thể kiểm thử từng nghiệp vụ Mượn-Trả/RBAC độc lập và bảo trì dễ dàng không bị rối code trong Form."
+      },
+      {
+        "id": "pb2",
+        "q": "Nghiệp vụ Mượn–Trả áp dụng FSM (Finite State Machine) như thế nào?",
+        "a": "Mỗi phiếu mượn/bản sao sách chỉ được chuyển qua các trạng thái hợp lệ (ví dụ: Đang chờ → Đang mượn → Đã trả / Quá hạn → Đã thanh toán phạt), chặn mọi thao tác nhảy cóc hoặc trả sách 2 lần."
+      },
+      {
+        "id": "pb3",
+        "q": "Hệ thống tổ chức Migrations CSDL và bảo mật mật khẩu theo quy tắc BR-10 ra sao?",
+        "a": "CSDL gồm 23 bảng MySQL được quản lý qua 5 file migration (V1→V5) kèm seed 221 đầu sách. Mật khẩu người dùng được băm bằng BCrypt ở V3, tuân thủ BR-10 (tối thiểu 8 ký tự, có chữ hoa, số và ký tự đặc biệt)."
+      },
+      {
+        "id": "pb4",
+        "q": "Khi lập phiếu mượn nhiều cuốn sách cùng lúc, làm sao đảm bảo toàn vẹn dữ liệu trong MySQL?",
+        "a": "Sử dụng JDBC Transaction: tắt autoCommit (conn.setAutoCommit(false)), thực hiện chèn phiếu mượn + chi tiết + trừ tồn kho sách. Nếu bất kỳ bước nào lỗi thì rollback(), thành công hết mới commit()."
+      },
+      {
+        "id": "pb5",
+        "q": "Cơ chế thanh toán VietQR qua SePay API và Thẻ thư viện QR hoạt động thế nào?",
+        "a": "Hệ thống sinh mã VietQR kèm mã giao dịch duy nhất theo số tiền phạt, sau đó đối soát trạng thái giao dịch qua SePay API (polling kiểm tra định kỳ) để tự động xác nhận thanh toán và cập nhật phiếu. Độc giả cũng có Digital Card QR để quét nhanh."
+      },
+      {
+        "id": "pb6",
+        "q": "Trong Java Swing, làm sao tránh đơ giao diện khi gọi DB hoặc gọi SePay API?",
+        "a": "Tuân thủ quy tắc Event Dispatch Thread (EDT): mọi tác vụ I/O mạng/DB chạy trên luồng nền (SwingWorker / ExecutorService), chỉ cập nhật giao diện FlatLaf qua SwingUtilities.invokeLater()."
+      }
+    ]
+  }
+];
 
     const GUIDE_PROGRESS_KEY = 'vit_guide_progress_v1';
     let currentView = 'calendar'; // 'calendar' | 'quiz' | 'guide'
@@ -17986,17 +21751,10 @@
       const diffText = diff === 0 ? 'Diễn ra hôm nay!' : (diff > 0 ? `Còn ${diff} ngày` : `Đã qua ${Math.abs(diff)} ngày`);
       const pct = getExamReadinessPct(ex);
 
-      const resHtml = (ex.resources && ex.resources.length)
-        ? ex.resources.map(r => `
-            <div class="guide-resource-item">
-              <div>
-                <div class="guide-resource-label">${escapeHtml(r.label)}</div>
-                <div class="guide-resource-sub">${escapeHtml(r.sub)}</div>
-              </div>
-              <a class="mode-banner-btn is-primary" style="text-decoration:none;white-space:nowrap;" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">Mở ↗</a>
-            </div>
-          `).join('')
-        : `<div class="guide-resource-item"><div><div class="guide-resource-label">Tài liệu đã được tổng hợp trực tiếp</div><div class="guide-resource-sub">Toàn bộ nội dung bài giảng trọng tâm đã được trích xuất sẵn trong Trạm Ôn tập để bạn và bạn bè học ngay trên web.</div></div></div>`;
+      const quizTotalInfo = (ex.quizSubjectId && SUBJECT_CONFIGS[ex.quizSubjectId])
+        ? `${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu Trắc nghiệm + `
+        : '';
+      const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ (không cần mở liên kết ngoài).</div></div></div>`;
 
       const btnQuiz = ex.quizSubjectId
         ? `<button type="button" class="btn-primary-pill" onclick="closeOverlayModal('exam-detail-modal'); openQuizForSubject('${ex.quizSubjectId}')">Vào Luyện Trắc Nghiệm (${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu) →</button>`
@@ -18019,7 +21777,7 @@
           <div class="stats-subject-card"><div class="stats-subject-name">Phòng thi & Tiến độ</div><div class="stats-subject-nums" style="margin:0;">Phòng ${escapeHtml(ex.room)} · Đã ôn ${pct}%</div></div>
         </div>
         <div class="tools-section">
-          <span class="tools-section-label">Tài liệu & Nguồn ôn tập</span>
+          <span class="tools-section-label">Nội dung ôn tập tích hợp sẵn</span>
           <div style="display:flex;flex-direction:column;gap:8px;">${resHtml}</div>
         </div>
         <div class="tools-actions-row">${btnQuiz}${btnGuide}</div>
@@ -18091,17 +21849,10 @@
       const doneQa = (ex.qaList || []).filter(item => gp[`${ex.id}_${item.id}`]).length;
       const pct = totalQa > 0 ? Math.round((doneQa / totalQa) * 100) : 0;
 
-      const resHtml = (ex.resources && ex.resources.length)
-        ? ex.resources.map(r => `
-            <div class="guide-resource-item">
-              <div>
-                <div class="guide-resource-label">${escapeHtml(r.label)}</div>
-                <div class="guide-resource-sub">${escapeHtml(r.sub)}</div>
-              </div>
-              <a class="mode-banner-btn is-primary" style="text-decoration:none;white-space:nowrap;" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">Mở ↗</a>
-            </div>
-          `).join('')
-        : `<div class="guide-resource-item"><div><div class="guide-resource-label">Tài liệu đã được tổng hợp trực tiếp</div><div class="guide-resource-sub">Toàn bộ nội dung bài giảng trọng tâm đã được trích xuất sẵn trong Trạm Ôn tập để bạn và bạn bè học ngay trên web.</div></div></div>`;
+      const quizTotalInfo = (ex.quizSubjectId && SUBJECT_CONFIGS[ex.quizSubjectId])
+        ? `${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu Trắc nghiệm + `
+        : '';
+      const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ (không cần mở liên kết ngoài).</div></div></div>`;
 
       const topicsHtml = (ex.topics || []).map(tp => `
         <div class="guide-topic-box">
@@ -18146,7 +21897,7 @@
         </div>
 
         <div class="guide-section-card">
-          <div class="guide-section-title"><span>1. Kho Tài Liệu & Nguồn Dự Án</span></div>
+          <div class="guide-section-title"><span>1. Tổng Quan Nội Dung Đã Trích Xuất</span></div>
           <div class="guide-resources-grid">${resHtml}</div>
         </div>
 
