@@ -4022,6 +4022,300 @@
       margin: 0;
     }
 
+    .uml25-table tbody tr:nth-child(even) {
+      background: var(--bg-card);
+    }
+
+    /* OOAD 3-Workspace Learning Studio */
+    .ooad-kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ooad-kpi-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .ooad-kpi-pill strong {
+      color: var(--accent-text);
+    }
+
+    .ooad-workspace-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      margin-bottom: 14px;
+    }
+
+    .ooad-ws-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .ooad-ws-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .ooad-ws-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .ooad-ws-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .ooad-ws-sub {
+      font-size: 11.5px;
+      opacity: 0.85;
+    }
+
+    .ooad-theory-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .ooad-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ooad-search-input {
+      padding: 7px 12px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text);
+      font-size: 12.5px;
+      min-width: 210px;
+      outline: none;
+    }
+
+    .ooad-search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .ooad-chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ooad-chapter-card {
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+
+    .ooad-chapter-card.is-mastered {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+    }
+
+    .ooad-chapter-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ooad-chapter-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      margin-bottom: 4px;
+    }
+
+    .ooad-chapter-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .ooad-chapter-card ul {
+      padding-left: 18px;
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ooad-studio-layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .ooad-ex-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 14px;
+    }
+
+    .ooad-ex-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ooad-ex-nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .ooad-ex-nav-btn.is-mastered {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .ooad-ex-nav-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .ooad-ex-count {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .ooad-prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .ooad-prompt-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .ooad-prompt-toggle {
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ooad-prompt-toggle.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .ooad-stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .ooad-workspace-nav {
+        grid-template-columns: 1fr;
+      }
+      .ooad-chapter-grid {
+        grid-template-columns: 1fr;
+      }
+      .ooad-studio-layout {
+        grid-template-columns: 1fr;
+      }
+      .ooad-ex-sidebar {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .ooad-ex-nav-btn {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .ooad-search-input {
+        width: 100%;
+      }
+    }
+
     @media (max-width: 768px) {
       .guide-shell {
         padding: 14px 12px 40px;
@@ -23479,6 +23773,139 @@
       root.innerHTML = `<div class="uml25-tabs">${tabsHtml}</div><div class="uml25-panel">${bodyHtml}</div>`;
     }
 
+    let activeOoadWorkspace = 'theory';
+    let activeOoadTheoryGroup = 'all';
+    let ooadTheoryQuery = '';
+    let ooadPromptMode = 'en';
+
+    function formatBoldLead(rawText) {
+      const str = String(rawText || '');
+      const colonIdx = str.indexOf(':');
+      if (colonIdx > 0 && colonIdx <= 48) {
+        const head = str.slice(0, colonIdx + 1);
+        const tail = str.slice(colonIdx + 1);
+        return `<strong>${escapeHtml(head)}</strong>${escapeHtml(tail)}`;
+      }
+      return escapeHtml(str);
+    }
+
+    function selectOoadWorkspace(wsKey) {
+      SoundFX.click();
+      activeOoadWorkspace = wsKey;
+      renderGuideView('pttkhdt');
+    }
+    window.selectOoadWorkspace = selectOoadWorkspace;
+
+    function selectOoadTheoryGroup(grpKey) {
+      SoundFX.click();
+      activeOoadTheoryGroup = grpKey;
+      renderOoadTheoryWorkspace();
+    }
+    window.selectOoadTheoryGroup = selectOoadTheoryGroup;
+
+    function setOoadTheoryQuery(q) {
+      ooadTheoryQuery = String(q || '');
+      renderOoadTheoryWorkspace();
+    }
+    window.setOoadTheoryQuery = setOoadTheoryQuery;
+
+    function toggleOoadChapterMastered(chIdx) {
+      toggleGuideMastered('pttkhdt', `ch_${chIdx}`);
+      renderGuideView('pttkhdt');
+    }
+    window.toggleOoadChapterMastered = toggleOoadChapterMastered;
+
+    function setOoadPromptMode(mode) {
+      SoundFX.click();
+      ooadPromptMode = mode;
+      renderOoadExerciseHub();
+    }
+    window.setOoadPromptMode = setOoadPromptMode;
+
+    function stepOoadDiagram(delta) {
+      const item = OOAD_EXERCISES.find(e => e.id === activeOoadExId) || OOAD_EXERCISES[0];
+      const tabs = getOoadTabsForExercise(item);
+      const curIdx = tabs.findIndex(t => t.key === activeOoadTab);
+      const nextIdx = curIdx + delta;
+      if (nextIdx >= 0 && nextIdx < tabs.length) {
+        selectOoadTab(tabs[nextIdx].key);
+        return;
+      }
+      const exIdx = OOAD_EXERCISES.findIndex(e => e.id === item.id);
+      const nextExIdx = exIdx + (delta > 0 ? 1 : -1);
+      if (nextExIdx >= 0 && nextExIdx < OOAD_EXERCISES.length) {
+        const nextItem = OOAD_EXERCISES[nextExIdx];
+        const nextTabs = getOoadTabsForExercise(nextItem);
+        activeOoadExId = nextItem.id;
+        activeOoadTab = delta > 0 ? nextTabs[0].key : nextTabs[nextTabs.length - 1].key;
+        SoundFX.click();
+        renderOoadExerciseHub();
+      }
+    }
+    window.stepOoadDiagram = stepOoadDiagram;
+
+    function renderOoadTheoryWorkspace() {
+      const root = document.getElementById('ooad-theory-workspace');
+      if (!root) return;
+      const ex = EXAM_SCHEDULE.find(item => item.id === 'pttkhdt');
+      if (!ex) return;
+      const gp = loadGuideProgress();
+      const topics = ex.topics || [];
+
+      const groups = [
+        { key: 'all', label: `Tất cả (${topics.length})`, indices: [0,1,2,3,4,5,6,7,8,9] },
+        { key: 'ch1_3', label: 'Nền tảng & Quy trình (Ch.1–3)', indices: [0,1,2] },
+        { key: 'ch4_5', label: 'Use Case & Class (Ch.4–5)', indices: [3,4] },
+        { key: 'ch6_7', label: 'Động & Kiến trúc (Ch.6–7)', indices: [5,6,7] },
+        { key: 'ch8_10', label: 'GRASP & Code (Ch.8–10)', indices: [8,9] }
+      ];
+      const activeGrp = groups.find(g => g.key === activeOoadTheoryGroup) || groups[0];
+      const q = ooadTheoryQuery.trim().toLowerCase();
+
+      const filtered = topics
+        .map((tp, idx) => ({ tp, idx }))
+        .filter(({ tp, idx }) => {
+          if (!activeGrp.indices.includes(idx)) return false;
+          if (!q) return true;
+          return tp.title.toLowerCase().includes(q) || tp.items.some(it => it.toLowerCase().includes(q));
+        });
+
+      const pillsHtml = groups.map(g =>
+        `<button type="button" class="uml25-tab ${g.key === activeGrp.key ? 'is-active' : ''}" onclick="selectOoadTheoryGroup('${g.key}')">${escapeHtml(g.label)}</button>`
+      ).join('');
+
+      const cardsHtml = filtered.length
+        ? filtered.map(({ tp, idx }) => {
+            const done = !!gp[`pttkhdt_ch_${idx}`];
+            const m = tp.title.match(/\((Slide[^)]+)\)/);
+            const slideBadge = m ? m[1] : `Phần ${idx + 1}`;
+            const cleanTitle = tp.title.replace(/\s*\(Slide[^)]+\)/, '');
+            return `
+              <div class="ooad-chapter-card ${done ? 'is-mastered' : ''}">
+                <div class="ooad-chapter-head">
+                  <div>
+                    <span class="ooad-chapter-badge">${escapeHtml(slideBadge)}</span>
+                    <h4>${escapeHtml(cleanTitle)}</h4>
+                  </div>
+                  <button type="button" class="guide-master-btn" style="${done ? 'background:var(--ok);border-color:var(--ok);color:#fff;' : ''}" onclick="toggleOoadChapterMastered(${idx})">
+                    ${done ? 'Đã ôn ✓' : 'Đánh dấu ôn'}
+                  </button>
+                </div>
+                <ul>${tp.items.map(it => `<li>${formatBoldLead(it)}</li>`).join('')}</ul>
+              </div>
+            `;
+          }).join('')
+        : `<div class="ooad-ex-prompt" style="grid-column:1/-1;">Không tìm thấy nội dung phù hợp với từ khóa "<strong>${escapeHtml(ooadTheoryQuery)}</strong>".</div>`;
+
+      root.innerHTML = `
+        <div class="ooad-theory-toolbar">
+          <div class="ooad-filter-pills">${pillsHtml}</div>
+          <input type="search" class="ooad-search-input" placeholder="Tìm nhanh khái niệm (VD: GRASP, Composition, alt...)" value="${escapeHtml(ooadTheoryQuery)}" oninput="setOoadTheoryQuery(this.value)" />
+        </div>
+        <div class="ooad-chapter-grid">${cardsHtml}</div>
+      `;
+    }
+
     function renderOoadExerciseHub() {
       const root = document.getElementById('ooad-exercises-hub');
       if (!root) return;
@@ -23489,15 +23916,40 @@
       const currentTab = tabs.find(t => t.key === activeOoadTab) || tabs[0];
       const isMastered = !!gp[`pttkhdt_${item.id}`];
 
-      const pillsHtml = OOAD_EXERCISES.map(exItem => {
+      const sidebarHtml = OOAD_EXERCISES.map(exItem => {
         const done = !!gp[`pttkhdt_${exItem.id}`];
         const act = exItem.id === item.id;
-        return `<button type="button" class="ooad-ex-pill ${act ? 'is-active' : ''} ${done ? 'is-mastered' : ''}" onclick="selectOoadExercise('${exItem.id}')">${escapeHtml(exItem.shortTitle)}${done ? ' ✓' : ''}</button>`;
+        const cnt = exItem.id === 'ex9' ? '1 hình' : '5 hình';
+        return `
+          <button type="button" class="ooad-ex-nav-btn ${act ? 'is-active' : ''} ${done ? 'is-mastered' : ''}" onclick="selectOoadExercise('${exItem.id}')">
+            <span>${escapeHtml(exItem.shortTitle)}${done ? ' ✓' : ''}</span>
+            <span class="ooad-ex-count">${cnt}</span>
+          </button>
+        `;
       }).join('');
 
-      const tabsHtml = tabs.map(tb =>
-        `<button type="button" class="ooad-diag-tab ${tb.key === currentTab.key ? 'is-active' : ''}" onclick="selectOoadTab('${tb.key}')">${escapeHtml(tb.label)}</button>`
+      const tabsHtml = tabs.map((tb, idx) =>
+        `<button type="button" class="ooad-diag-tab ${tb.key === currentTab.key ? 'is-active' : ''}" onclick="selectOoadTab('${tb.key}')">${idx + 1}. ${escapeHtml(tb.label)}</button>`
       ).join('');
+
+      const promptModes = [
+        { key: 'en', label: 'Đề gốc EN' },
+        { key: 'vi', label: 'Tóm tắt VI' },
+        { key: 'both', label: 'Song ngữ' },
+        { key: 'collapsed', label: 'Thu gọn' }
+      ];
+      const modeBtnsHtml = promptModes.map(pm =>
+        `<button type="button" class="ooad-prompt-toggle ${ooadPromptMode === pm.key ? 'is-active' : ''}" onclick="setOoadPromptMode('${pm.key}')">${pm.label}</button>`
+      ).join('');
+
+      let promptBodyHtml = '';
+      if (ooadPromptMode === 'en') {
+        promptBodyHtml = `<div style="white-space:pre-line;">${escapeHtml(item.promptEn || item.prompt)}</div>`;
+      } else if (ooadPromptMode === 'vi') {
+        promptBodyHtml = `<div>${escapeHtml(item.prompt)}</div>`;
+      } else if (ooadPromptMode === 'both') {
+        promptBodyHtml = `<div style="white-space:pre-line;">${escapeHtml(item.promptEn || item.prompt)}</div><div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--text-muted);"><strong>Tóm tắt tiếng Việt:</strong> ${escapeHtml(item.prompt)}</div>`;
+      }
 
       let specHtml = '';
       if (currentTab.key === 'useCase' && item.useCase && item.useCase.spec) {
@@ -23530,29 +23982,40 @@ ${escapeHtml(noteText)}</div>` : '';
       const stageTitle = `${item.shortTitle} — ${currentTab.label}`;
 
       root.innerHTML = `
-        <div class="ooad-ex-pills">${pillsHtml}</div>
-        <div class="ooad-ex-card">
-          <div class="ooad-ex-head">
-            <h3>${escapeHtml(item.title)}</h3>
-            <button type="button" class="guide-master-btn ${isMastered ? 'is-mastered' : ''}" style="${isMastered ? 'background:var(--ok);border-color:var(--ok);color:#fff;' : ''}" onclick="toggleOoadExerciseMastered('${item.id}')">
-              ${isMastered ? 'Đã làm ✓' : 'Đánh dấu đã làm'}
-            </button>
-          </div>
-          <div class="ooad-ex-prompt" style="white-space:pre-line;">
-            <div style="font-weight:700;color:var(--accent-text);margin-bottom:4px;">Original Problem (Exercises.pdf):</div>
-            <div>${escapeHtml(item.promptEn || item.prompt)}</div>
-            <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--text-muted);"><strong>Tóm tắt tiếng Việt:</strong> ${escapeHtml(item.prompt)}</div>
-          </div>
-          <div class="ooad-diag-tabs">${tabsHtml}</div>
-          <div class="ooad-diagram-stage">
-            <div class="ooad-diagram-toolbar">
-              <span>${escapeHtml(stageTitle)}</span>
-              <button type="button" class="ooad-zoom-btn" onclick="openUmlZoomModal('${escapeHtml(stageTitle).replace(/'/g, "\\'")}')">Phóng to 🔍</button>
+        <div class="ooad-studio-layout">
+          <aside class="ooad-ex-sidebar" aria-label="Danh sách 9 bài tập">${sidebarHtml}</aside>
+          <div class="ooad-ex-card">
+            <div class="ooad-ex-head">
+              <h3>${escapeHtml(item.title)}</h3>
+              <button type="button" class="guide-master-btn" style="${isMastered ? 'background:var(--ok);border-color:var(--ok);color:#fff;' : ''}" onclick="toggleOoadExerciseMastered('${item.id}'); renderGuideView('pttkhdt');">
+                ${isMastered ? 'Đã làm ✓' : 'Đánh dấu đã làm'}
+              </button>
             </div>
-            <div class="ooad-diagram-canvas" id="ooad-diagram-canvas"></div>
+            <div class="ooad-ex-prompt">
+              <div class="ooad-prompt-bar">
+                <strong style="color:var(--accent-text);font-size:12.5px;">Đề bài (Exercises.pdf)</strong>
+                <div class="ooad-prompt-toggles">${modeBtnsHtml}</div>
+              </div>
+              ${promptBodyHtml}
+            </div>
+            <div class="ooad-diag-tabs">${tabsHtml}</div>
+            <div class="ooad-diagram-stage">
+              <div class="ooad-diagram-toolbar">
+                <span>${escapeHtml(stageTitle)}</span>
+                <button type="button" class="ooad-zoom-btn" onclick="openUmlZoomModal('${escapeHtml(stageTitle).replace(/'/g, "\'")}')">Phóng to 🔍</button>
+              </div>
+              <div class="ooad-diagram-canvas" id="ooad-diagram-canvas"></div>
+            </div>
+            ${specHtml}
+            ${notesHtml}
+            <div class="ooad-stage-footer">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="ooad-zoom-btn" onclick="stepOoadDiagram(-1)">← Biểu đồ trước</button>
+                <button type="button" class="ooad-zoom-btn" onclick="stepOoadDiagram(1)">Biểu đồ sau →</button>
+              </div>
+              <button type="button" class="ooad-zoom-btn" onclick="selectOoadWorkspace('uml25')">Tra cứu ký hiệu UML 2.5 📐</button>
+            </div>
           </div>
-          ${specHtml}
-          ${notesHtml}
         </div>
       `;
 
@@ -23870,18 +24333,101 @@ ${escapeHtml(noteText)}</div>` : '';
 
       const gp = loadGuideProgress();
       const isPttkhdt = ex.id === 'pttkhdt';
-      const totalQa = isPttkhdt ? OOAD_EXERCISES.length : (ex.qaList || []).length;
-      const doneQa = isPttkhdt
-        ? OOAD_EXERCISES.filter(item => gp[`pttkhdt_${item.id}`]).length
-        : (ex.qaList || []).filter(item => gp[`${ex.id}_${item.id}`]).length;
+      const switchToQuizBtn = ex.quizSubjectId
+        ? `<button type="button" class="btn-primary-pill" onclick="openQuizForSubject('${ex.quizSubjectId}')">Chuyển sang Trắc nghiệm ${escapeHtml(ex.shortName)} →</button>`
+        : '';
+
+      if (isPttkhdt) {
+        const totalCh = (ex.topics || []).length;
+        const doneCh = (ex.topics || []).filter((_, i) => gp[`pttkhdt_ch_${i}`]).length;
+        const totalEx = OOAD_EXERCISES.length;
+        const doneEx = OOAD_EXERCISES.filter(item => gp[`pttkhdt_${item.id}`]).length;
+        const totalItems = totalCh + totalEx;
+        const doneItems = doneCh + doneEx;
+        const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+
+        const wsTabs = [
+          { key: 'theory', title: `1. Lý thuyết Slide (${totalCh} Chương)`, sub: `Đã ôn ${doneCh}/${totalCh} chương · Lọc & Tìm nhanh` },
+          { key: 'uml25', title: '2. Sổ tay chuẩn UML 2.5', sub: '6 quan hệ · Ký hiệu · 11 Fragments · Thiết kế' },
+          { key: 'exercises', title: `3. Giải ${totalEx} Bài Tập (41 Biểu đồ)`, sub: `Đã làm ${doneEx}/${totalEx} bài · Đề EN + Hình vẽ` }
+        ];
+        const wsNavHtml = wsTabs.map(w => `
+          <button type="button" class="ooad-ws-btn ${activeOoadWorkspace === w.key ? 'is-active' : ''}" onclick="selectOoadWorkspace('${w.key}')">
+            <span class="ooad-ws-title">${escapeHtml(w.title)}</span>
+            <span class="ooad-ws-sub">${escapeHtml(w.sub)}</span>
+          </button>
+        `).join('');
+
+        let activeSectionHtml = '';
+        if (activeOoadWorkspace === 'theory') {
+          activeSectionHtml = `
+            <div class="guide-section-card">
+              <div class="guide-section-title">
+                <span>Lý Thuyết Trọng Tâm Theo Slide (${totalCh} Chương)</span>
+                <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Lọc theo phần hoặc gõ từ khóa để tra nhanh</span>
+              </div>
+              <div id="ooad-theory-workspace"></div>
+            </div>
+          `;
+        } else if (activeOoadWorkspace === 'uml25') {
+          activeSectionHtml = `
+            <div class="guide-section-card">
+              <div class="guide-section-title">
+                <span>Sổ Tay Quy Tắc &amp; Ký Hiệu Chuẩn UML 2.5</span>
+                <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Chuẩn OMG UML 2.5 · Tra cứu nhanh trước khi vẽ</span>
+              </div>
+              <div id="uml25-cheat-sheet"></div>
+            </div>
+          `;
+        } else {
+          activeSectionHtml = `
+            <div class="guide-section-card">
+              <div class="guide-section-title">
+                <span>Phòng Thực Hành 9 Bài Tập Exercises.pdf (41 Biểu Đồ UML)</span>
+                <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Chọn bài bên trái &amp; chuyển 5 loại biểu đồ bên phải</span>
+              </div>
+              <div id="ooad-exercises-hub"></div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="guide-header-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+              <button type="button" class="quiz-back-btn" onclick="openCalendarHome()">← Quay lại Lịch thi</button>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="cal-format-pill type-${ex.formatType}">${escapeHtml(ex.format)}</span>
+                <span class="quiz-exam-badge">${formatDisplayDate(ex.date)} · ${escapeHtml(ex.time)} · Phòng ${escapeHtml(ex.room)}</span>
+              </div>
+            </div>
+            <h1 class="cal-hero-title" style="margin-bottom:6px;">${escapeHtml(ex.name)}</h1>
+            <div class="cal-hero-meta">Tiến độ ôn tập tổng hợp: <strong>${doneItems} / ${totalItems} mục (${pct}%)</strong></div>
+            <div class="stats-bar-track" style="margin-top:8px;"><div class="stats-bar-fill" style="width:${pct}%"></div></div>
+            <div class="ooad-kpi-strip">
+              <span class="ooad-kpi-pill">Lý thuyết: <strong>${doneCh}/${totalCh} chương</strong></span>
+              <span class="ooad-kpi-pill">Chuẩn mực: <strong>UML 2.5 (4 bảng tra)</strong></span>
+              <span class="ooad-kpi-pill">Bài tập: <strong>${doneEx}/${totalEx} bài · 41 biểu đồ</strong></span>
+            </div>
+          </div>
+
+          <nav class="ooad-workspace-nav" aria-label="Chuyển đổi không gian học PT&TKHDT">${wsNavHtml}</nav>
+          ${activeSectionHtml}
+        `;
+
+        if (activeOoadWorkspace === 'theory') renderOoadTheoryWorkspace();
+        else if (activeOoadWorkspace === 'uml25') renderUml25CheatSheet();
+        else renderOoadExerciseHub();
+        return;
+      }
+
+      const totalQa = (ex.qaList || []).length;
+      const doneQa = (ex.qaList || []).filter(item => gp[`${ex.id}_${item.id}`]).length;
       const pct = totalQa > 0 ? Math.round((doneQa / totalQa) * 100) : 0;
 
       const quizTotalInfo = (ex.quizSubjectId && SUBJECT_CONFIGS[ex.quizSubjectId])
         ? `${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu Trắc nghiệm + `
         : '';
-      const guideSummaryLine = isPttkhdt
-        ? `${(ex.topics || []).length} chuyên đề slide, Sổ tay chuẩn UML 2.5 & ${OOAD_EXERCISES.length} bài tập Exercises.pdf (41 biểu đồ UML)`
-        : `${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ`;
+      const guideSummaryLine = `${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ`;
       const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${guideSummaryLine} (không cần mở liên kết ngoài).</div></div></div>`;
 
       const topicsHtml = (ex.topics || []).map(tp => `
@@ -23907,10 +24453,6 @@ ${escapeHtml(noteText)}</div>` : '';
         `;
       }).join('');
 
-      const switchToQuizBtn = ex.quizSubjectId
-        ? `<button type="button" class="btn-primary-pill" onclick="openQuizForSubject('${ex.quizSubjectId}')">Chuyển sang Trắc nghiệm ${escapeHtml(ex.shortName)} →</button>`
-        : '';
-
       container.innerHTML = `
         <div class="guide-header-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
@@ -23922,7 +24464,7 @@ ${escapeHtml(noteText)}</div>` : '';
             </div>
           </div>
           <h1 class="cal-hero-title" style="margin-bottom:6px;">${escapeHtml(ex.name)}</h1>
-          <div class="cal-hero-meta">Tiến độ ôn trọng tâm: <strong>${doneQa} / ${totalQa} ${isPttkhdt ? 'bài' : 'câu'} (${pct}%)</strong></div>
+          <div class="cal-hero-meta">Tiến độ ôn trọng tâm: <strong>${doneQa} / ${totalQa} câu (${pct}%)</strong></div>
           <div class="stats-bar-track" style="margin-top:8px;"><div class="stats-bar-fill" style="width:${pct}%"></div></div>
         </div>
 
@@ -23936,25 +24478,6 @@ ${escapeHtml(noteText)}</div>` : '';
           <div class="guide-topics-grid">${topicsHtml}</div>
         </div>
 
-        ${ex.id === 'pttkhdt' ? `
-        <div class="guide-section-card">
-          <div class="guide-section-title">
-            <span>3. Sổ Tay Quy Tắc &amp; Ký Hiệu Chuẩn UML 2.5</span>
-            <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Chuẩn OMG UML 2.5 · Tra cứu nhanh trước khi vẽ</span>
-          </div>
-          <div id="uml25-cheat-sheet"></div>
-        </div>
-
-        <div class="guide-section-card">
-          <div class="guide-section-title">
-            <span>4. Giải Chi Tiết 9 Bài Tập Exercises.pdf (41 Biểu Đồ UML Trực Quan)</span>
-            <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Chọn bài &amp; loại biểu đồ để xem hình vẽ (đã đồng bộ chuẩn UML 2.5)</span>
-          </div>
-          <div id="ooad-exercises-hub"></div>
-        </div>
-        ` : ''}
-
-        ${ex.id !== 'pttkhdt' ? `
         <div class="guide-section-card">
           <div class="guide-section-title">
             <span>3. Ngân Hàng Câu Hỏi ${escapeHtml(ex.shortFormat)} Trọng Tâm</span>
@@ -23962,9 +24485,7 @@ ${escapeHtml(noteText)}</div>` : '';
           </div>
           <div class="guide-qa-list">${qaHtml}</div>
         </div>
-        ` : ''}
       `;
-      if (ex.id === 'pttkhdt') { renderUml25CheatSheet(); renderOoadExerciseHub(); }
     }
 
     function initExamCalendarHub() {
