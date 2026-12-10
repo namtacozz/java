@@ -22477,13 +22477,465 @@
       }
     },
     "classDiagram": "classDiagram\n  class AppointmentSystem {\n    +checkAvailableSlot(date : Date) : DateTime\n    +scheduleAppointment(patient : Patient, slot : DateTime) : Appointment\n    +changeAppointment(appId : String, newSlot : DateTime) : Appointment\n    +getUpcomingReminders(daysBefore : Int) : List~Appointment~\n  }\n  class Patient {\n    -patientId : String\n    -name : String\n    -address : String\n    -phone : String\n    -medicalHistory : String\n    -isComplete : Boolean\n    +createIncompleteEntry(name : String, phone : String) : Patient\n    +completeProfile(address : String, history : String) : void\n  }\n  class Appointment {\n    -appointmentId : String\n    -dateTime : DateTime\n    -status : String\n    -reminderSent : Boolean\n    +reschedule(newTime : DateTime) : void\n    +markReminded() : void\n  }\n  class Receptionist {\n    -staffId : String\n    -name : String\n    +mailReminder(app : Appointment) : void\n  }\n  Patient \"1\" -- \"0..*\" Appointment : books\n  Receptionist \"1\" -- \"0..*\" Appointment : manages\n  AppointmentSystem \"1\" o-- \"0..*\" Appointment : stores\n  AppointmentSystem \"1\" o-- \"0..*\" Patient : stores",
-    "activityDiagram": "flowchart TD\n  Start(( )):::umlStart --> A(\"Nhận yêu cầu đặt hoặc đổi hẹn\")\n  A --> M1{\" \"}:::umlMerge\n  M1 --> B(\"Kiểm tra Appointment File tìm giờ trống\")\n  B --> D1{\" \"}:::umlMerge\n  D1 -- \"[Chưa phù hợp, tìm tiếp]\" --> M1\n  D1 -- \"[Hủy yêu cầu]\" --> M_end{\" \"}:::umlMerge\n  D1 -- \"[Tìm được giờ phù hợp]\" --> D_type{\" \"}:::umlMerge\n  D_type -- \"[Đặt lịch mới]\" --> C1(\"Tạo lịch hẹn mới\")\n  C1 --> D2{\" \"}:::umlMerge\n  D2 -- \"[Bệnh nhân mới]\" --> E(\"Tạo hồ sơ tạm Incomplete trong Patient File\") --> M2{\" \"}:::umlMerge\n  D2 -- \"[Bệnh nhân cũ]\" --> M2\n  D_type -- \"[Đổi lịch hẹn]\" --> C2(\"Cập nhật thời gian lịch hẹn\") --> M2\n  M2 --> D3{\" \"}:::umlMerge\n  D3 -- \"[Đặt trước >= 2 tuần]\" --> G(\"Trước 2 tuần: Gửi bưu thiếp nhắc hẹn\") --> M3{\" \"}:::umlMerge\n  D3 -- \"[Đặt trước < 2 tuần]\" --> M3\n  M3 --> D4{\" \"}:::umlMerge\n  D4 -- \"[Hồ sơ chưa đầy đủ]\" --> H(\"Khi đến khám: Điền đủ Patient Info Form & lưu Patient File\") --> M_end\n  D4 -- \"[Đã đủ hồ sơ]\" --> M_end\n  M_end --> End((( ))):::umlEnd",
+    "activityDiagram": {
+      "width": 920,
+      "lanes": [
+        {
+          "id": "patient",
+          "label": "Patient",
+          "weight": 1.0
+        },
+        {
+          "id": "rec",
+          "label": "Receptionist",
+          "weight": 1.25
+        },
+        {
+          "id": "sys",
+          "label": "Appointment System",
+          "weight": 1.55
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "lane": "patient",
+          "type": "start",
+          "y": 62
+        },
+        {
+          "id": "a1",
+          "lane": "patient",
+          "type": "action",
+          "label": "Gọi đặt hoặc đổi hẹn",
+          "y": 118
+        },
+        {
+          "id": "m1",
+          "lane": "rec",
+          "type": "merge",
+          "y": 118
+        },
+        {
+          "id": "a2",
+          "lane": "rec",
+          "type": "action",
+          "label": "Kiểm tra giờ trống",
+          "y": 176
+        },
+        {
+          "id": "ds_app",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "Appointment File",
+          "y": 176,
+          "dx": 85
+        },
+        {
+          "id": "d1",
+          "lane": "rec",
+          "type": "decision",
+          "y": 236
+        },
+        {
+          "id": "d_type",
+          "lane": "sys",
+          "type": "decision",
+          "y": 236,
+          "dx": -55
+        },
+        {
+          "id": "c1",
+          "lane": "sys",
+          "type": "action",
+          "label": "Lưu lịch hẹn mới",
+          "y": 302,
+          "dx": -90,
+          "w": 146
+        },
+        {
+          "id": "c2",
+          "lane": "sys",
+          "type": "action",
+          "label": "Cập nhật lịch hẹn",
+          "y": 302,
+          "dx": 90,
+          "w": 146
+        },
+        {
+          "id": "d2",
+          "lane": "sys",
+          "type": "decision",
+          "y": 366,
+          "dx": -90
+        },
+        {
+          "id": "e1",
+          "lane": "sys",
+          "type": "action",
+          "label": "Tạo hồ sơ tạm Incomplete",
+          "y": 430,
+          "dx": -90,
+          "w": 156
+        },
+        {
+          "id": "ds_pat",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "Patient File",
+          "y": 494,
+          "dx": 90
+        },
+        {
+          "id": "m2",
+          "lane": "sys",
+          "type": "merge",
+          "y": 430,
+          "dx": 90
+        },
+        {
+          "id": "d3",
+          "lane": "rec",
+          "type": "decision",
+          "y": 494
+        },
+        {
+          "id": "g1",
+          "lane": "rec",
+          "type": "action",
+          "label": "Trước 2 tuần: Gửi bưu thiếp nhắc hẹn",
+          "y": 560,
+          "w": 182
+        },
+        {
+          "id": "m3",
+          "lane": "rec",
+          "type": "merge",
+          "y": 622
+        },
+        {
+          "id": "d4",
+          "lane": "patient",
+          "type": "decision",
+          "y": 622
+        },
+        {
+          "id": "h1",
+          "lane": "patient",
+          "type": "action",
+          "label": "Điền Patient Info Form",
+          "y": 688,
+          "w": 168
+        },
+        {
+          "id": "obj_form",
+          "lane": "patient",
+          "type": "object",
+          "label": "Patient Info Form",
+          "y": 748
+        },
+        {
+          "id": "h2",
+          "lane": "sys",
+          "type": "action",
+          "label": "Lưu hồ sơ đầy đủ vào Patient File",
+          "y": 748,
+          "dx": -40,
+          "w": 186
+        },
+        {
+          "id": "m_end",
+          "lane": "patient",
+          "type": "merge",
+          "y": 808
+        },
+        {
+          "id": "end",
+          "lane": "patient",
+          "type": "end",
+          "y": 864
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "a1"
+        },
+        {
+          "from": "a1",
+          "to": "m1",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "m1",
+          "to": "a2"
+        },
+        {
+          "from": "ds_app",
+          "to": "a2",
+          "fromSide": "top",
+          "toSide": "right",
+          "via": [
+            [
+              783,
+              146
+            ],
+            [
+              520,
+              146
+            ],
+            [
+              520,
+              176
+            ]
+          ]
+        },
+        {
+          "from": "a2",
+          "to": "d1"
+        },
+        {
+          "from": "d1",
+          "to": "m1",
+          "fromSide": "left",
+          "toSide": "left",
+          "via": [
+            [
+              258,
+              236
+            ],
+            [
+              258,
+              118
+            ]
+          ],
+          "label": "[Chưa phù hợp]",
+          "labelX": 258,
+          "labelY": 176
+        },
+        {
+          "from": "d1",
+          "to": "m_end",
+          "fromSide": "left",
+          "toSide": "left",
+          "via": [
+            [
+              210,
+              250
+            ],
+            [
+              210,
+              808
+            ]
+          ],
+          "label": "[Hủy yêu cầu]",
+          "labelX": 210,
+          "labelY": 528
+        },
+        {
+          "from": "d1",
+          "to": "d_type",
+          "fromSide": "right",
+          "toSide": "left",
+          "label": "[Giờ phù hợp]",
+          "labelY": 222
+        },
+        {
+          "from": "d_type",
+          "to": "c1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Đặt mới]",
+          "labelX": 566,
+          "labelY": 270
+        },
+        {
+          "from": "d_type",
+          "to": "c2",
+          "fromSide": "right",
+          "toSide": "top",
+          "label": "[Đổi lịch]",
+          "labelX": 748,
+          "labelY": 258
+        },
+        {
+          "from": "c1",
+          "to": "d2"
+        },
+        {
+          "from": "d2",
+          "to": "e1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Bệnh nhân mới]",
+          "labelX": 608,
+          "labelY": 396
+        },
+        {
+          "from": "e1",
+          "to": "ds_pat",
+          "fromSide": "bottom",
+          "toSide": "left",
+          "via": [
+            [
+              608,
+              494
+            ]
+          ]
+        },
+        {
+          "from": "d2",
+          "to": "m2",
+          "fromSide": "right",
+          "toSide": "left",
+          "label": "[Bệnh nhân cũ]",
+          "labelY": 354
+        },
+        {
+          "from": "c2",
+          "to": "m2",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "from": "e1",
+          "to": "m2",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "m2",
+          "to": "d3",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              788,
+              466
+            ],
+            [
+              420,
+              466
+            ],
+            [
+              420,
+              494
+            ]
+          ]
+        },
+        {
+          "from": "d3",
+          "to": "g1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Cách >= 2 tuần]",
+          "labelX": 388,
+          "labelY": 524
+        },
+        {
+          "from": "g1",
+          "to": "m3"
+        },
+        {
+          "from": "d3",
+          "to": "m3",
+          "fromSide": "right",
+          "toSide": "right",
+          "via": [
+            [
+              528,
+              494
+            ],
+            [
+              528,
+              622
+            ]
+          ],
+          "label": "[< 2 tuần]",
+          "labelX": 528,
+          "labelY": 560
+        },
+        {
+          "from": "m3",
+          "to": "d4",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "d4",
+          "to": "h1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Hồ sơ chưa đủ]",
+          "labelX": 135,
+          "labelY": 654
+        },
+        {
+          "from": "h1",
+          "to": "obj_form"
+        },
+        {
+          "from": "obj_form",
+          "to": "h2",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "h2",
+          "to": "ds_pat",
+          "fromSide": "right",
+          "toSide": "bottom",
+          "via": [
+            [
+              788,
+              748
+            ]
+          ]
+        },
+        {
+          "from": "h2",
+          "to": "m_end",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              658,
+              808
+            ]
+          ]
+        },
+        {
+          "from": "d4",
+          "to": "m_end",
+          "fromSide": "left",
+          "toSide": "left",
+          "via": [
+            [
+              30,
+              622
+            ],
+            [
+              30,
+              808
+            ]
+          ],
+          "label": "[Đã đủ hồ sơ]",
+          "labelX": 74,
+          "labelY": 720
+        },
+        {
+          "from": "m_end",
+          "to": "end"
+        }
+      ]
+    },
     "stateDiagram": "stateDiagram-v2\n  [*] --> Requested\n  Requested --> Scheduled : scheduleAppointment / saveToFile()\n  Scheduled --> Scheduled : changeAppointment [slotAvailable] / reschedule()\n  Scheduled --> Reminded : when(2 weeks before) / mailReminderPostcard()\n  Reminded --> CheckedIn : patientArrives [newPatient] / completeProfile()\n  Reminded --> CheckedIn : patientArrives [!newPatient]\n  Scheduled --> CheckedIn : patientArrives [newPatient] / completeProfile()\n  Scheduled --> CheckedIn : patientArrives [!newPatient]\n  CheckedIn --> Completed : finishVisit\n  Scheduled --> Cancelled : cancelAppointment\n  Reminded --> Cancelled : cancelAppointment\n  Completed --> [*]\n  Cancelled --> [*]",
     "sequenceDiagram": "sequenceDiagram\n  actor Patient\n  actor Receptionist\n  participant Sys as :AppointmentSystem\n  participant Pat as :Patient\n  participant App as :Appointment\n  Patient->>+Receptionist: requestAppointment(preferredDate)\n  loop [while slot not suitable]\n    Receptionist->>+Sys: checkAvailableSlot(preferredDate)\n    Sys-->>-Receptionist: availableSlot\n  end\n  opt [newPatient == true]\n    Receptionist->>+Pat: createIncompleteEntry(name, phone)\n    Pat-->>-Receptionist: tempPatient\n  end\n  Receptionist->>+Sys: scheduleAppointment(patient, availableSlot)\n  Sys->>+App: «create» Appointment(patient, availableSlot)\n  App-->>-Sys: savedAppointment\n  Sys-->>-Receptionist: savedAppointment\n  Receptionist-->>-Patient: confirmAppointment(availableSlot)",
     "notes": {
       "useCase": "Dùng «include» Check Available Time cho cả Schedule New Appointment và Change Appointment (hành vi dùng chung); «extend» Create Incomplete Entry chỉ chạy khi là bệnh nhân mới; thêm Scheduler («system») kích hoạt nhắc hẹn trước 2 tuần.",
       "class": "Chuẩn cú pháp UML 2.5 (-attr : Type, +method(param : Type) : ReturnType). Tách AppointmentSystem quản lý kho lịch hẹn/bệnh nhân (Aggregation o--), khớp 100% lời gọi hàm ở Sequence Diagram.",
-      "activity": "Chuẩn UML 2.5 (Slides P174–175): dùng hình thoi rỗng ◇ cho cả Decision & Merge, ghi [guard] trực tiếp trên nhánh ra; có lối thoát [Hủy yêu cầu] cho vòng lặp giờ trống, phân biệt [Đặt lịch mới]/[Đổi lịch hẹn], nhắc hẹn [>= 2 tuần], và chỉ bệnh nhân mới điền đủ Patient Info Form & lưu Patient File khi đến khám.",
+      "activity": "Activity Diagram chia 3 Swimlane (Patient | Receptionist | Appointment System) đúng chuẩn Slide P179 & P181: có «datastore» Appointment File / Patient File, Object Node Patient Info Form, nút Decision/Merge rỗng (◇), nhánh thoát [Hủy yêu cầu], và chỉ bệnh nhân mới điền phiếu khi đến khám.",
       "state": "Chuẩn cú pháp event [guard] / action: tách rõ patientArrives [newPatient] / completeProfile() và patientArrives [!newPatient].",
       "sequence": "Thêm khung loop [while slot not suitable] khớp vòng lặp tìm giờ trống trong đề bài và Activity Diagram."
     },
@@ -22637,13 +23089,281 @@
       }
     },
     "classDiagram": "classDiagram\n  class RegistrationController {\n    +addCourse(studentId : String, courseId : String) : Boolean\n    +dropCourse(studentId : String, courseId : String) : Boolean\n  }\n  class FinancialOffice {\n    <<interface>>\n    +hasUnpaidFee(studentId : String) : Boolean\n  }\n  class Department {\n    -deptId : String\n    -name : String\n  }\n  class DepartmentStaff {\n    -staffId : String\n    -name : String\n    +addCourseToCatalog(c : Course) : void\n    +removeCourse(courseId : String) : void\n    +updateCourseInfo(c : Course) : void\n    +printReport() : void\n  }\n  class Course {\n    -courseId : String\n    -title : String\n    -maxStudents : Int\n    -currentEnrolled : Int\n    +hasSeat() : Boolean\n    +incrementEnrolled() : void\n    +decrementEnrolled() : void\n  }\n  class Student {\n    -studentId : String\n    -name : String\n    -maxCourses : Int\n    +canEnrollMore() : Boolean\n    +getEnrolledCourses() : List~Course~\n  }\n  class Enrollment {\n    -enrollDate : Date\n    -status : String\n    +confirm() : void\n  }\n  Department \"1\" o-- \"0..*\" Course : offers\n  Department \"1\" -- \"1..*\" DepartmentStaff : employs\n  Student \"1\" -- \"0..*\" Enrollment : registers\n  Course \"1\" -- \"0..*\" Enrollment : includes\n  RegistrationController ..> FinancialOffice : «readOnly»\n  RegistrationController ..> Student : checks\n  RegistrationController ..> Course : updates",
-    "activityDiagram": "flowchart TD\n  Start(( )):::umlStart --> A(\"Sinh viên chọn môn muốn thêm\")\n  A --> B(\"Truy vấn nợ học phí từ Financial Office\")\n  B --> D1{\" \"}:::umlMerge\n  D1 -- \"[Còn nợ học phí]\" --> E1(\"Từ chối đăng ký\") --> M_end{\" \"}:::umlMerge\n  D1 -- \"[Không nợ học phí]\" --> D2{\" \"}:::umlMerge\n  D2 -- \"[Quá số môn hoặc đầy lớp]\" --> E2(\"Thông báo vượt giới hạn / đầy lớp\") --> M_end\n  D2 -- \"[Đủ điều kiện & còn chỗ]\" --> C(\"Tạo Enrollment & tăng sĩ số lớp\") --> M_end\n  M_end --> End((( ))):::umlEnd",
+    "activityDiagram": {
+      "width": 900,
+      "lanes": [
+        {
+          "id": "stu",
+          "label": "Student",
+          "weight": 1.0
+        },
+        {
+          "id": "sys",
+          "label": "Registration System",
+          "weight": 1.45
+        },
+        {
+          "id": "fin",
+          "label": "Financial Office",
+          "weight": 1.0
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "lane": "stu",
+          "type": "start",
+          "y": 62
+        },
+        {
+          "id": "a1",
+          "lane": "stu",
+          "type": "action",
+          "label": "Xem môn mở & chọn thêm môn",
+          "y": 122,
+          "w": 176
+        },
+        {
+          "id": "a2",
+          "lane": "sys",
+          "type": "action",
+          "label": "Gửi yêu cầu kiểm tra học phí",
+          "y": 122,
+          "w": 178
+        },
+        {
+          "id": "a3",
+          "lane": "fin",
+          "type": "action",
+          "label": "Trả trạng thái nợ học phí (chỉ đọc)",
+          "y": 122,
+          "w": 182
+        },
+        {
+          "id": "d1",
+          "lane": "sys",
+          "type": "decision",
+          "y": 200
+        },
+        {
+          "id": "e1",
+          "lane": "stu",
+          "type": "action",
+          "label": "Nhận thông báo chặn do nợ học phí",
+          "y": 200,
+          "w": 188
+        },
+        {
+          "id": "ds_crs",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "Courses",
+          "y": 274,
+          "dx": 115,
+          "w": 128
+        },
+        {
+          "id": "a4",
+          "lane": "sys",
+          "type": "action",
+          "label": "Kiểm tra số môn SV & sĩ số lớp",
+          "y": 274,
+          "dx": -45,
+          "w": 184
+        },
+        {
+          "id": "d2",
+          "lane": "sys",
+          "type": "decision",
+          "y": 344,
+          "dx": -45
+        },
+        {
+          "id": "e2",
+          "lane": "stu",
+          "type": "action",
+          "label": "Nhận thông báo quá môn / đầy lớp",
+          "y": 344,
+          "w": 188
+        },
+        {
+          "id": "c1",
+          "lane": "sys",
+          "type": "action",
+          "label": "Tạo Enrollment & tăng sĩ số",
+          "y": 420,
+          "dx": -45,
+          "w": 182
+        },
+        {
+          "id": "ds_enr",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "Enrollments",
+          "y": 420,
+          "dx": 115,
+          "w": 128
+        },
+        {
+          "id": "c2",
+          "lane": "stu",
+          "type": "action",
+          "label": "Nhận xác nhận thời khóa biểu",
+          "y": 492,
+          "w": 182
+        },
+        {
+          "id": "m_end",
+          "lane": "stu",
+          "type": "merge",
+          "y": 554
+        },
+        {
+          "id": "end",
+          "lane": "stu",
+          "type": "end",
+          "y": 612
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "a1"
+        },
+        {
+          "from": "a1",
+          "to": "a2",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "a2",
+          "to": "a3",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "a3",
+          "to": "d1",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              762,
+              200
+            ]
+          ]
+        },
+        {
+          "from": "d1",
+          "to": "e1",
+          "fromSide": "left",
+          "toSide": "right",
+          "label": "[Còn nợ phí]",
+          "labelY": 186
+        },
+        {
+          "from": "e1",
+          "to": "m_end",
+          "fromSide": "left",
+          "toSide": "left",
+          "via": [
+            [
+              24,
+              200
+            ],
+            [
+              24,
+              554
+            ]
+          ]
+        },
+        {
+          "from": "d1",
+          "to": "a4",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Không nợ]",
+          "labelX": 438,
+          "labelY": 234
+        },
+        {
+          "from": "ds_crs",
+          "to": "a4",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "a4",
+          "to": "d2"
+        },
+        {
+          "from": "d2",
+          "to": "e2",
+          "fromSide": "left",
+          "toSide": "right",
+          "label": "[Quá môn / đầy]",
+          "labelY": 330
+        },
+        {
+          "from": "e2",
+          "to": "m_end",
+          "fromSide": "left",
+          "toSide": "left",
+          "via": [
+            [
+              36,
+              344
+            ],
+            [
+              36,
+              554
+            ]
+          ]
+        },
+        {
+          "from": "d2",
+          "to": "c1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Đủ điều kiện]",
+          "labelX": 420,
+          "labelY": 382
+        },
+        {
+          "from": "c1",
+          "to": "ds_enr",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "c1",
+          "to": "c2",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              420,
+              492
+            ]
+          ]
+        },
+        {
+          "from": "c2",
+          "to": "m_end"
+        },
+        {
+          "from": "m_end",
+          "to": "end"
+        }
+      ]
+    },
     "stateDiagram": "stateDiagram-v2\n  [*] --> Created\n  Created --> OpenForReg : publishCourse\n  OpenForReg --> Full : enroll [currentEnrolled == maxStudents]\n  Full --> OpenForReg : drop [currentEnrolled < maxStudents]\n  OpenForReg --> Closed : registrationDeadlinePassed\n  Full --> Closed : registrationDeadlinePassed\n  OpenForReg --> Cancelled : removeCourse\n  Closed --> [*]\n  Cancelled --> [*]",
     "sequenceDiagram": "sequenceDiagram\n  actor Student\n  participant Ctrl as :RegistrationController\n  participant Fin as :FinancialOffice\n  participant Stu as :Student\n  participant Crs as :Course\n  participant Enr as :Enrollment\n  Student->>+Ctrl: addCourse(studentId, courseId)\n  Ctrl->>+Fin: hasUnpaidFee(studentId)\n  Fin-->>-Ctrl: unpaid\n  alt [unpaid == true]\n    Ctrl-->>Student: reject(\"Unpaid fees\")\n  else [unpaid == false]\n    Ctrl->>+Stu: canEnrollMore()\n    Stu-->>-Ctrl: withinLimit\n    Ctrl->>+Crs: hasSeat()\n    Crs-->>-Ctrl: seatAvailable\n    alt [withinLimit && seatAvailable]\n      Ctrl->>+Enr: «create» Enrollment(studentId, courseId)\n      Enr-->>-Ctrl: enrollment\n      Ctrl->>+Crs: incrementEnrolled()\n      Crs-->>-Ctrl: updated\n      Ctrl-->>Student: confirmSuccess()\n    else [limit reached or full]\n      Ctrl-->>Student: reject(\"Limit or Full\")\n    end\n  end\n  deactivate Ctrl",
     "notes": {
       "useCase": "Tách riêng Add Course (có «include» Verify Tuition Fees và Check Limits & Seats) khỏi Drop Course (bỏ môn không cần kiểm tra nợ học phí) và bổ sung View Enrolled Courses đúng đề bài.",
       "class": "Sửa lỗi gắn bội số lên quan hệ Dependency (..>): dùng RegistrationController ..> FinancialOffice («readOnly»). Tách M-N giữa Student và Course qua Enrollment.",
-      "activity": "Hai chốt chặn điều kiện bảo vệ [Có]/[Không]: kiểm tra nợ học phí trước, sau đó kiểm tra đồng thời giới hạn số môn và sĩ số tối đa.",
+      "activity": "Chia 3 Swimlane (Student | Registration System | Financial Office) kèm «datastore» Courses và Enrollments; thể hiện rõ truy vấn chỉ đọc từ Financial Office trước khi kiểm tra giới hạn số môn & sĩ số.",
       "state": "Course chuyển qua lại giữa OpenForReg và Full theo guard [currentEnrolled == maxStudents] và [currentEnrolled < maxStudents].",
       "sequence": "Dùng alt lồng nhau mô tả đầy đủ nhánh từ chối khi nợ học phí, nhánh vượt giới hạn/đầy lớp và nhánh tạo Enrollment + tăng sĩ số."
     },
@@ -22812,13 +23532,333 @@
       }
     },
     "classDiagram": "classDiagram\n  class Seller {\n    -sellerId : String\n    -name : String\n    -phone : String\n  }\n  class ListingContract {\n    -contractId : String\n    -signedDate : Date\n    +sendSubsetToMLS(mls : MLSGateway) : void\n  }\n  class House {\n    -houseId : String\n    -address : String\n    -price : Double\n    -specs : String\n    -publicSubset : String\n    +matches(criteria : String) : Boolean\n  }\n  class Buyer {\n    -buyerId : String\n    -name : String\n    -phone : String\n    +getSearchCriteria() : String\n  }\n  class BuyerForm {\n    -formId : String\n    -preferredArea : String\n    -maxBudget : Double\n    -minRooms : Int\n  }\n  class RealEstateAgent {\n    -agentId : String\n    -name : String\n  }\n  class SearchController {\n    +searchForBuyer(buyerId : String) : List~House~\n    +printHouseList(houses : List~House~) : void\n  }\n  class MLSGateway {\n    <<interface>>\n    +publishSubset(house : House) : void\n    +queryMLS(criteria : String) : List~House~\n  }\n  Seller \"1\" -- \"1..*\" ListingContract : signs\n  ListingContract \"1\" -- \"1\" House : lists\n  RealEstateAgent \"1\" -- \"0..*\" ListingContract : handles\n  RealEstateAgent \"1\" -- \"0..*\" Buyer : advises\n  Buyer \"1\" *-- \"0..1\" BuyerForm : submits\n  ListingContract ..> MLSGateway : publishes\n  SearchController ..> Buyer : reads\n  SearchController ..> House : queries\n  SearchController ..> MLSGateway : queries",
-    "activityDiagram": "flowchart TD\n  Start(( )):::umlStart --> D1{\" \"}:::umlMerge\n  D1 -- \"[Quan tâm 1 nhà cụ thể]\" --> A1(\"Truy vấn căn nhà trong AREI DB\")\n  A1 --> P1(\"In thông tin căn nhà\") --> M_end{\" \"}:::umlMerge\n  D1 -- \"[Nhờ tư vấn tìm nhà]\" --> B1(\"Nhập Buyer Info Form vào Buyer DB\")\n  B1 --> F1[\" \"]:::umlSync\n  F1 --> Q1(\"Tìm nhà trên AREI DB\")\n  F1 --> Q2(\"Tìm nhà trên Citywide MLS\")\n  Q1 --> J1[\" \"]:::umlSync\n  Q2 --> J1\n  J1 --> P2(\"In danh sách nhà gợi ý\") --> M_end\n  M_end --> End((( ))):::umlEnd",
+    "activityDiagram": {
+      "width": 940,
+      "lanes": [
+        {
+          "id": "buyer",
+          "label": "Buyer",
+          "weight": 0.95
+        },
+        {
+          "id": "agent",
+          "label": "Real Estate Agent",
+          "weight": 1.05
+        },
+        {
+          "id": "arei",
+          "label": "AREI System",
+          "weight": 1.35
+        },
+        {
+          "id": "mls",
+          "label": "Citywide MLS",
+          "weight": 0.95
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "lane": "buyer",
+          "type": "start",
+          "y": 62
+        },
+        {
+          "id": "d1",
+          "lane": "buyer",
+          "type": "decision",
+          "y": 122
+        },
+        {
+          "id": "a1",
+          "lane": "arei",
+          "type": "action",
+          "label": "Truy vấn căn nhà cụ thể",
+          "y": 122,
+          "dx": -30,
+          "w": 162
+        },
+        {
+          "id": "ds_house",
+          "lane": "arei",
+          "type": "datastore",
+          "label": "AREI House DB",
+          "y": 196,
+          "dx": 82,
+          "w": 128
+        },
+        {
+          "id": "p1",
+          "lane": "arei",
+          "type": "action",
+          "label": "In thông tin căn nhà",
+          "y": 196,
+          "dx": -58,
+          "w": 146
+        },
+        {
+          "id": "b1",
+          "lane": "buyer",
+          "type": "action",
+          "label": "Điền Buyer Info Form",
+          "y": 268,
+          "w": 156
+        },
+        {
+          "id": "obj_bf",
+          "lane": "buyer",
+          "type": "object",
+          "label": "Buyer Info Form",
+          "y": 330,
+          "w": 134
+        },
+        {
+          "id": "b2",
+          "lane": "arei",
+          "type": "action",
+          "label": "Lưu vào Buyer DB",
+          "y": 330,
+          "dx": -35,
+          "w": 146
+        },
+        {
+          "id": "ds_buyer",
+          "lane": "arei",
+          "type": "datastore",
+          "label": "Buyer DB",
+          "y": 274,
+          "dx": 82,
+          "w": 116
+        },
+        {
+          "id": "f1",
+          "lane": "arei",
+          "type": "fork",
+          "y": 394,
+          "w": 220
+        },
+        {
+          "id": "q1",
+          "lane": "arei",
+          "type": "action",
+          "label": "Tìm nhà trên AREI DB",
+          "y": 456,
+          "dx": -35,
+          "w": 152
+        },
+        {
+          "id": "q2",
+          "lane": "mls",
+          "type": "action",
+          "label": "Tìm nhà trên Citywide MLS",
+          "y": 456,
+          "w": 166
+        },
+        {
+          "id": "j1",
+          "lane": "arei",
+          "type": "join",
+          "y": 518,
+          "w": 220
+        },
+        {
+          "id": "p2",
+          "lane": "arei",
+          "type": "action",
+          "label": "In danh sách nhà gợi ý",
+          "y": 580,
+          "w": 166
+        },
+        {
+          "id": "m_end",
+          "lane": "agent",
+          "type": "merge",
+          "y": 580
+        },
+        {
+          "id": "s1",
+          "lane": "agent",
+          "type": "action",
+          "label": "Nhận kết quả in (dẫn xem nhà ngoài HT)",
+          "y": 646,
+          "w": 182
+        },
+        {
+          "id": "end",
+          "lane": "agent",
+          "type": "end",
+          "y": 706
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "d1"
+        },
+        {
+          "from": "d1",
+          "to": "a1",
+          "fromSide": "right",
+          "toSide": "left",
+          "label": "[Quan tâm 1 nhà]",
+          "labelX": 280,
+          "labelY": 108
+        },
+        {
+          "from": "ds_house",
+          "to": "a1",
+          "fromSide": "top",
+          "toSide": "right",
+          "via": [
+            [
+              688,
+              122
+            ]
+          ]
+        },
+        {
+          "from": "a1",
+          "to": "p1"
+        },
+        {
+          "from": "p1",
+          "to": "m_end",
+          "fromSide": "left",
+          "toSide": "top",
+          "via": [
+            [
+              335,
+              196
+            ],
+            [
+              335,
+              550
+            ]
+          ]
+        },
+        {
+          "from": "d1",
+          "to": "b1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Nhờ tư vấn]",
+          "labelX": 118,
+          "labelY": 196
+        },
+        {
+          "from": "b1",
+          "to": "obj_bf"
+        },
+        {
+          "from": "obj_bf",
+          "to": "b2",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "b2",
+          "to": "ds_buyer",
+          "fromSide": "right",
+          "toSide": "bottom",
+          "via": [
+            [
+              688,
+              330
+            ]
+          ]
+        },
+        {
+          "from": "b2",
+          "to": "f1",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "from": "f1",
+          "to": "q1",
+          "fromDx": -35,
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "from": "f1",
+          "to": "q2",
+          "fromDx": 60,
+          "fromSide": "bottom",
+          "toSide": "top",
+          "via": [
+            [
+              666,
+              412
+            ],
+            [
+              824,
+              412
+            ]
+          ]
+        },
+        {
+          "from": "ds_house",
+          "to": "q1",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              692,
+              456
+            ]
+          ]
+        },
+        {
+          "from": "q1",
+          "to": "j1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "toDx": -35
+        },
+        {
+          "from": "q2",
+          "to": "j1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "toDx": 60,
+          "via": [
+            [
+              824,
+              498
+            ],
+            [
+              666,
+              498
+            ]
+          ]
+        },
+        {
+          "from": "j1",
+          "to": "p2"
+        },
+        {
+          "from": "p2",
+          "to": "m_end",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "m_end",
+          "to": "s1"
+        },
+        {
+          "from": "s1",
+          "to": "end"
+        }
+      ]
+    },
     "stateDiagram": "stateDiagram-v2\n  [*] --> Submitted\n  Submitted --> ContractSigned : signContract\n  ContractSigned --> ListedOnMLS : publishSubset / sendSubsetToMLS()\n  ListedOnMLS --> InfoPrinted : printHouseInfo\n  InfoPrinted --> InfoPrinted : printHouseInfo\n  InfoPrinted --> Sold : closeDeal\n  ListedOnMLS --> Withdrawn : cancelContract\n  InfoPrinted --> Withdrawn : cancelContract\n  Sold --> [*]\n  Withdrawn --> [*]",
     "sequenceDiagram": "sequenceDiagram\n  actor Agent as RealEstateAgent\n  participant Ctrl as :SearchController\n  participant Buy as :Buyer\n  participant Hs as :House\n  participant MLS as :MLSGateway\n  Agent->>+Ctrl: searchForBuyer(buyerId)\n  Ctrl->>+Buy: getSearchCriteria()\n  Buy-->>-Ctrl: criteria\n  par [Query AREI DB & Citywide MLS]\n    Ctrl->>+Hs: matches(criteria)\n    Hs-->>-Ctrl: areiHouses\n  and\n    Ctrl->>+MLS: queryMLS(criteria)\n    MLS-->>-Ctrl: mlsHouses\n  end\n  Ctrl->>Ctrl: printHouseList(houses)\n  Ctrl-->>-Agent: printedReport",
     "notes": {
       "useCase": "Dùng Generalization (───▷) cho 2 nhóm Buyer (Specific-House Buyer và Advice-Seeking Buyer kế thừa Buyer); KHÔNG vẽ việc dẫn khách đi xem nhà vào hệ thống (beyond scope).",
       "class": "Tách BuyerForm (Composition *--) cho khách nhờ tư vấn và MLSGateway («interface») để đồng bộ tập con thông tin nhà cũng như truy vấn MLS.",
-      "activity": "Dùng thanh đồng bộ Fork/Join màu đen đặc chuẩn UML 2.5 để biểu diễn tìm kiếm song song trên AREI DB và Citywide MLS.",
+      "activity": "Chia 4 Swimlane (Buyer | Real Estate Agent | AREI System | Citywide MLS) với Object Node Buyer Info Form, «datastore» AREI House DB / Buyer DB và thanh Fork/Join đồng bộ tìm kiếm song song trên 2 nguồn.",
       "state": "Bỏ trạng thái UnderShowing (nằm ngoài phạm vi hệ thống), thay bằng ListedOnMLS → InfoPrinted → Sold/Withdrawn.",
       "sequence": "Dùng khung par để truy vấn song song :House (AREI DB) và :MLSGateway, sau đó tự gọi printHouseList(houses) khớp 100% Class Diagram."
     },
@@ -22978,13 +24018,299 @@
       }
     },
     "classDiagram": "classDiagram\n  class RentalController {\n    +rentVideos(cardId : String, videoIds : List~String~) : Rental\n  }\n  class Customer {\n    -cardId : String\n    -name : String\n    -phone : String\n    -cardValid : Boolean\n    -unpaidFee : Double\n    +isEligibleToRent() : Boolean\n    +hasOverdueVideos() : Boolean\n    +payFee(amount : Double) : void\n  }\n  class Rental {\n    -rentalId : String\n    -rentDate : Date\n    -dueDate : Date\n    +addItem(video : Video) : RentalItem\n  }\n  class RentalItem {\n    -returnDate : Date\n    -overdueFee : Double\n    -returnedDamaged : Boolean\n  }\n  class Video {\n    -videoId : String\n    -title : String\n    -status : String\n    +setStatus(status : String) : void\n    +removeFromDB() : void\n  }\n  class StoreManager {\n    -managerId : String\n    -name : String\n    +catalogVideo(v : Video) : void\n    +printOverdueReport() : void\n    +removeDamagedVideo(v : Video) : void\n  }\n  Customer \"1\" -- \"0..*\" Rental : makes\n  Rental \"1\" *-- \"1..*\" RentalItem : contains\n  Video \"1\" -- \"0..*\" RentalItem : rentedIn\n  StoreManager \"1\" -- \"0..*\" Video : manages\n  RentalController ..> Customer : validates\n  RentalController ..> Video : updates",
-    "activityDiagram": "flowchart TD\n  Start(( )):::umlStart --> A(\"Quét thẻ AVS Customer Card\")\n  A --> D1{\" \"}:::umlMerge\n  D1 -- \"[Thẻ không hợp lệ]\" --> E1(\"Từ chối giao dịch\") --> M_end{\" \"}:::umlMerge\n  D1 -- \"[Thẻ hợp lệ]\" --> D2{\" \"}:::umlMerge\n  D2 -- \"[Có băng quá hạn]\" --> F1(\"Trả băng quá hạn & đóng phí phạt\") --> M1{\" \"}:::umlMerge\n  D2 -- \"[Không có băng quá hạn]\" --> M1\n  M1 --> D3{\" \"}:::umlMerge\n  D3 -- \"[Còn nợ phí chưa trả]\" --> F2(\"Thanh toán hết nợ phí\") --> M2{\" \"}:::umlMerge\n  D3 -- \"[Không nợ phí]\" --> M2\n  M2 --> C(\"Tạo phiếu thuê mới hạn 3 ngày\") --> M_end\n  M_end --> End((( ))):::umlEnd",
+    "activityDiagram": {
+      "width": 860,
+      "lanes": [
+        {
+          "id": "cust",
+          "label": "Customer",
+          "weight": 1.0
+        },
+        {
+          "id": "sys",
+          "label": "AVS System",
+          "weight": 1.5
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "lane": "cust",
+          "type": "start",
+          "y": 62
+        },
+        {
+          "id": "a1",
+          "lane": "cust",
+          "type": "action",
+          "label": "Xuất trình thẻ AVS & băng cần thuê",
+          "y": 122,
+          "w": 196
+        },
+        {
+          "id": "a2",
+          "lane": "sys",
+          "type": "action",
+          "label": "Kiểm tra thẻ AVS hợp lệ",
+          "y": 122,
+          "dx": -55,
+          "w": 176
+        },
+        {
+          "id": "ds_cust",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "Customer DB",
+          "y": 122,
+          "dx": 145,
+          "w": 134
+        },
+        {
+          "id": "d1",
+          "lane": "sys",
+          "type": "decision",
+          "y": 194,
+          "dx": -55
+        },
+        {
+          "id": "e1",
+          "lane": "cust",
+          "type": "action",
+          "label": "Bị từ chối (thẻ không hợp lệ)",
+          "y": 194,
+          "w": 186
+        },
+        {
+          "id": "d2",
+          "lane": "sys",
+          "type": "decision",
+          "y": 264,
+          "dx": -55
+        },
+        {
+          "id": "f1",
+          "lane": "cust",
+          "type": "action",
+          "label": "Trả băng quá hạn & đóng phí phạt",
+          "y": 264,
+          "w": 196
+        },
+        {
+          "id": "m1",
+          "lane": "sys",
+          "type": "merge",
+          "y": 334,
+          "dx": -55
+        },
+        {
+          "id": "d3",
+          "lane": "sys",
+          "type": "decision",
+          "y": 398,
+          "dx": -55
+        },
+        {
+          "id": "f2",
+          "lane": "cust",
+          "type": "action",
+          "label": "Thanh toán hết nợ phí quá hạn",
+          "y": 398,
+          "w": 192
+        },
+        {
+          "id": "m2",
+          "lane": "sys",
+          "type": "merge",
+          "y": 468,
+          "dx": -55
+        },
+        {
+          "id": "c1",
+          "lane": "sys",
+          "type": "action",
+          "label": "Tạo phiếu thuê 3 ngày & cập nhật Video DB",
+          "y": 534,
+          "dx": -55,
+          "w": 208
+        },
+        {
+          "id": "ds_vid",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "Video DB",
+          "y": 534,
+          "dx": 145,
+          "w": 134
+        },
+        {
+          "id": "c2",
+          "lane": "cust",
+          "type": "action",
+          "label": "Nhận băng & biên lai (hạn 3 ngày)",
+          "y": 534,
+          "w": 196
+        },
+        {
+          "id": "m_end",
+          "lane": "cust",
+          "type": "merge",
+          "y": 604
+        },
+        {
+          "id": "end",
+          "lane": "cust",
+          "type": "end",
+          "y": 662
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "a1"
+        },
+        {
+          "from": "a1",
+          "to": "a2",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "ds_cust",
+          "to": "a2",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "a2",
+          "to": "d1"
+        },
+        {
+          "from": "d1",
+          "to": "e1",
+          "fromSide": "left",
+          "toSide": "right",
+          "label": "[Không hợp lệ]",
+          "labelY": 180
+        },
+        {
+          "from": "e1",
+          "to": "m_end",
+          "fromSide": "left",
+          "toSide": "left",
+          "via": [
+            [
+              34,
+              194
+            ],
+            [
+              34,
+              604
+            ]
+          ]
+        },
+        {
+          "from": "d1",
+          "to": "d2",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Thẻ hợp lệ]",
+          "labelX": 546,
+          "labelY": 228
+        },
+        {
+          "from": "d2",
+          "to": "f1",
+          "fromSide": "left",
+          "toSide": "right",
+          "label": "[Có băng quá hạn]",
+          "labelY": 250
+        },
+        {
+          "from": "f1",
+          "to": "m1",
+          "fromSide": "bottom",
+          "toSide": "left",
+          "via": [
+            [
+              180,
+              334
+            ]
+          ]
+        },
+        {
+          "from": "d2",
+          "to": "m1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Không quá hạn]",
+          "labelX": 546,
+          "labelY": 298
+        },
+        {
+          "from": "m1",
+          "to": "d3"
+        },
+        {
+          "from": "d3",
+          "to": "f2",
+          "fromSide": "left",
+          "toSide": "right",
+          "label": "[Còn nợ phí]",
+          "labelY": 384
+        },
+        {
+          "from": "f2",
+          "to": "m2",
+          "fromSide": "bottom",
+          "toSide": "left",
+          "via": [
+            [
+              180,
+              468
+            ]
+          ]
+        },
+        {
+          "from": "d3",
+          "to": "m2",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Không nợ phí]",
+          "labelX": 546,
+          "labelY": 432
+        },
+        {
+          "from": "m2",
+          "to": "c1"
+        },
+        {
+          "from": "c1",
+          "to": "ds_vid",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "c1",
+          "to": "c2",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "c2",
+          "to": "m_end"
+        },
+        {
+          "from": "m_end",
+          "to": "end"
+        }
+      ]
+    },
     "stateDiagram": "stateDiagram-v2\n  [*] --> Cataloged\n  Cataloged --> Available : putOnShelf\n  Available --> Rented : rentVideo / setDueDate(+3d)\n  Rented --> Overdue : after(3 days) [!returned]\n  Overdue --> Overdue : when(overdue >= 2 days) / managerCallsCustomer()\n  Rented --> Available : returnVideo [good]\n  Overdue --> Available : returnVideo [good && feePaid]\n  Rented --> Damaged : returnVideo [damaged]\n  Overdue --> Damaged : returnVideo [damaged]\n  Damaged --> RemovedFromDB : managerRemoves [customerAtFault] / removeFromDB(), chargeCustomer()\n  Damaged --> RemovedFromDB : managerRemoves [!customerAtFault] / removeFromDB()\n  RemovedFromDB --> [*]",
     "sequenceDiagram": "sequenceDiagram\n  actor Customer\n  participant Ctrl as :RentalController\n  participant Cust as :Customer\n  participant Rent as :Rental\n  participant Vid as :Video\n  Customer->>+Ctrl: rentVideos(cardId, videoIds)\n  Ctrl->>+Cust: isEligibleToRent()\n  Cust-->>-Ctrl: eligible\n  alt [eligible == true]\n    Ctrl->>+Rent: «create» Rental(cardId, dueDate=+3d)\n    Rent-->>-Ctrl: rentalRecord\n    loop [for each videoId in videoIds]\n      Ctrl->>+Rent: addItem(video)\n      Rent-->>-Ctrl: item\n      Ctrl->>+Vid: setStatus(\"Rented\")\n      Vid-->>-Ctrl: updated\n    end\n    Ctrl-->>Customer: issueReceipt(dueDate)\n  else [overdue or unpaidFee > 0]\n    Ctrl-->>Customer: reject(\"Return overdue / Pay fee first\")\n  end\n  deactivate Ctrl",
     "notes": {
       "useCase": "Tách thêm Charge Damage Fee («extend» Remove Damaged Video vì 'may sometimes charge') bên cạnh Pay Overdue/Damage Fee và Check Overdue & Fees («include»).",
       "class": "Sửa bội số Rental—Video: tách lớp chi tiết RentalItem bằng Composition (Rental 1 *-- 1..* RentalItem) để 1 Video (1 -- 0..* RentalItem) có thể được thuê lặp lại nhiều lần.",
-      "activity": "Thể hiện đủ 3 chốt chặn: thẻ hợp lệ, băng quá hạn chưa trả và nợ phí phạt chưa thanh toán.",
+      "activity": "Chia 2 Swimlane (Customer | AVS System) kèm «datastore» Customer DB và Video DB; tách rõ 3 chốt kiểm tra (thẻ hợp lệ, băng quá hạn, nợ phí phạt).",
       "state": "Chuẩn UML 2.5: chuyển nhắc nợ >= 2 ngày thành self-transition Overdue --> Overdue : when(overdue >= 2 days) / managerCallsCustomer(), và đưa guard [customerAtFault] ra trước dấu '/'.",
       "sequence": "Dùng alt kiểm tra isEligibleToRent() và loop thêm từng RentalItem + cập nhật Video.setStatus(\"Rented\")."
     },
@@ -23150,13 +24476,309 @@
       }
     },
     "classDiagram": "classDiagram\n  class ReportController {\n    +generateEngagementReports() : String\n  }\n  class Member {\n    -memberId : String\n    -name : String\n    -address : String\n    -phone : String\n    +getVisitCount(days : Int) : Int\n  }\n  class Membership {\n    -membershipId : String\n    -startDate : Date\n    -durationMonths : Int\n    -regularPrice : Double\n    -originalPricePaid : Double\n    -overrideRenewalPrice : Double\n    -expiryDate : Date\n    +applyOverridePrice(price : Double) : void\n    +renew(months : Int, price : Double) : void\n  }\n  class Promotion {\n    -promoId : String\n    -name : String\n    -discountRule : String\n  }\n  class GymVisit {\n    -visitId : String\n    -checkInTime : DateTime\n  }\n  class GymManager {\n    -managerId : String\n    -name : String\n    +overridePrice(mem : Membership, price : Double) : void\n  }\n  Member \"1\" -- \"1..*\" Membership : holds\n  Promotion \"0..*\" -- \"0..*\" Membership : appliesTo\n  Member \"1\" *-- \"0..*\" GymVisit : logs\n  GymManager \"1\" -- \"0..*\" Membership : overrides\n  ReportController ..> Member : analyzes",
-    "activityDiagram": "flowchart TD\n  Start(( )):::umlStart --> A(\"Kiểm tra định kỳ hội viên & lượt GymVisit\")\n  A --> F1[\" \"]:::umlSync\n  F1 --> B1{\" \"}:::umlMerge\n  B1 -- \"[Còn 1 tháng hết hạn]\" --> C1(\"Lấy giá gốc / Manager ghi đè -> Gửi thư nhắc\") --> M1{\" \"}:::umlMerge\n  B1 -- \"[Chưa đến hạn]\" --> M1\n  M1 --> J1[\" \"]:::umlSync\n  F1 --> B2{\" \"}:::umlMerge\n  B2 -- \"[Heavy User]\" --> C2(\"Lập báo cáo mời gia hạn sớm giá giảm\") --> M2{\" \"}:::umlMerge\n  B2 -- \"[Không phải Heavy User]\" --> M2\n  M2 --> J1\n  F1 --> B3{\" \"}:::umlMerge\n  B3 -- \"[Không tập > 1 tháng]\" --> C3(\"Lập báo cáo Inactive để Manager gọi điện\") --> M3{\" \"}:::umlMerge\n  B3 -- \"[Vẫn tập đều]\" --> M3\n  M3 --> J1\n  J1 --> End((( ))):::umlEnd",
+    "activityDiagram": {
+      "width": 920,
+      "lanes": [
+        {
+          "id": "sys",
+          "label": "Gym System",
+          "weight": 1.35
+        },
+        {
+          "id": "mgr",
+          "label": "Gym Manager",
+          "weight": 1.15
+        },
+        {
+          "id": "mem",
+          "label": "Member",
+          "weight": 0.95
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "lane": "sys",
+          "type": "start",
+          "y": 62
+        },
+        {
+          "id": "a1",
+          "lane": "sys",
+          "type": "action",
+          "label": "Kiểm tra định kỳ gói tập & GymVisit",
+          "y": 122,
+          "dx": 68,
+          "w": 192
+        },
+        {
+          "id": "ds_mem",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "Membership & Visit DB",
+          "y": 122,
+          "dx": -108,
+          "w": 122,
+          "maxChars": 15
+        },
+        {
+          "id": "f1",
+          "lane": "sys",
+          "type": "fork",
+          "y": 182,
+          "w": 250
+        },
+        {
+          "id": "b1",
+          "lane": "sys",
+          "type": "decision",
+          "y": 236,
+          "dx": -90
+        },
+        {
+          "id": "c1",
+          "lane": "mgr",
+          "type": "action",
+          "label": "Ghi đè giá ưu đãi (nếu cần) & gửi thư nhắc",
+          "y": 236,
+          "w": 200
+        },
+        {
+          "id": "r1",
+          "lane": "mem",
+          "type": "action",
+          "label": "Nhận thư nhắc gia hạn",
+          "y": 236,
+          "w": 158
+        },
+        {
+          "id": "m1",
+          "lane": "sys",
+          "type": "merge",
+          "y": 304,
+          "dx": -90
+        },
+        {
+          "id": "b2",
+          "lane": "sys",
+          "type": "decision",
+          "y": 362,
+          "dx": 0
+        },
+        {
+          "id": "c2",
+          "lane": "mgr",
+          "type": "action",
+          "label": "Nhận báo cáo Heavy Users -> mời gia hạn sớm",
+          "y": 362,
+          "w": 206
+        },
+        {
+          "id": "m2",
+          "lane": "sys",
+          "type": "merge",
+          "y": 426,
+          "dx": 0
+        },
+        {
+          "id": "b3",
+          "lane": "sys",
+          "type": "decision",
+          "y": 484,
+          "dx": 90
+        },
+        {
+          "id": "c3",
+          "lane": "mgr",
+          "type": "action",
+          "label": "Nhận báo cáo Inactive >1 tháng -> gọi chăm sóc",
+          "y": 484,
+          "w": 212
+        },
+        {
+          "id": "m3",
+          "lane": "sys",
+          "type": "merge",
+          "y": 548,
+          "dx": 90
+        },
+        {
+          "id": "j1",
+          "lane": "sys",
+          "type": "join",
+          "y": 608,
+          "w": 250
+        },
+        {
+          "id": "end",
+          "lane": "sys",
+          "type": "end",
+          "y": 668
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "a1"
+        },
+        {
+          "from": "ds_mem",
+          "to": "a1",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "a1",
+          "to": "f1"
+        },
+        {
+          "from": "f1",
+          "to": "b1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "fromDx": -90
+        },
+        {
+          "from": "b1",
+          "to": "c1",
+          "fromSide": "right",
+          "toSide": "left",
+          "label": "[Còn 1 tháng]",
+          "labelX": 356,
+          "labelY": 222
+        },
+        {
+          "from": "c1",
+          "to": "r1",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "r1",
+          "to": "m1",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              792,
+              304
+            ]
+          ]
+        },
+        {
+          "from": "b1",
+          "to": "m1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Chưa đến hạn]",
+          "labelX": 100,
+          "labelY": 270
+        },
+        {
+          "from": "m1",
+          "to": "j1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "toDx": -90
+        },
+        {
+          "from": "f1",
+          "to": "b2",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "from": "b2",
+          "to": "c2",
+          "fromSide": "right",
+          "toSide": "left",
+          "label": "[Heavy User]",
+          "labelX": 356,
+          "labelY": 348
+        },
+        {
+          "from": "c2",
+          "to": "m2",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              524,
+              426
+            ]
+          ]
+        },
+        {
+          "from": "b2",
+          "to": "m2",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Thường]",
+          "labelX": 190,
+          "labelY": 394
+        },
+        {
+          "from": "m2",
+          "to": "j1",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "from": "f1",
+          "to": "b3",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "fromDx": 90
+        },
+        {
+          "from": "b3",
+          "to": "c3",
+          "fromSide": "right",
+          "toSide": "left",
+          "label": "[Nghỉ > 1 tháng]",
+          "labelX": 366,
+          "labelY": 470
+        },
+        {
+          "from": "c3",
+          "to": "m3",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              524,
+              548
+            ]
+          ]
+        },
+        {
+          "from": "b3",
+          "to": "m3",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Tập đều]",
+          "labelX": 280,
+          "labelY": 516
+        },
+        {
+          "from": "m3",
+          "to": "j1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "toDx": 90
+        },
+        {
+          "from": "j1",
+          "to": "end"
+        }
+      ]
+    },
     "stateDiagram": "stateDiagram-v2\n  [*] --> Active\n  Active --> Active : earlyRenew [heavyUser] / applyReducedRate()\n  Active --> ExpiringSoon : when(1 month before expiry)\n  ExpiringSoon --> RenewalNotified : sendReminder [hasOverride] / mailSpecialPrice()\n  ExpiringSoon --> RenewalNotified : sendReminder [!hasOverride] / mailOriginalPrice()\n  RenewalNotified --> Active : renew()\n  RenewalNotified --> Expired : when(past expiryDate)\n  Expired --> [*]",
     "sequenceDiagram": "sequenceDiagram\n  actor Manager as GymManager\n  participant Ctrl as :ReportController\n  participant Mem as :Member\n  Manager->>+Ctrl: generateEngagementReports()\n  loop [for each active member]\n    Ctrl->>+Mem: getVisitCount(30)\n    Mem-->>-Ctrl: visitCount\n  end\n  Ctrl-->>-Manager: heavyUsers & inactiveMembers",
     "notes": {
       "useCase": "Bổ sung Use Case Renew Membership và chuẩn hóa tên Động từ + Danh từ (Generate Engagement Reports); Override Renewal Price mở rộng cho cả Renew Membership và Send Renewal Reminder.",
       "class": "Member *-- GymVisit (Composition); Membership lưu đủ regularPrice, originalPricePaid và overrideRenewalPrice; ReportController khớp 100% Sequence Diagram.",
-      "activity": "Sửa triệt để lỗi deadlock Join: mỗi nhánh từ Fork F1 đều gom qua Merge Node riêng (M1, M2, M3) trước khi vào thanh Join J1 (3 nhánh ra = 3 nhánh vào).",
+      "activity": "Chia 3 Swimlane (Gym System | Gym Manager | Member); mỗi nhánh từ Fork F1 đều đi qua Merge Node riêng (M1, M2, M3) trước khi hội tụ tại Join J1 (3 nhánh ra = 3 nhánh vào, không deadlock).",
       "state": "Chuẩn cú pháp event [guard] / action: tách nhánh [hasOverride] và [!hasOverride] trước dấu '/' khi gửi thư nhắc gia hạn.",
       "sequence": "Vòng lặp loop gọi Member.getVisitCount(30) để phân loại Heavy Users và Inactive Members (> 1 tháng không tập)."
     },
@@ -23316,13 +24938,357 @@
       }
     },
     "classDiagram": "classDiagram\n  class Customer {\n    -custId : String\n    -name : String\n    -address : String\n    -phone : String\n    -referralSource : String\n    -isRepeat : Boolean\n  }\n  class StandardMenu {\n    -menuId : String\n    -name : String\n    -basePrice : Double\n  }\n  class PicnicContract {\n    -contractId : String\n    -place : String\n    -eventDateTime : DateTime\n    -totalPrice : Double\n    -depositPaid : Double\n    -depositMethod : String\n    -/balanceDue : Double\n    -isSigned : Boolean\n    -status : String\n    +faxContract() : void\n    +confirmBooking(deposit : Double) : void\n    +collectBalance(amount : Double) : void\n  }\n  class CustomRequest {\n    -reqId : String\n    -description : String\n    -estimatedCost : Double\n    +setEstimatedCost(cost : Double) : void\n  }\n  class SupplyOrder {\n    -orderId : String\n    -weekDate : Date\n    -itemsList : String\n  }\n  class Owner {\n    -ownerId : String\n    -name : String\n    +estimateCustomCost(req : CustomRequest) : Double\n    +orderWeeklySupplies(week : Date) : SupplyOrder\n  }\n  Customer \"1\" -- \"1..*\" PicnicContract : places\n  StandardMenu \"1\" -- \"0..*\" PicnicContract : selectedIn\n  PicnicContract \"1\" *-- \"0..*\" CustomRequest : contains\n  SupplyOrder \"0..*\" -- \"1..*\" PicnicContract : aggregates\n  Owner \"1\" -- \"0..*\" SupplyOrder : creates",
-    "activityDiagram": "flowchart TD\n  Start(( )):::umlStart --> A(\"Nhận thông tin khách, nguồn marketing & menu chuẩn\")\n  A --> D1{\" \"}:::umlMerge\n  D1 -- \"[Có món đặc biệt]\" --> M1{\" \"}:::umlMerge\n  M1 --> B(\"Owner định giá -> Lễ tân báo khách\")\n  B --> D2{\" \"}:::umlMerge\n  D2 -- \"[Yêu cầu sửa]\" --> M1\n  D2 -- \"[Hủy đặt tiệc]\" --> M_end{\" \"}:::umlMerge\n  D2 -- \"[Đồng ý giá]\" --> M2{\" \"}:::umlMerge\n  D1 -- \"[Chỉ menu chuẩn]\" --> M2\n  M2 --> C(\"Lập & Fax hợp đồng cho khách\")\n  C --> D3{\" \"}:::umlMerge\n  D3 -- \"[Không ký / không cọc]\" --> E(\"Lưu vết hợp đồng chưa ký Marketing\") --> M_end\n  D3 -- \"[Đã ký & đặt cọc]\" --> F(\"Chính thức Booked -> Đặt nguyên liệu & Thu nốt khi giao\") --> M_end\n  M_end --> End((( ))):::umlEnd",
+    "activityDiagram": {
+      "width": 920,
+      "lanes": [
+        {
+          "id": "cust",
+          "label": "Customer",
+          "weight": 1.0
+        },
+        {
+          "id": "rec",
+          "label": "Receptionist",
+          "weight": 1.15
+        },
+        {
+          "id": "own",
+          "label": "PRU Owner",
+          "weight": 1.1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "lane": "cust",
+          "type": "start",
+          "y": 62
+        },
+        {
+          "id": "a1",
+          "lane": "cust",
+          "type": "action",
+          "label": "Gọi hỏi đặt tiệc & nguồn biết PRU",
+          "y": 118,
+          "w": 182
+        },
+        {
+          "id": "a2",
+          "lane": "rec",
+          "type": "action",
+          "label": "Giới thiệu 10 menu & ghi thông tin",
+          "y": 118,
+          "w": 186
+        },
+        {
+          "id": "d1",
+          "lane": "rec",
+          "type": "decision",
+          "y": 186
+        },
+        {
+          "id": "m1",
+          "lane": "own",
+          "type": "merge",
+          "y": 186
+        },
+        {
+          "id": "b1",
+          "lane": "own",
+          "type": "action",
+          "label": "Định giá món đặc biệt",
+          "y": 248,
+          "w": 162
+        },
+        {
+          "id": "b2",
+          "lane": "rec",
+          "type": "action",
+          "label": "Gọi báo giá lại cho khách",
+          "y": 248,
+          "w": 176
+        },
+        {
+          "id": "d2",
+          "lane": "cust",
+          "type": "decision",
+          "y": 248
+        },
+        {
+          "id": "m2",
+          "lane": "rec",
+          "type": "merge",
+          "y": 324
+        },
+        {
+          "id": "c1",
+          "lane": "rec",
+          "type": "action",
+          "label": "Lập & Fax hợp đồng cho khách",
+          "y": 384,
+          "w": 184
+        },
+        {
+          "id": "obj_con",
+          "lane": "cust",
+          "type": "object",
+          "label": "Contract (Fax)",
+          "y": 384,
+          "w": 134
+        },
+        {
+          "id": "d3",
+          "lane": "cust",
+          "type": "decision",
+          "y": 452
+        },
+        {
+          "id": "e1",
+          "lane": "rec",
+          "type": "action",
+          "label": "Lưu vết hợp đồng chưa ký (Marketing)",
+          "y": 452,
+          "w": 196
+        },
+        {
+          "id": "c2",
+          "lane": "cust",
+          "type": "action",
+          "label": "Ký gửi lại & đặt cọc thẻ",
+          "y": 524,
+          "w": 176
+        },
+        {
+          "id": "c3",
+          "lane": "rec",
+          "type": "action",
+          "label": "Xác nhận Officially Booked",
+          "y": 524,
+          "w": 176
+        },
+        {
+          "id": "o1",
+          "lane": "own",
+          "type": "action",
+          "label": "Hàng tuần đặt dụng cụ & thực phẩm",
+          "y": 524,
+          "w": 188
+        },
+        {
+          "id": "c4",
+          "lane": "cust",
+          "type": "action",
+          "label": "Thanh toán phần còn lại khi giao",
+          "y": 592,
+          "w": 186
+        },
+        {
+          "id": "m_end",
+          "lane": "cust",
+          "type": "merge",
+          "y": 652
+        },
+        {
+          "id": "end",
+          "lane": "cust",
+          "type": "end",
+          "y": 710
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "a1"
+        },
+        {
+          "from": "a1",
+          "to": "a2",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "a2",
+          "to": "d1"
+        },
+        {
+          "from": "d1",
+          "to": "m1",
+          "fromSide": "right",
+          "toSide": "left",
+          "label": "[Có món đặc biệt]",
+          "labelY": 172
+        },
+        {
+          "from": "m1",
+          "to": "b1"
+        },
+        {
+          "from": "b1",
+          "to": "b2",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "b2",
+          "to": "d2",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "d2",
+          "to": "m1",
+          "fromSide": "top",
+          "toSide": "top",
+          "via": [
+            [
+              154,
+              152
+            ],
+            [
+              755,
+              152
+            ]
+          ],
+          "label": "[Yêu cầu sửa]",
+          "labelX": 590,
+          "labelY": 144
+        },
+        {
+          "from": "d2",
+          "to": "m_end",
+          "fromSide": "left",
+          "toSide": "left",
+          "via": [
+            [
+              30,
+              248
+            ],
+            [
+              30,
+              652
+            ]
+          ],
+          "label": "[Hủy đặt tiệc]",
+          "labelX": 74,
+          "labelY": 320
+        },
+        {
+          "from": "d2",
+          "to": "m2",
+          "fromSide": "bottom",
+          "toSide": "left",
+          "via": [
+            [
+              154,
+              324
+            ]
+          ],
+          "label": "[Đồng ý giá]",
+          "labelX": 236,
+          "labelY": 310
+        },
+        {
+          "from": "d1",
+          "to": "m2",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              462,
+              212
+            ],
+            [
+              582,
+              212
+            ],
+            [
+              582,
+              324
+            ]
+          ],
+          "label": "[Menu chuẩn]",
+          "labelX": 546,
+          "labelY": 284
+        },
+        {
+          "from": "m2",
+          "to": "c1"
+        },
+        {
+          "from": "c1",
+          "to": "obj_con",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "obj_con",
+          "to": "d3"
+        },
+        {
+          "from": "d3",
+          "to": "e1",
+          "fromSide": "right",
+          "toSide": "left",
+          "label": "[Không ký]",
+          "labelY": 438
+        },
+        {
+          "from": "e1",
+          "to": "m_end",
+          "fromSide": "right",
+          "toSide": "right",
+          "via": [
+            [
+              586,
+              452
+            ],
+            [
+              586,
+              652
+            ]
+          ]
+        },
+        {
+          "from": "d3",
+          "to": "c2",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Ký & đặt cọc]",
+          "labelX": 154,
+          "labelY": 486
+        },
+        {
+          "from": "c2",
+          "to": "c3",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "c3",
+          "to": "o1",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "c2",
+          "to": "c4"
+        },
+        {
+          "from": "c4",
+          "to": "m_end"
+        },
+        {
+          "from": "m_end",
+          "to": "end"
+        }
+      ]
+    },
     "stateDiagram": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> PendingCustomQuote : requestCustomItem\n  PendingCustomQuote --> PendingCustomQuote : reviseRequest / reEstimate()\n  PendingCustomQuote --> ContractSent : acceptQuote / faxContract()\n  Draft --> ContractSent : faxContract()\n  ContractSent --> OfficiallyBooked : returnContract [signed && depositPaid] / confirmBooking()\n  ContractSent --> UnsignedLead : expire [notSigned]\n  OfficiallyBooked --> DeliveredAndPaid : deliverPicnic / collectBalance()\n  DeliveredAndPaid --> [*]\n  UnsignedLead --> [*]",
     "sequenceDiagram": "sequenceDiagram\n  actor Customer\n  actor Receptionist\n  participant Own as :Owner\n  participant Req as :CustomRequest\n  participant Con as :PicnicContract\n  Customer->>+Receptionist: requestPicnic(info, menu, customItem)\n  opt [hasCustomItem == true]\n    loop [while customer requests changes]\n      Receptionist->>+Own: estimateCustomCost(req)\n      Own->>+Req: setEstimatedCost(cost)\n      Req-->>-Own: saved\n      Own-->>-Receptionist: customCost\n      Receptionist-->>Customer: quoteTotalPrice(total)\n    end\n  end\n  Receptionist->>+Con: «create» PicnicContract(info, menu, total)\n  Con-->>-Receptionist: contract\n  Receptionist->>+Con: faxContract()\n  Con-->>-Receptionist: faxSent\n  Customer->>Receptionist: returnSignedAndDeposit(deposit)\n  Receptionist->>+Con: confirmBooking(deposit)\n  Con-->>-Receptionist: booked\n  deactivate Receptionist",
     "notes": {
       "useCase": "Đổi tên Use Case chuẩn Động từ + Danh từ (Track Marketing & Unsigned) và bổ sung Collect Remaining Balance khi giao tiệc.",
       "class": "Bổ sung address : String cho Customer, thuộc tính dẫn xuất -/balanceDue : Double trên PicnicContract (= totalPrice - depositPaid), và lớp Owner với estimateCustomCost().",
-      "activity": "Đủ 3 nhánh quyết định chuẩn [Có]/[Không] và vòng lặp thương lượng giá món đặc biệt.",
+      "activity": "Chia 3 Swimlane (Customer | Receptionist | PRU Owner) với Object Node Contract (Fax), vòng lặp thương lượng giá món đặc biệt với Owner (có lối thoát [Hủy đặt tiệc]), và phân nhánh [Ký & đặt cọc] vs [Không ký].",
       "state": "Tách rõ ContractSent, OfficiallyBooked (đủ chữ ký + cọc), UnsignedLead (chưa ký) và DeliveredAndPaid (thu phần còn lại).",
       "sequence": "Dùng opt lồng loop thương lượng giá giữa Receptionist, :Owner và :CustomRequest trước khi tạo và fax :PicnicContract."
     },
@@ -23442,13 +25408,280 @@
       }
     },
     "classDiagram": "classDiagram\n  class SubscriptionController {\n    +createSubscription(custInfo : String, productId : String, qty : Int, months : Int) : Subscription\n  }\n  class Customer {\n    -custId : String\n    -name : String\n    -mailingAddress : String\n    -phone : String\n    -email : String\n    -creditCardInfo : String\n    +saveCustomer(custInfo : String) : Customer\n  }\n  class Subscription {\n    -subId : String\n    -startDate : Date\n    -durationMonths : Int\n    -quantityMultiplier : Int\n    +calcTotalFee() : Double\n  }\n  class GameSubscription {\n    -gameType : String\n    -ageLevel : String\n    +setGamePrefs(gameType : String, ageLevel : String) : void\n  }\n  class ClubProduct {\n    -productId : String\n    -name : String\n    -monthlyFee : Double\n    +getMonthlyFee() : Double\n  }\n  class MonthlyShipment {\n    -shipId : String\n    -shipDate : Date\n    -quantity : Int\n  }\n  Customer \"1\" -- \"1..*\" Subscription : owns\n  Subscription \"0..*\" -- \"1\" ClubProduct : subscribesTo\n  Subscription <|-- GameSubscription\n  Subscription \"1\" *-- \"1..*\" MonthlyShipment : schedules\n  SubscriptionController ..> Customer : manages\n  SubscriptionController ..> ClubProduct : reads",
-    "activityDiagram": "flowchart TD\n  Start(( )):::umlStart --> A(\"Nhập thông tin Customer & Credit Card\")\n  A --> M0{\" \"}:::umlMerge\n  M0 --> B(\"Chọn kỳ hạn 3, 6 hoặc 12 tháng\")\n  B --> C(\"Chọn ClubProduct & số suất Single / Double / Triple\")\n  C --> D1{\" \"}:::umlMerge\n  D1 -- \"[Là Computer Games]\" --> E(\"Chọn thêm gameType & ageLevel\") --> M1{\" \"}:::umlMerge\n  D1 -- \"[Gói thường]\" --> M1\n  M1 --> F(\"Tính tổng phí & Lưu Subscription\")\n  F --> G(\"Lên lịch MonthlyShipment hàng tháng\")\n  G --> D2{\" \"}:::umlMerge\n  D2 -- \"[Đăng ký thêm gói khác]\" --> M0\n  D2 -- \"[Hoàn tất]\" --> End((( ))):::umlEnd",
+    "activityDiagram": {
+      "width": 900,
+      "lanes": [
+        {
+          "id": "cust",
+          "label": "Customer",
+          "weight": 0.95
+        },
+        {
+          "id": "op",
+          "label": "Phone Operator",
+          "weight": 1.15
+        },
+        {
+          "id": "sys",
+          "label": "OTMC System",
+          "weight": 1.35
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "lane": "cust",
+          "type": "start",
+          "y": 62
+        },
+        {
+          "id": "a1",
+          "lane": "cust",
+          "type": "action",
+          "label": "Cung cấp thông tin & thẻ tín dụng",
+          "y": 122,
+          "w": 180
+        },
+        {
+          "id": "a2",
+          "lane": "op",
+          "type": "action",
+          "label": "Nhập 7 trường hồ sơ khách hàng",
+          "y": 122,
+          "w": 176
+        },
+        {
+          "id": "m0",
+          "lane": "cust",
+          "type": "merge",
+          "y": 188
+        },
+        {
+          "id": "b1",
+          "lane": "cust",
+          "type": "action",
+          "label": "Chọn Club, kỳ hạn (3/6/12t) & suất (1x-3x)",
+          "y": 248,
+          "w": 196
+        },
+        {
+          "id": "ds_cat",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "Club Catalog",
+          "y": 248,
+          "dx": 90,
+          "w": 126
+        },
+        {
+          "id": "d1",
+          "lane": "op",
+          "type": "decision",
+          "y": 318
+        },
+        {
+          "id": "e1",
+          "lane": "cust",
+          "type": "action",
+          "label": "Chọn thêm gameType & ageLevel",
+          "y": 318,
+          "w": 182
+        },
+        {
+          "id": "m1",
+          "lane": "sys",
+          "type": "merge",
+          "y": 384,
+          "dx": -68
+        },
+        {
+          "id": "f1",
+          "lane": "sys",
+          "type": "action",
+          "label": "Tính tổng phí & lưu Subscription",
+          "y": 448,
+          "dx": -68,
+          "w": 176
+        },
+        {
+          "id": "ds_sub",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "Subscriptions",
+          "y": 448,
+          "dx": 106,
+          "w": 114
+        },
+        {
+          "id": "g1",
+          "lane": "sys",
+          "type": "action",
+          "label": "Lên lịch giao hàng hàng tháng",
+          "y": 516,
+          "dx": -68,
+          "w": 176
+        },
+        {
+          "id": "d2",
+          "lane": "cust",
+          "type": "decision",
+          "y": 516
+        },
+        {
+          "id": "end",
+          "lane": "cust",
+          "type": "end",
+          "y": 584
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "a1"
+        },
+        {
+          "from": "a1",
+          "to": "a2",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "a2",
+          "to": "m0",
+          "fromSide": "bottom",
+          "toSide": "right",
+          "via": [
+            [
+              418,
+              188
+            ]
+          ]
+        },
+        {
+          "from": "m0",
+          "to": "b1"
+        },
+        {
+          "from": "ds_cat",
+          "to": "b1",
+          "fromSide": "top",
+          "toSide": "right",
+          "via": [
+            [
+              808,
+              212
+            ],
+            [
+              250,
+              212
+            ],
+            [
+              250,
+              248
+            ]
+          ]
+        },
+        {
+          "from": "b1",
+          "to": "d1",
+          "fromSide": "right",
+          "toSide": "top",
+          "via": [
+            [
+              418,
+              248
+            ]
+          ]
+        },
+        {
+          "from": "d1",
+          "to": "e1",
+          "fromSide": "left",
+          "toSide": "right",
+          "label": "[Computer Games]",
+          "labelY": 304
+        },
+        {
+          "from": "e1",
+          "to": "m1",
+          "fromSide": "bottom",
+          "toSide": "left",
+          "via": [
+            [
+              136,
+              384
+            ]
+          ]
+        },
+        {
+          "from": "d1",
+          "to": "m1",
+          "fromSide": "bottom",
+          "toSide": "left",
+          "via": [
+            [
+              418,
+              384
+            ]
+          ],
+          "label": "[Gói thường]",
+          "labelX": 468,
+          "labelY": 368
+        },
+        {
+          "from": "m1",
+          "to": "f1"
+        },
+        {
+          "from": "f1",
+          "to": "ds_sub",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "f1",
+          "to": "g1"
+        },
+        {
+          "from": "g1",
+          "to": "d2",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "d2",
+          "to": "m0",
+          "fromSide": "left",
+          "toSide": "left",
+          "via": [
+            [
+              28,
+              516
+            ],
+            [
+              28,
+              188
+            ]
+          ],
+          "label": "[Thêm gói khác]",
+          "labelX": 72,
+          "labelY": 356
+        },
+        {
+          "from": "d2",
+          "to": "end",
+          "label": "[Hoàn tất]",
+          "labelX": 176,
+          "labelY": 546
+        }
+      ]
+    },
     "stateDiagram": "stateDiagram-v2\n  [*] --> PendingPayment\n  PendingPayment --> Active : paymentAuthorized\n  Active --> Active : when(monthly) [monthsRemaining > 0] / shipProduct()\n  Active --> ExpiringSoon : when(lastMonth)\n  ExpiringSoon --> Active : renew\n  ExpiringSoon --> Expired : endOfDuration\n  Active --> Cancelled : cancelSubscription\n  Expired --> [*]\n  Cancelled --> [*]",
     "sequenceDiagram": "sequenceDiagram\n  actor Operator as PhoneOperator\n  participant Ctrl as :SubscriptionController\n  participant Cust as :Customer\n  participant Prod as :ClubProduct\n  participant Sub as :Subscription\n  participant GSub as :GameSubscription\n  Operator->>+Ctrl: createSubscription(custInfo, productId, qty, months)\n  Ctrl->>+Cust: saveCustomer(custInfo)\n  Cust-->>-Ctrl: customerRec\n  Ctrl->>+Prod: getMonthlyFee()\n  Prod-->>-Ctrl: monthlyFee\n  alt [product == Computer Games]\n    Ctrl->>+GSub: «create» GameSubscription(cust, prod, qty, months)\n    GSub-->>-Ctrl: gameSub\n    Ctrl->>+GSub: setGamePrefs(gameType, ageLevel)\n    GSub-->>-Ctrl: updated\n    Ctrl->>+GSub: calcTotalFee()\n    GSub-->>-Ctrl: totalFee\n  else [standard club]\n    Ctrl->>+Sub: «create» Subscription(cust, prod, qty, months)\n    Sub-->>-Ctrl: activeSub\n    Ctrl->>+Sub: calcTotalFee()\n    Sub-->>-Ctrl: totalFee\n  end\n  Ctrl-->>-Operator: confirmSubscription()",
     "notes": {
       "useCase": "Tách riêng Actor Club Manager cho Manage Club Catalog (không gán nhầm cho Phone Operator); giữ «extend» Select Game Type & Age từ Join / Subscribe Club.",
       "class": "Sửa lỗi thiết kế quan trọng: chuyển gameType & ageLevel sang GameSubscription (kế thừa từ Subscription) thay vì gắn lên ClubProduct, giúp danh mục ClubProduct mở rộng tự do (movies, toys, cheese...). Thêm phone cho Customer.",
-      "activity": "Bổ sung Merge Node (M0, M1) và vòng lặp [Đăng ký thêm gói Club khác?] đúng với đề bài (khách có thể tham gia từ 2 gói trở lên).",
+      "activity": "Chia 3 Swimlane (Customer | Phone Operator | OTMC System) với «datastore» Club Catalog và Subscriptions; thể hiện vòng lặp đăng ký nhiều gói, kỳ hạn 3/6/12 tháng, suất 1x–3x và nhánh riêng cho Computer Games.",
       "state": "Subscription tự lặp Active mỗi tháng với điều kiện [monthsRemaining > 0] / shipProduct().",
       "sequence": "Bổ sung lời gọi calcTotalFee() trên :GameSubscription (kế thừa từ Subscription) và :Subscription trước khi xác nhận."
     },
@@ -23575,13 +25808,355 @@
       }
     },
     "classDiagram": "classDiagram\n  class SalesController {\n    +createInvoice(custInfo : String, serialNo : String) : SalesInvoice\n  }\n  class Customer {\n    -customerId : String\n    -name : String\n    -address : String\n    -phone : String\n    +assignCustomerId() : String\n  }\n  class Salesperson {\n    -empId : String\n    -name : String\n  }\n  class NewVehicle {\n    -serialNo : String\n    -name : String\n    -model : String\n    -year : Int\n    -manufacturer : String\n    -baseCost : Double\n    +verifyAvailableAndLock(serialNo : String) : NewVehicle\n  }\n  class SalesInvoice {\n    -invoiceId : String\n    -finalNegotiatedPrice : Double\n    -taxes : Double\n    -licenseFee : Double\n    -tradeInAllowance : Double\n    -/totalAmount : Double\n    -customerSigned : Boolean\n    +addOption(opt : DealerOption) : void\n    +setTradeIn(v : TradeInVehicle, allowance : Double) : void\n    +signInvoice() : void\n  }\n  class DealerOption {\n    -optionCode : String\n    -description : String\n    -price : Double\n  }\n  class TradeInVehicle {\n    -serialNo : String\n    -make : String\n    -model : String\n    -year : Int\n  }\n  Customer \"1\" -- \"1..*\" SalesInvoice : signs\n  Salesperson \"1\" -- \"0..*\" SalesInvoice : fillsOut\n  NewVehicle \"1\" -- \"0..1\" SalesInvoice : soldOn\n  SalesInvoice \"0..*\" -- \"0..*\" DealerOption : includes\n  SalesInvoice \"0..*\" -- \"0..1\" TradeInVehicle : tradesIn\n  SalesController ..> NewVehicle : locks\n  SalesController ..> Customer : registers",
-    "activityDiagram": "flowchart TD\n  Start(( )):::umlStart --> A(\"Nhập kho tạo bản ghi NewVehicle\")\n  A --> B(\"Thương lượng giá mua xe\")\n  B --> D1{\" \"}:::umlMerge\n  D1 -- \"[Khách mua lần đầu]\" --> C1(\"Cấp Customer ID mới\") --> M1{\" \"}:::umlMerge\n  D1 -- \"[Khách cũ]\" --> M1\n  M1 --> C2(\"Lập SalesInvoice gắn 1 NewVehicle\")\n  C2 --> D2{\" \"}:::umlMerge\n  D2 -- \"[Thêm Dealer Options]\" --> C3(\"Chọn các DealerOption\") --> M2{\" \"}:::umlMerge\n  D2 -- \"[Không thêm Options]\" --> M2\n  M2 --> D3{\" \"}:::umlMerge\n  D3 -- \"[Có xe đổi cũ Trade-in]\" --> C4(\"Ghi TradeInVehicle & allowance\") --> M3{\" \"}:::umlMerge\n  D3 -- \"[Không đổi xe cũ]\" --> M3\n  M3 --> F(\"Tính tổng giá + thuế + phí biển số\")\n  F --> G(\"Khách ký xác nhận SalesInvoice\") --> End((( ))):::umlEnd",
+    "activityDiagram": {
+      "width": 920,
+      "lanes": [
+        {
+          "id": "cust",
+          "label": "Customer",
+          "weight": 0.95
+        },
+        {
+          "id": "sales",
+          "label": "Salesperson",
+          "weight": 1.15
+        },
+        {
+          "id": "sys",
+          "label": "HTV System",
+          "weight": 1.35
+        }
+      ],
+      "nodes": [
+        {
+          "id": "start",
+          "lane": "cust",
+          "type": "start",
+          "y": 62
+        },
+        {
+          "id": "a1",
+          "lane": "cust",
+          "type": "action",
+          "label": "Thương lượng mua xe mới",
+          "y": 118,
+          "w": 172
+        },
+        {
+          "id": "a2",
+          "lane": "sales",
+          "type": "action",
+          "label": "Chốt giá & chọn 1 NewVehicle",
+          "y": 118,
+          "w": 178
+        },
+        {
+          "id": "ds_veh",
+          "lane": "sys",
+          "type": "datastore",
+          "label": "NewVehicle Inventory",
+          "y": 118,
+          "dx": 85,
+          "w": 134
+        },
+        {
+          "id": "d1",
+          "lane": "sys",
+          "type": "decision",
+          "y": 188,
+          "dx": -55
+        },
+        {
+          "id": "c1",
+          "lane": "sys",
+          "type": "action",
+          "label": "Cấp Customer ID mới",
+          "y": 252,
+          "dx": -55,
+          "w": 158
+        },
+        {
+          "id": "m1",
+          "lane": "sales",
+          "type": "merge",
+          "y": 252
+        },
+        {
+          "id": "c2",
+          "lane": "sales",
+          "type": "action",
+          "label": "Lập SalesInvoice gắn NewVehicle",
+          "y": 318,
+          "w": 186
+        },
+        {
+          "id": "d2",
+          "lane": "cust",
+          "type": "decision",
+          "y": 318
+        },
+        {
+          "id": "c3",
+          "lane": "sales",
+          "type": "action",
+          "label": "Thêm Dealer-Installed Options",
+          "y": 386,
+          "w": 186
+        },
+        {
+          "id": "m2",
+          "lane": "sales",
+          "type": "merge",
+          "y": 448
+        },
+        {
+          "id": "d3",
+          "lane": "cust",
+          "type": "decision",
+          "y": 448
+        },
+        {
+          "id": "c4",
+          "lane": "sales",
+          "type": "action",
+          "label": "Ghi Trade-in Vehicle & allowance",
+          "y": 516,
+          "w": 188
+        },
+        {
+          "id": "m3",
+          "lane": "sys",
+          "type": "merge",
+          "y": 534,
+          "dx": -55
+        },
+        {
+          "id": "f1",
+          "lane": "sys",
+          "type": "action",
+          "label": "Tính tổng giá + thuế + phí biển số",
+          "y": 604,
+          "dx": -55,
+          "w": 196
+        },
+        {
+          "id": "obj_inv",
+          "lane": "cust",
+          "type": "object",
+          "label": "Sales Invoice",
+          "y": 604,
+          "w": 130
+        },
+        {
+          "id": "g1",
+          "lane": "cust",
+          "type": "action",
+          "label": "Ký xác nhận Sales Invoice",
+          "y": 670,
+          "w": 176
+        },
+        {
+          "id": "end",
+          "lane": "cust",
+          "type": "end",
+          "y": 726
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "a1"
+        },
+        {
+          "from": "a1",
+          "to": "a2",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "ds_veh",
+          "to": "a2",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "a2",
+          "to": "d1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "via": [
+            [
+              412,
+              158
+            ],
+            [
+              674,
+              158
+            ]
+          ]
+        },
+        {
+          "from": "d1",
+          "to": "c1",
+          "fromSide": "bottom",
+          "toSide": "top",
+          "label": "[Mua lần đầu]",
+          "labelX": 674,
+          "labelY": 218
+        },
+        {
+          "from": "c1",
+          "to": "m1",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "d1",
+          "to": "m1",
+          "fromSide": "left",
+          "toSide": "top",
+          "via": [
+            [
+              412,
+              188
+            ]
+          ],
+          "label": "[Khách cũ]",
+          "labelX": 524,
+          "labelY": 176
+        },
+        {
+          "from": "m1",
+          "to": "c2"
+        },
+        {
+          "from": "c2",
+          "to": "d2",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "d2",
+          "to": "c3",
+          "fromSide": "bottom",
+          "toSide": "left",
+          "via": [
+            [
+              136,
+              386
+            ]
+          ],
+          "label": "[Thêm Options]",
+          "labelX": 220,
+          "labelY": 372
+        },
+        {
+          "from": "c3",
+          "to": "m2"
+        },
+        {
+          "from": "d2",
+          "to": "m2",
+          "fromSide": "left",
+          "toSide": "left",
+          "via": [
+            [
+              34,
+              318
+            ],
+            [
+              34,
+              422
+            ],
+            [
+              300,
+              422
+            ],
+            [
+              300,
+              448
+            ]
+          ],
+          "label": "[Không thêm]",
+          "labelX": 154,
+          "labelY": 410
+        },
+        {
+          "from": "m2",
+          "to": "d3",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "d3",
+          "to": "c4",
+          "fromSide": "bottom",
+          "toSide": "left",
+          "via": [
+            [
+              136,
+              516
+            ]
+          ],
+          "label": "[Có Trade-in]",
+          "labelX": 216,
+          "labelY": 502
+        },
+        {
+          "from": "c4",
+          "to": "m3",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "from": "d3",
+          "to": "m3",
+          "fromSide": "left",
+          "toSide": "bottom",
+          "via": [
+            [
+              26,
+              448
+            ],
+            [
+              26,
+              570
+            ],
+            [
+              674,
+              570
+            ]
+          ],
+          "label": "[Không Trade-in]",
+          "labelX": 350,
+          "labelY": 556
+        },
+        {
+          "from": "m3",
+          "to": "f1"
+        },
+        {
+          "from": "f1",
+          "to": "obj_inv",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "from": "obj_inv",
+          "to": "g1"
+        },
+        {
+          "from": "g1",
+          "to": "end"
+        }
+      ]
+    },
     "stateDiagram": "stateDiagram-v2\n  [*] --> InInventory\n  InInventory --> UnderNegotiation : customerInspects\n  UnderNegotiation --> InInventory : dealCancelled\n  UnderNegotiation --> Sold : invoiceSigned / lockVehicle()\n  Sold --> Delivered : handOverKeys\n  Delivered --> [*]",
     "sequenceDiagram": "sequenceDiagram\n  actor Salesperson\n  actor Customer\n  participant Ctrl as :SalesController\n  participant Veh as :NewVehicle\n  participant Cust as :Customer\n  participant Inv as :SalesInvoice\n  Salesperson->>+Ctrl: createInvoice(custInfo, serialNo)\n  Ctrl->>+Veh: verifyAvailableAndLock(serialNo)\n  Veh-->>-Ctrl: vehicleData\n  opt [firstTimeCustomer == true]\n    Ctrl->>+Cust: assignCustomerId()\n    Cust-->>-Ctrl: customerId\n  end\n  Ctrl->>+Inv: «create» SalesInvoice(vehicleData, custId)\n  Inv-->>-Ctrl: invoice\n  opt [hasOptions == true]\n    Ctrl->>+Inv: addOption(opt)\n    Inv-->>-Ctrl: updated\n  end\n  opt [hasTradeIn == true]\n    Ctrl->>+Inv: setTradeIn(tradeIn, allowance)\n    Inv-->>-Ctrl: updated\n  end\n  Ctrl-->>-Salesperson: displayInvoice()\n  Customer->>+Inv: signInvoice()\n  Inv-->>-Customer: receipt",
     "notes": {
       "useCase": "Create Sales Invoice bắt buộc «include» Sign Sales Invoice (vì giao dịch kết thúc bằng chữ ký khách); Add Dealer Options và Record Trade-in Vehicle là «extend».",
       "class": "Giữ nguyên 5 bội số vàng của đề thi:\n1) Customer 1 — 1..* SalesInvoice\n2) Salesperson 1 — 0..* SalesInvoice\n3) NewVehicle 1 — 0..1 SalesInvoice\n4) SalesInvoice 0..* — 0..* DealerOption\n5) SalesInvoice 0..* — 0..1 TradeInVehicle (xe cũ bán lại rồi bị trade-in tiếp).\nBổ sung thuộc tính dẫn xuất -/totalAmount : Double.",
-      "activity": "Đủ 3 nhánh điều kiện [Có]/[Không]: cấp Customer ID lần đầu, thêm Options, đổi Trade-in trước khi tính thuế/phí.",
+      "activity": "Chia 3 Swimlane (Customer | Salesperson | HTV System) với «datastore» NewVehicle Inventory và Object Node Sales Invoice; thể hiện đủ 3 nhánh [Mua lần đầu], [Thêm Options], [Có Trade-in] trước khi khách ký hóa đơn.",
       "state": "NewVehicle chỉ có thể đi tới Sold một lần duy nhất (tương ứng bội số 0..1 invoice).",
       "sequence": "Dùng 3 khung opt xử lý khách mới, tùy chọn lắp thêm và xe đổi cũ; khớp 100% các hàm trên Class Diagram."
     },
@@ -23786,6 +26361,217 @@
           ${ucsHtml}
           ${relsHtml}
           ${actorsHtml}
+        </svg>
+      `;
+    }
+
+    function renderActivitySvg(act) {
+      const lanes = act.lanes || [];
+      const W = act.width || 920;
+      const totalWeight = lanes.reduce((s, l) => s + (l.weight || 1), 0) || 1;
+      const laneInfo = {};
+      let curX = 12;
+      const innerW = W - 24;
+      const dividers = [];
+      lanes.forEach((l, idx) => {
+        const lw = ((l.weight || 1) / totalWeight) * innerW;
+        laneInfo[l.id] = { x: curX, w: lw, cx: curX + lw / 2, label: l.label };
+        if (idx > 0) dividers.push(curX);
+        curX += lw;
+      });
+
+      const nodeMap = {};
+      let maxY = 300;
+      (act.nodes || []).forEach(n => {
+        const lane = laneInfo[n.lane] || { cx: W / 2, w: 200 };
+        const cx = lane.cx + (n.dx || 0);
+        const cy = n.y;
+        let w = n.w || 156;
+        let h = n.h || 40;
+        let lines = [];
+        if (n.type === 'start') {
+          w = 20; h = 20;
+        } else if (n.type === 'end') {
+          w = 26; h = 26;
+        } else if (n.type === 'decision' || n.type === 'merge') {
+          w = 28; h = 28;
+        } else if (n.type === 'fork' || n.type === 'join') {
+          w = n.w || Math.min(lane.w * 0.78, 220);
+          h = 7;
+        } else if (n.type === 'datastore') {
+          lines = wrapSvgLabel(n.label, n.maxChars || 18);
+          w = n.w || Math.min(lane.w - 24, 152);
+          h = n.h || (lines.length > 1 ? 48 : 38);
+        } else if (n.type === 'object') {
+          lines = wrapSvgLabel(n.label, n.maxChars || 20);
+          w = n.w || Math.min(lane.w - 24, 144);
+          h = n.h || (lines.length > 1 ? 40 : 30);
+        } else {
+          lines = wrapSvgLabel(n.label, n.maxChars || 22);
+          w = n.w || Math.min(lane.w - 22, 174);
+          h = n.h || (lines.length > 1 ? 44 : 34);
+        }
+        nodeMap[n.id] = { ...n, cx, cy, w, h, lines };
+        if (cy + h / 2 + 34 > maxY) maxY = cy + h / 2 + 34;
+      });
+      const H = Math.max(act.height || 360, maxY);
+
+      const lanesSvg = lanes.map(l => {
+        const info = laneInfo[l.id];
+        const hdrLines = wrapSvgLabel(l.label, 20);
+        return hdrLines.map((ln, i) =>
+          `<text x="${info.cx.toFixed(1)}" y="${24 + i * 14}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${escapeHtml(ln)}</text>`
+        ).join('');
+      }).join('');
+
+      const dividersSvg = dividers.map(x =>
+        `<line x1="${x.toFixed(1)}" y1="10" x2="${x.toFixed(1)}" y2="${H - 10}" stroke="var(--border)" stroke-width="1.5"/>`
+      ).join('');
+
+      const portPoint = (node, side) => {
+        const { cx, cy, w, h } = node;
+        if (side === 'top') return { x: cx, y: cy - h / 2 };
+        if (side === 'bottom') return { x: cx, y: cy + h / 2 };
+        if (side === 'left') return { x: cx - w / 2, y: cy };
+        if (side === 'right') return { x: cx + w / 2, y: cy };
+        return { x: cx, y: cy };
+      };
+
+      const inferSides = (n1, n2) => {
+        const dx = n2.cx - n1.cx;
+        const dy = n2.cy - n1.cy;
+        if (Math.abs(dy) < 18) {
+          return dx >= 0 ? ['right', 'left'] : ['left', 'right'];
+        }
+        if (dy > 0) {
+          if (Math.abs(dx) > 45 && (n1.type === 'decision' || n1.type === 'action' || n1.type === 'object' || n1.type === 'datastore') && dy < 42) {
+            return [dx > 0 ? 'right' : 'left', 'top'];
+          }
+          return ['bottom', 'top'];
+        }
+        return ['top', 'bottom'];
+      };
+
+      const edgesSvg = (act.edges || []).map(ed => {
+        const n1 = nodeMap[ed.from];
+        const n2 = nodeMap[ed.to];
+        if (!n1 || !n2) return '';
+        const [autoFrom, autoTo] = inferSides(n1, n2);
+        const fSide = ed.fromSide || autoFrom;
+        const tSide = ed.toSide || autoTo;
+        const p1 = portPoint(n1, fSide);
+        const p2 = portPoint(n2, tSide);
+        if (ed.fromDx) p1.x += ed.fromDx;
+        if (ed.toDx) p2.x += ed.toDx;
+
+        const pts = [p1];
+        if (ed.via && ed.via.length) {
+          ed.via.forEach(pt => pts.push({ x: pt[0], y: pt[1] }));
+        } else if ((fSide === 'bottom' || fSide === 'top') && (tSide === 'bottom' || tSide === 'top') && Math.abs(p1.x - p2.x) > 2) {
+          const midY = (p1.y + p2.y) / 2;
+          pts.push({ x: p1.x, y: midY }, { x: p2.x, y: midY });
+        } else if ((fSide === 'left' || fSide === 'right') && (tSide === 'top' || tSide === 'bottom')) {
+          pts.push({ x: p2.x, y: p1.y });
+        } else if ((fSide === 'top' || fSide === 'bottom') && (tSide === 'left' || tSide === 'right')) {
+          pts.push({ x: p1.x, y: p2.y });
+        }
+        pts.push(p2);
+
+        const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        let labelSvg = '';
+        if (ed.label) {
+          const midIdx = Math.floor((pts.length - 1) / 2);
+          const a = pts[midIdx];
+          const b = pts[midIdx + 1];
+          const lx = ed.labelX != null ? ed.labelX : (a.x + b.x) / 2;
+          const ly = ed.labelY != null ? ed.labelY : (a.y + b.y) / 2 - 6;
+          const tw = Math.max(46, ed.label.length * 5.8 + 12);
+          labelSvg = `
+            <rect x="${(lx - tw / 2).toFixed(1)}" y="${(ly - 10).toFixed(1)}" width="${tw.toFixed(1)}" height="16" rx="4" fill="var(--bg-main)" stroke="var(--accent-border)" stroke-width="0.9"/>
+            <text x="${lx.toFixed(1)}" y="${(ly + 1.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-text)">${escapeHtml(ed.label)}</text>
+          `;
+        }
+        return `
+          <g>
+            <path d="${d}" fill="none" stroke="var(--text-secondary)" stroke-width="1.5" ${ed.dashed ? 'stroke-dasharray="5,4"' : ''} marker-end="url(#act-arrow)"/>
+            ${labelSvg}
+          </g>
+        `;
+      }).join('');
+
+      const nodesSvg = Object.values(nodeMap).map(n => {
+        if (n.type === 'start') {
+          return `<circle cx="${n.cx.toFixed(1)}" cy="${n.cy.toFixed(1)}" r="10" fill="var(--text)"/>`;
+        }
+        if (n.type === 'end') {
+          return `
+            <g>
+              <circle cx="${n.cx.toFixed(1)}" cy="${n.cy.toFixed(1)}" r="13" fill="var(--bg-main)" stroke="var(--text)" stroke-width="2"/>
+              <circle cx="${n.cx.toFixed(1)}" cy="${n.cy.toFixed(1)}" r="8" fill="var(--text)"/>
+            </g>
+          `;
+        }
+        if (n.type === 'decision' || n.type === 'merge') {
+          const r = 14;
+          const pts = `${n.cx},${n.cy - r} ${n.cx + r},${n.cy} ${n.cx},${n.cy + r} ${n.cx - r},${n.cy}`;
+          return `<polygon points="${pts}" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.8"/>`;
+        }
+        if (n.type === 'fork' || n.type === 'join') {
+          return `<rect x="${(n.cx - n.w / 2).toFixed(1)}" y="${(n.cy - n.h / 2).toFixed(1)}" width="${n.w.toFixed(1)}" height="${n.h}" rx="2" fill="var(--text)"/>`;
+        }
+        if (n.type === 'datastore') {
+          const x = n.cx - n.w / 2, y = n.cy - n.h / 2;
+          const startY = n.cy + (n.lines.length === 1 ? 9 : 2);
+          const textSvg = n.lines.map((ln, i) =>
+            `<text x="${n.cx.toFixed(1)}" y="${(startY + i * 13).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${escapeHtml(ln)}</text>`
+          ).join('');
+          return `
+            <g>
+              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${n.w.toFixed(1)}" height="${n.h}" rx="0" fill="var(--bg-main)" stroke="var(--text)" stroke-width="1.5"/>
+              <text x="${n.cx.toFixed(1)}" y="${(y + 13).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--text-secondary)">«datastore»</text>
+              ${textSvg}
+            </g>
+          `;
+        }
+        if (n.type === 'object') {
+          const x = n.cx - n.w / 2, y = n.cy - n.h / 2;
+          const startY = n.lines.length === 1 ? n.cy + 4 : n.cy - 2;
+          const textSvg = n.lines.map((ln, i) =>
+            `<text x="${n.cx.toFixed(1)}" y="${(startY + i * 13).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${escapeHtml(ln)}</text>`
+          ).join('');
+          return `
+            <g>
+              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${n.w.toFixed(1)}" height="${n.h}" rx="0" fill="var(--bg-main)" stroke="var(--text)" stroke-width="1.5"/>
+              ${textSvg}
+            </g>
+          `;
+        }
+        // action node (rounded pill rectangle)
+        const x = n.cx - n.w / 2, y = n.cy - n.h / 2;
+        const startY = n.lines.length === 1 ? n.cy + 4 : n.cy - 2;
+        const textSvg = n.lines.map((ln, i) =>
+          `<text x="${n.cx.toFixed(1)}" y="${(startY + i * 13).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${escapeHtml(ln)}</text>`
+        ).join('');
+        return `
+          <g>
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${n.w.toFixed(1)}" height="${n.h}" rx="16" fill="var(--bg-card)" stroke="var(--text)" stroke-width="1.6"/>
+            ${textSvg}
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Activity Diagram Swimlanes" style="color:var(--text);">
+          <defs>
+            <marker id="act-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+              <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="var(--text-secondary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="8" fill="var(--bg-main)" stroke="var(--border)" stroke-width="1.2"/>
+          ${dividersSvg}
+          ${lanesSvg}
+          ${edgesSvg}
+          ${nodesSvg}
         </svg>
       `;
     }
@@ -24290,6 +27076,8 @@ ${escapeHtml(noteText)}</div>` : '';
       if (!canvasEl) return;
       if (currentTab.key === 'useCase' && item.useCase) {
         canvasEl.innerHTML = renderUseCaseSvg(item.useCase);
+      } else if (currentTab.key === 'activityDiagram' && item.activityDiagram && typeof item.activityDiagram === 'object') {
+        canvasEl.innerHTML = renderActivitySvg(item.activityDiagram);
       } else {
         const mmdCode = item[currentTab.key];
         if (mmdCode) {
