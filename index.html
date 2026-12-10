@@ -21969,7 +21969,8 @@
       "activity": "Thể hiện rõ vòng lặp kiểm tra giờ trống và nhánh rẽ [Bệnh nhân mới?] tạo hồ sơ tạm trước khi hoàn tất.",
       "state": "Chọn lớp Appointment làm đối tượng vẽ State Diagram vì vòng đời chuyển qua Requested → Scheduled → Reminded → CheckedIn → Completed.",
       "sequence": "Dùng khung opt [newPatient == true] để biểu diễn thao tác tạo bản ghi tạm trong PatientFile."
-    }
+    },
+    "promptEn": "The doctor’s office system manages appointments. Whenever new patients are seen for the first time, they complete a patient information form that asks their name, address, phone number, and brief medical history, which are stored in the patient information file. When a patient calls to schedule a new appointment or change an existing appointment, the receptionist checks the appointment file for an available time. Once a good time is found for the patient, the appointment is scheduled. If the patient is a new patient, an incomplete entry is made in the patient’s file; the full information will be collected when the patient arrives for the appointment. Because appointments are often made far in advance, the receptionist usually mails a reminder postcard to each patient two weeks before the appointment."
   },
   {
     "id": "ex2",
@@ -22094,7 +22095,8 @@
       "activity": "Hai điều kiện chặn bắt buộc: kiểm tra nợ học phí trước, sau đó kiểm tra đồng thời giới hạn số môn của sinh viên và sĩ số tối đa của môn.",
       "state": "Course chuyển qua lại giữa OpenForReg và Full khi có sinh viên đăng ký đầy hoặc rút môn.",
       "sequence": "RegCtrl đóng vai trò GRASP Controller điều phối kiểm tra từ FinancialProxy và Course trước khi tạo Enrollment."
-    }
+    },
+    "promptEn": "The online university registration system manages registations. The system should enable the staff of each academic department to examine the courses offered by their department, add and remove courses, and change the information about them (e.g., the maximum number of students permitted). It should permit students to examine currently available courses, add and drop courses to and from their schedules, and examine the courses for which they are enrolled. Department staff should be able to print a variety of reports about the courses and the students enrolled in them. The system should ensure that no student takes too many courses and that students who have any unpaid fees are not permitted to register (assume that fees data are maintained by the university’s financial office, which the registration system accesses but does not change)."
   },
   {
     "id": "ex3",
@@ -22236,7 +22238,8 @@
       "activity": "Dùng Fork/Join để thể hiện tìm kiếm song song trên 2 nguồn dữ liệu AREI DB và Citywide MLS.",
       "state": "Vòng đời đối tượng House đi từ Submitted → ContractSigned → SyncedToMLS → UnderShowing → Sold/Withdrawn.",
       "sequence": "Thể hiện rõ thứ tự: đọc tiêu chí từ BuyerDB trước, sau đó truy vấn lần lượt HouseDB và MLSGateway rồi mới in kết quả."
-    }
+    },
+    "promptEn": "A Real Estate Inc. (AREI) sells houses. People who want to sell their houses sign a contract with AREI and provide information on their house. This information is kept in a database by AREI, and a subset of this information is sent to the citywide multiple-listing service used by all real estate agents. AREI works with two types of potential buyers. Some buyers have an interest in one specific house. In this case, AREI prints information from its database, which the real estate agent uses to help show the house to the buyer (a process beyond the scope of the system to be modeled). Other buyers seek AREI’s advice in finding a house that meets their needs. In this case, the buyer completes a buyer information form that is entered into a buyer database, and AREI real estate agents use its information to search AREI’s database and the multiple-listing service for houses that meet their needs. The results of these searches are printed and used to help the real estate agent show houses to the buyer."
   },
   {
     "id": "ex4",
@@ -22380,7 +22383,8 @@
       "activity": "Thể hiện chính xác 2 chốt chặn trong đề: (1) còn băng quá hạn chưa trả, (2) đã trả nhưng còn nợ phí.",
       "state": "Vòng đời Video phản ánh đủ trạng thái Cataloged → Available → Rented → Overdue / Damaged → RemovedFromDB.",
       "sequence": "Dùng khung loop để cập nhật trạng thái từng băng trong phiếu thuê."
-    }
+    },
+    "promptEn": "A Video Store (AVS) runs a series of fairly standard video stores. Before a video can be put on the shelf, it must be cataloged and entered into the video database. Every customer must have a valid AVS customer card in order to rent a video. Customers rent videos for three days at a time. Every time a customer rents a video, the system must ensure that he or she does not have any overdue videos. If so, the overdue videos must be returned and an overdue fee paid before customer can rent more videos. Likewise, if the customer has returned overdue videos but has not paid the overdue fee, the fee must be paid before new videos can be rented. Every morning, the store manager prints a report that lists overdue videos. If a video is two or more days overdue, the manager calls the customer to remind him or her to return the video. If a video is returned in damaged condition, the manager removes it from the video database and may sometimes charge the customer."
   },
   {
     "id": "ex5",
@@ -22519,7 +22523,8 @@
       "activity": "Dùng Fork/Join biểu diễn 3 luồng xử lý song song: nhắc gia hạn 1 tháng, lọc Heavy Users và lọc Inactive > 1 tháng.",
       "state": "Membership hỗ trợ chuyển vòng lặp Active → Active khi Heavy User đồng ý gia hạn sớm.",
       "sequence": "Vòng lặp đếm lượt GymVisit trong 30 ngày gần nhất để phân loại hai nhóm hội viên."
-    }
+    },
+    "promptEn": "The gym membership system manages members. When members join the gym, they pay a fee for a certain length of time. Most memberships are for one year, but memberships as short as two months are available. Throughout the year, the gym offers a variety of discounts on their regular membership prices (e.g., two memberships for the price of one for Valentine’s day). It is common for members to pay different amounts for the same length of membership. The gym wants to mail out reminder letters to members asking them to renew their memberships one month before their memberships expire. Some members have become angry when asked to renew at a much higher rate than their original membership contract, so the club wants to track the prices paid so that the manager can override the regular prices with special prices when members are asked to renew. The system must track these new prices so that renewals can be processed accurately. One of the problems in the industry is the high turnover rate of members. Although some members remain active for many years, about half of the members do not renew their memberships. This is a major problem, because the gym spends a lot in advertising to attract each new member. The manager wants the system to track each time a member comes into the gym. The system will then identify the heavy users and generate a report so that the manager can ask them to renew their memberships early, perhaps offering them a reduced rate for early renewal. Likewise, the system should identify members who have not visited the gym in more than a month, so the manager can call them and attempt to reinterest them in the gym."
   },
   {
     "id": "ex6",
@@ -22669,7 +22674,8 @@
       "activity": "Thể hiện rõ vòng lặp thương lượng giá giữa Receptionist ↔ Owner ↔ Customer trước khi fax hợp đồng.",
       "state": "Tách rõ ContractSent (đã fax, chờ ký) với OfficiallyBooked (đã ký + cọc) và UnclosedLead (chưa ký).",
       "sequence": "Khung opt xử lý phần báo giá món đặc biệt của Owner."
-    }
+    },
+    "promptEn": "Picnics R Us (PRU) is a small catering firm with five employees. During a typical summer weekend, PRU caters fifteen picnics with twenty to fifty people each. The business has grown rapidly over the past year, and the owner wants to install a new computer system for managing the ordering and buying process. PRU has a set of ten standard menus. When potential customers call, the receptionist describes the menus to them. If the customer decides to book a picnic, the receptionist records the customer information (e.g., name, address, phone number) and the information about the picnic (e.g., place, date, time, which one of the standard menus, total price) on a contract. The customer is then faxed a copy of the contract and must sign and return it along with a deposit (often a credit card or by debit card) before the picnic is officially booked. The remaining money is collected when the picnic is delivered. Sometimes, the customer wants something special (e.g., birthday cake). In this case, the receptionist takes the information and gives it to the owner, who determines the cost; the receptionist then calls the customer back with the price information. Sometimes the customer accepts the price; other times, the customer requests some changes that have to go back to the owner for a new cost estimate. Each week, the owner looks through the picnics scheduled for that weekend and orders the supplies (e.g., plates) and food (e.g., bread, chicken) needed to make them. The owner would like to use the system for marketing as well. It should be able to track how customers learned about PRU and identify repeat customers, so that PRU can mail special offers to them. The owner also wants to track the picnics for which PRU sent a contract, but the customer never signed the contract and actually booked a picnic."
   },
   {
     "id": "ex7",
@@ -22787,7 +22793,8 @@
       "activity": "Đảm bảo có bước chọn kỳ hạn 3/6/12 tháng và hệ số nhân 1x/2x/3x trước khi tính tiền.",
       "state": "Subscription tự lặp trạng thái Active mỗi tháng khi xuất hàng (shipMonthlyProduct) cho đến hết kỳ hạn.",
       "sequence": "Khung opt xử lý tùy chọn riêng của ComputerGameClub."
-    }
+    },
+    "promptEn": "Of-the-Month Club (OTMC) is an innovative young firm that sells memberships to people who have an interest in certain products. People pay membership fees for one year and each month receive a product by mail. For example, OTMC has a coffee-of-the-month club that sends members one pound of special coffee each month. OTMC currently has six memberships (coffee, wine, beer, cigars, flowers, and computer games), each of which costs a different amount. Customers usually belong to just one, but some belong to two or more. When people join OTMC, the telephone operator records the name, mailing address, phone number, e-mail address, credit-card information, start date, and membership service(s) (e.g., coffee). Some customers request a double or triple membership (e.g., two pounds of coffee, three cases of beer). The computer game membership operates a bit differently from the others. In this case, the member must also select the type of game (action, arcade, fantasy/science fiction, educational, etc.) and age level. OTMC is planning to greatly expand the number of memberships it offers (e.g., video games, movies, toys, cheese, fruit, and vegetables), so the system needs to accommodate this future expansion. OTMC is also planning to offer three-month and six-month memberships."
   },
   {
     "id": "ex8",
@@ -22911,7 +22918,8 @@
       "activity": "Thể hiện đủ 3 nhánh điều kiện: cấp Customer ID lần đầu, thêm Options, đổi Trade-in trước khi tính thuế/phí.",
       "state": "NewVehicle chỉ có thể đi tới Sold một lần duy nhất (0..1 invoice).",
       "sequence": "Nhấn mạnh khóa xe mới trước khi lập hóa đơn và lấy chữ ký cuối giao dịch."
-    }
+    },
+    "promptEn": "Holiday Travel Vehicles sells new recreational vehicles and travel trailers. When new vehicles arrive at Holiday Travel Vehicles, a new vehicle record is created. Included in the new vehicle record are a vehicle serial number, name, model, year, manufacturer, and base cost. When a customer arrives at Holiday Travel Vehicles, he or she works with a salesperson to negotiate a vehicle purchase. When a purchase has been agreed upon, a sales invoice is completed by the salesperson. The invoice summarizes the purchase, including full customer information, information on the trade-in vehicle (if any), the trade-in allowance, and information on the purchased vehicle. If the customer requests dealer-installed options, they are listed on the invoice as well. The invoice also summarizes the final negotiated price, plus any applicable taxes and license fees. The transaction concludes with a customer signature on the sales invoice.\nCustomers are assigned a customer ID when they make their first purchase from Holiday Travel Vehicles. Name, address, and phone number are recorded for the customer. The trade-in vehicle is described by a serial number, make, model, and year. Dealer-installed options are described by an option code, description, and price.\nEach invoice lists just one customer. A person does not become a customer until he or she purchases a vehicle. Over time, a customer may purchase a number of vehicles from Holiday Travel Vehicles.\nEvery invoice must be filled out by only one salesperson. A new salesperson might not have sold any vehicles, but experienced salespeople have probably sold many vehicles.\nEach invoice only lists one new vehicle. If a new vehicle in inventory has not been sold, there will be no invoice for it. Once the vehicle sells, there will be just one invoice for it.\nA customer may decide to have no options added to the vehicle or may choose to add many options. An option may be listed on no invoices, or it may be listed on many invoices.\nA customer may trade in no more than one vehicle on a purchase of a new vehicle. The trade-in vehicle may be sold to another customer who later trades it in on another Holiday Travel vehicle."
   },
   {
     "id": "ex9",
@@ -22925,10 +22933,10 @@
     "sequenceDiagram": null,
     "notes": {
       "state": "Bài 9 trong Exercises.pdf chỉ yêu cầu vẽ State Diagram cho TravelAuthorizationForm.\nCần ghi đủ 3 Guard Conditions ăn điểm tuyệt đối:\n- [amount <= 300 USD] đi thẳng AccountsPayable\n- [amount > 300 USD] qua PendingCFOApproval kèm giải trình mục đích\n- after(90 days) [not cashed] chuyển từ CheckIssued sang Expired.\nNgoài ra phải có vòng lặp Rejected → PendingBossApproval khi nhân viên sửa lại giải trình, và nhánh kết thúc SelfPaid nếu nhân viên tự chi trả."
-    }
+    },
+    "promptEn": "Draw a state diagram that describes the various states that a travel authorization can have through its approval process. A travel authorization form is used in most companies to approve travel expenses for employees. Typically, an employee fills out a blank form and sends it to his or her boss for a signature. If the amount is fairly small (<$300), then the boss signs the form and routes it to accounts payable to be input into the accounting system. The system cuts a check that is sent to the employee for the right amount, and after the check is cashed, the form is filed away with the canceled check. If the check is not cashed within 90 days, the travel form expires. When the amount of the travel voucher is a large amount (>$300), then the boss signs the form and sends it to the CFO, along with a paragraph explaining the purpose of the travel; the CFO signs the form and passes it along to accounts payable. Of course, the boss and the CFO can reject the travel authorization form if they do not feel that the expenses are reasonable. In this case, the employee can change the form to include more explanation or decide to pay the expenses."
   }
 ];
-
     let activeOoadExId = 'ex1';
     let activeOoadTab = 'useCase';
     const ooadMermaidCache = {};
@@ -23204,7 +23212,11 @@ ${escapeHtml(noteText)}</div>` : '';
               ${isMastered ? 'Đã làm ✓' : 'Đánh dấu đã làm'}
             </button>
           </div>
-          <div class="ooad-ex-prompt">${escapeHtml(item.prompt)}</div>
+          <div class="ooad-ex-prompt" style="white-space:pre-line;">
+            <div style="font-weight:700;color:var(--accent-text);margin-bottom:4px;">Original Problem (Exercises.pdf):</div>
+            <div>${escapeHtml(item.promptEn || item.prompt)}</div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--text-muted);"><strong>Tóm tắt tiếng Việt:</strong> ${escapeHtml(item.prompt)}</div>
+          </div>
           <div class="ooad-diag-tabs">${tabsHtml}</div>
           <div class="ooad-diagram-stage">
             <div class="ooad-diagram-toolbar">
@@ -23237,13 +23249,15 @@ ${escapeHtml(noteText)}</div>` : '';
         const s = readSubjectProgressSummary(cfg);
         return s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
       }
+      if (exam.id === 'pttkhdt') {
+        const gp = loadGuideProgress();
+        const done = OOAD_EXERCISES.filter(item => gp[`pttkhdt_${item.id}`]).length;
+        return Math.round((done / OOAD_EXERCISES.length) * 100);
+      }
       if (exam.qaList && exam.qaList.length) {
         const gp = loadGuideProgress();
-        const extraEx = exam.id === 'pttkhdt' ? OOAD_EXERCISES : [];
-        const total = exam.qaList.length + extraEx.length;
-        const done = exam.qaList.filter(item => gp[`${exam.id}_${item.id}`]).length
-          + extraEx.filter(item => gp[`${exam.id}_${item.id}`]).length;
-        return Math.round((done / total) * 100);
+        const done = exam.qaList.filter(item => gp[`${exam.id}_${item.id}`]).length;
+        return Math.round((done / exam.qaList.length) * 100);
       }
       return 0;
     }
@@ -23435,8 +23449,10 @@ ${escapeHtml(noteText)}</div>` : '';
       const quizTotalInfo = (ex.quizSubjectId && SUBJECT_CONFIGS[ex.quizSubjectId])
         ? `${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu Trắc nghiệm + `
         : '';
-      const exCountInfo = ex.id === 'pttkhdt' ? ` + ${OOAD_EXERCISES.length} bài tập vẽ 41 biểu đồ UML` : '';
-      const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm, ${(ex.qaList || []).length} câu hỏi lý thuyết${exCountInfo} (không cần mở liên kết ngoài).</div></div></div>`;
+      const detailLine = ex.id === 'pttkhdt'
+        ? `${(ex.topics || []).length} chuyên đề trọng tâm & ${OOAD_EXERCISES.length} bài tập Exercises.pdf (41 biểu đồ UML)`
+        : `${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ`;
+      const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${detailLine} (không cần mở liên kết ngoài).</div></div></div>`;
 
       const btnQuiz = ex.quizSubjectId
         ? `<button type="button" class="btn-primary-pill" onclick="closeOverlayModal('exam-detail-modal'); openQuizForSubject('${ex.quizSubjectId}')">Vào Luyện Trắc Nghiệm (${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu) →</button>`
@@ -23527,16 +23543,20 @@ ${escapeHtml(noteText)}</div>` : '';
       document.title = `ViT — Ôn ${ex.shortName} (${ex.format})`;
 
       const gp = loadGuideProgress();
-      const extraOoad = ex.id === 'pttkhdt' ? OOAD_EXERCISES : [];
-      const totalQa = (ex.qaList || []).length + extraOoad.length;
-      const doneQa = (ex.qaList || []).filter(item => gp[`${ex.id}_${item.id}`]).length
-        + extraOoad.filter(item => gp[`${ex.id}_${item.id}`]).length;
+      const isPttkhdt = ex.id === 'pttkhdt';
+      const totalQa = isPttkhdt ? OOAD_EXERCISES.length : (ex.qaList || []).length;
+      const doneQa = isPttkhdt
+        ? OOAD_EXERCISES.filter(item => gp[`pttkhdt_${item.id}`]).length
+        : (ex.qaList || []).filter(item => gp[`${ex.id}_${item.id}`]).length;
       const pct = totalQa > 0 ? Math.round((doneQa / totalQa) * 100) : 0;
 
       const quizTotalInfo = (ex.quizSubjectId && SUBJECT_CONFIGS[ex.quizSubjectId])
         ? `${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu Trắc nghiệm + `
         : '';
-      const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ (không cần mở liên kết ngoài).</div></div></div>`;
+      const guideSummaryLine = isPttkhdt
+        ? `${(ex.topics || []).length} chuyên đề trọng tâm & ${OOAD_EXERCISES.length} bài tập Exercises.pdf (41 biểu đồ UML)`
+        : `${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ`;
+      const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${guideSummaryLine} (không cần mở liên kết ngoài).</div></div></div>`;
 
       const topicsHtml = (ex.topics || []).map(tp => `
         <div class="guide-topic-box">
@@ -23576,7 +23596,7 @@ ${escapeHtml(noteText)}</div>` : '';
             </div>
           </div>
           <h1 class="cal-hero-title" style="margin-bottom:6px;">${escapeHtml(ex.name)}</h1>
-          <div class="cal-hero-meta">Tiến độ ôn trọng tâm: <strong>${doneQa} / ${totalQa} câu (${pct}%)</strong></div>
+          <div class="cal-hero-meta">Tiến độ ôn trọng tâm: <strong>${doneQa} / ${totalQa} ${isPttkhdt ? 'bài' : 'câu'} (${pct}%)</strong></div>
           <div class="stats-bar-track" style="margin-top:8px;"><div class="stats-bar-fill" style="width:${pct}%"></div></div>
         </div>
 
@@ -23600,13 +23620,15 @@ ${escapeHtml(noteText)}</div>` : '';
         </div>
         ` : ''}
 
+        ${ex.id !== 'pttkhdt' ? `
         <div class="guide-section-card">
           <div class="guide-section-title">
-            <span>${ex.id === 'pttkhdt' ? '4' : '3'}. Ngân Hàng Câu Hỏi ${escapeHtml(ex.shortFormat)} Trọng Tâm</span>
+            <span>3. Ngân Hàng Câu Hỏi ${escapeHtml(ex.shortFormat)} Trọng Tâm</span>
             <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Nhấn vào câu hỏi để xem đáp án mẫu</span>
           </div>
           <div class="guide-qa-list">${qaHtml}</div>
         </div>
+        ` : ''}
       `;
       if (ex.id === 'pttkhdt') renderOoadExerciseHub();
     }
