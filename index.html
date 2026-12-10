@@ -3795,11 +3795,93 @@
 
     .ooad-diagram-canvas {
       padding: 14px;
-      overflow-x: auto;
+      overflow: hidden;
+      position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 220px;
+      min-height: 260px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .ooad-diagram-canvas.is-dragging,
+    #uml-zoom-body.is-dragging {
+      cursor: grabbing;
+    }
+
+    .ooad-diagram-stage-inner {
+      transform-origin: 0 0;
+      will-change: transform;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .zoom-controls-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .zoom-pill-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text);
+      border-radius: 7px;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+
+    .zoom-pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .zoom-readout-btn {
+      min-width: 50px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .zoom-hint-chip {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .question-image-wrapper {
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .question-image-wrapper::after {
+      content: '🔍 Nhấn để phóng to & cuộn zoom';
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(28, 25, 23, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .question-image-wrapper:hover::after {
+      opacity: 1;
     }
 
     .ooad-diagram-canvas svg {
@@ -3902,23 +3984,34 @@
     }
 
     .explanation-modal-card.uml-zoom-card {
-      max-width: min(1160px, 96vw);
+      max-width: min(1240px, 96vw);
       width: 96vw;
+      height: 92vh;
       max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
     }
 
     #uml-zoom-body {
-      overflow: auto;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 18px;
+      align-items: center;
+      padding: 0;
+      background: var(--bg-main);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
     }
 
     #uml-zoom-body svg {
       max-width: none;
-      min-width: min(760px, 100%);
+      min-width: min(760px, 85vw);
       height: auto;
+      display: block;
     }
 
     /* UML 2.5 Interactive Cheat Sheet */
@@ -4840,16 +4933,23 @@
   <!-- UML Diagram Fullscreen Zoom Modal -->
   <div id="uml-zoom-modal" class="explanation-modal-overlay" role="dialog" aria-modal="true" aria-label="Phóng to biểu đồ UML">
     <div class="explanation-modal-card uml-zoom-card">
-      <div class="explanation-modal-header">
+      <div class="explanation-modal-header" style="gap:10px;flex-wrap:wrap;">
         <div class="explanation-modal-title-box">
           <span id="uml-zoom-title">Biểu đồ UML</span>
+          <span class="zoom-hint-chip">Cuộn chuột để zoom · Kéo để di chuyển · Nhấp đúp để đặt lại</span>
         </div>
-        <button type="button" class="explanation-modal-close" id="btn-close-uml-zoom" aria-label="Đóng">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <div class="zoom-controls-group">
+          <button type="button" class="zoom-pill-btn" id="btn-modal-zoom-out" title="Thu nhỏ">−</button>
+          <button type="button" class="zoom-pill-btn zoom-readout-btn" id="btn-modal-zoom-reset" title="Đặt lại 100%">100%</button>
+          <button type="button" class="zoom-pill-btn" id="btn-modal-zoom-in" title="Phóng to">+</button>
+          <button type="button" class="zoom-pill-btn" id="btn-modal-zoom-fit" title="Vừa khung">Vừa khung</button>
+          <button type="button" class="explanation-modal-close" id="btn-close-uml-zoom" aria-label="Đóng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
       <div class="explanation-modal-body" id="uml-zoom-body"></div>
     </div>
@@ -22290,7 +22390,14 @@
           userSelections: serializableSelections,
           questionStatus,
           bookmarks: Array.from(bookmarkedIds),
-          mastery: masteryMap
+          mastery: masteryMap,
+          studyState: {
+            filterMode: studyState.filterMode,
+            chapterFilter: studyState.chapterFilter,
+            shuffleQuestions: !!studyState.shuffleQuestions,
+            shuffleOptions: !!studyState.shuffleOptions,
+            flashcardMode: !!studyState.flashcardMode
+          }
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
@@ -22301,16 +22408,18 @@
     function loadStateFromStorage() {
       bookmarkedIds.clear();
       for (const k of Object.keys(masteryMap)) delete masteryMap[k];
+      studyState.filterMode = 'all';
+      studyState.chapterFilter = 'all';
+      studyState.shuffleQuestions = false;
+      studyState.shuffleOptions = false;
+      studyState.flashcardMode = false;
+      studyState.shuffledOptionsMap = {};
+      BENCHMARK_QUESTIONS = [...ALL_SUBJECT_QUESTIONS];
+
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const state = JSON.parse(raw);
-
-        if (typeof state.currentQuestionIndex === 'number' &&
-            state.currentQuestionIndex >= 0 &&
-            state.currentQuestionIndex < BENCHMARK_QUESTIONS.length) {
-          currentQuestionIndex = state.currentQuestionIndex;
-        }
 
         if (state.questionStatus && typeof state.questionStatus === 'object') {
           Object.assign(questionStatus, state.questionStatus);
@@ -22330,6 +22439,23 @@
 
         if (state.mastery && typeof state.mastery === 'object') {
           Object.assign(masteryMap, state.mastery);
+        }
+
+        if (state.studyState && typeof state.studyState === 'object') {
+          studyState.filterMode = state.studyState.filterMode || 'all';
+          studyState.chapterFilter = state.studyState.chapterFilter || 'all';
+          studyState.shuffleQuestions = !!state.studyState.shuffleQuestions;
+          studyState.shuffleOptions = !!state.studyState.shuffleOptions;
+          studyState.flashcardMode = !!state.studyState.flashcardMode;
+          if (studyState.filterMode !== 'all' || studyState.chapterFilter !== 'all' || studyState.shuffleQuestions) {
+            rebuildActiveQueue(false);
+          }
+        }
+
+        if (typeof state.currentQuestionIndex === 'number' &&
+            state.currentQuestionIndex >= 0 &&
+            BENCHMARK_QUESTIONS.length > 0) {
+          currentQuestionIndex = Math.min(state.currentQuestionIndex, BENCHMARK_QUESTIONS.length - 1);
         }
       } catch (err) {
         console.warn('Could not load state from localStorage:', err);
@@ -23980,9 +24106,10 @@
       }
 
       if (q.image) {
+        const imgTitle = escapeHtml((q.title || 'Phóng to hình ảnh câu hỏi').slice(0, 80)).replace(/'/g, "\\'");
         leftHtml += `
-          <div class="question-image-wrapper">
-            <img src="${q.image}" alt="Đoạn mã câu hỏi" class="question-image" onclick="openLightbox('${q.image}')" />
+          <div class="question-image-wrapper" onclick="openImageZoomModal('${q.image}', '${imgTitle}')" title="Nhấn để phóng to & cuộn chuột zoom">
+            <img src="${q.image}" alt="Hình minh họa câu hỏi" class="question-image" />
           </div>
         `;
       }
@@ -24672,9 +24799,7 @@
     }
     window.closeExplanationModal = closeExplanationModal;
 
-    // Backward compatibility aliases
-    window.openLightbox = openExplanationModal;
-    window.closeLightbox = closeExplanationModal;
+    // Full-screen Image & UML Zoom Modal helpers (handled by openImageZoomModal)
 
     // App initialization
     document.addEventListener('DOMContentLoaded', () => {
@@ -25034,6 +25159,10 @@
     function closeOverlayModal(id) {
       const modal = document.getElementById(id);
       if (!modal) return;
+      if (id === 'uml-zoom-modal' && modalPanZoom) {
+        modalPanZoom.destroy();
+        modalPanZoom = null;
+      }
       if (modal.classList.contains('active')) AnimeVFX.modalSliceOut();
       modal.classList.remove('active');
       modal.style.display = 'none';
@@ -30905,17 +31034,171 @@
       }
     }
 
+    let inlineDiagramPanZoom = null;
+    let modalPanZoom = null;
+
+    function createPanZoomController(viewportEl, innerEl, readoutEl, opts = {}) {
+      if (!viewportEl || !innerEl) return null;
+      const minScale = opts.minScale || 0.4;
+      const maxScale = opts.maxScale || 5;
+      const state = { scale: 1, tx: 0, ty: 0 };
+      let dragging = false;
+      let startX = 0, startY = 0, startTx = 0, startTy = 0;
+
+      const applyTransform = () => {
+        innerEl.style.transform = `translate(${state.tx.toFixed(1)}px, ${state.ty.toFixed(1)}px) scale(${state.scale.toFixed(4)})`;
+        if (readoutEl) readoutEl.textContent = `${Math.round(state.scale * 100)}%`;
+      };
+
+      const zoomAt = (nextScale, clientX, clientY) => {
+        const clamped = Math.max(minScale, Math.min(maxScale, nextScale));
+        if (Math.abs(clamped - state.scale) < 0.001) return;
+        const rect = innerEl.getBoundingClientRect();
+        const vRect = viewportEl.getBoundingClientRect();
+        const cx = clientX != null ? clientX : vRect.left + vRect.width / 2;
+        const cy = clientY != null ? clientY : vRect.top + vRect.height / 2;
+        const ratio = clamped / state.scale;
+        state.tx -= (cx - rect.left) * (ratio - 1);
+        state.ty -= (cy - rect.top) * (ratio - 1);
+        state.scale = clamped;
+        applyTransform();
+      };
+
+      const reset = () => {
+        state.scale = 1;
+        state.tx = 0;
+        state.ty = 0;
+        applyTransform();
+      };
+
+      const fit = () => {
+        state.scale = 1;
+        state.tx = 0;
+        state.ty = 0;
+        applyTransform();
+        requestAnimationFrame(() => {
+          const vw = viewportEl.clientWidth - 36;
+          const vh = viewportEl.clientHeight - 36;
+          const iw = innerEl.offsetWidth || 1;
+          const ih = innerEl.offsetHeight || 1;
+          if (vw > 0 && vh > 0 && iw > 0 && ih > 0) {
+            const fitScale = Math.max(minScale, Math.min(2.2, Math.min(vw / iw, vh / ih)));
+            zoomAt(fitScale);
+          }
+        });
+      };
+
+      const onWheel = (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+        zoomAt(state.scale * factor, e.clientX, e.clientY);
+      };
+
+      const onPointerDown = (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startTx = state.tx;
+        startTy = state.ty;
+        viewportEl.classList.add('is-dragging');
+        if (viewportEl.setPointerCapture) {
+          try { viewportEl.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      };
+
+      const onPointerMove = (e) => {
+        if (!dragging) return;
+        state.tx = startTx + (e.clientX - startX);
+        state.ty = startTy + (e.clientY - startY);
+        applyTransform();
+      };
+
+      const onPointerUp = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        viewportEl.classList.remove('is-dragging');
+        if (viewportEl.releasePointerCapture) {
+          try { viewportEl.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      };
+
+      const onDblClick = (e) => {
+        if (Math.abs(state.scale - 1) > 0.05 || Math.abs(state.tx) > 4 || Math.abs(state.ty) > 4) {
+          reset();
+        } else {
+          zoomAt(1.8, e.clientX, e.clientY);
+        }
+      };
+
+      viewportEl.addEventListener('wheel', onWheel, { passive: false });
+      viewportEl.addEventListener('pointerdown', onPointerDown);
+      viewportEl.addEventListener('pointermove', onPointerMove);
+      viewportEl.addEventListener('pointerup', onPointerUp);
+      viewportEl.addEventListener('pointercancel', onPointerUp);
+      viewportEl.addEventListener('dblclick', onDblClick);
+      applyTransform();
+
+      return {
+        zoomIn: () => zoomAt(state.scale * 1.25),
+        zoomOut: () => zoomAt(state.scale / 1.25),
+        reset,
+        fit,
+        destroy: () => {
+          viewportEl.removeEventListener('wheel', onWheel);
+          viewportEl.removeEventListener('pointerdown', onPointerDown);
+          viewportEl.removeEventListener('pointermove', onPointerMove);
+          viewportEl.removeEventListener('pointerup', onPointerUp);
+          viewportEl.removeEventListener('pointercancel', onPointerUp);
+          viewportEl.removeEventListener('dblclick', onDblClick);
+          viewportEl.classList.remove('is-dragging');
+        }
+      };
+    }
+
+    function bindModalPanZoom() {
+      const bodyEl = document.getElementById('uml-zoom-body');
+      const innerEl = bodyEl ? bodyEl.querySelector('.ooad-diagram-stage-inner') : null;
+      const readoutEl = document.getElementById('btn-modal-zoom-reset');
+      if (modalPanZoom) { modalPanZoom.destroy(); modalPanZoom = null; }
+      modalPanZoom = createPanZoomController(bodyEl, innerEl, readoutEl, { minScale: 0.35, maxScale: 6 });
+
+      const btnOut = document.getElementById('btn-modal-zoom-out');
+      const btnIn = document.getElementById('btn-modal-zoom-in');
+      const btnFit = document.getElementById('btn-modal-zoom-fit');
+      if (btnOut) btnOut.onclick = () => modalPanZoom && modalPanZoom.zoomOut();
+      if (readoutEl) readoutEl.onclick = () => modalPanZoom && modalPanZoom.reset();
+      if (btnIn) btnIn.onclick = () => modalPanZoom && modalPanZoom.zoomIn();
+      if (btnFit) btnFit.onclick = () => modalPanZoom && modalPanZoom.fit();
+    }
+
     function openUmlZoomModal(title) {
       const canvas = document.getElementById('ooad-diagram-canvas');
       const titleEl = document.getElementById('uml-zoom-title');
       const bodyEl = document.getElementById('uml-zoom-body');
       if (!canvas || !titleEl || !bodyEl) return;
       SoundFX.click();
+      const innerSrc = canvas.querySelector('.ooad-diagram-stage-inner');
       titleEl.textContent = title;
-      bodyEl.innerHTML = canvas.innerHTML;
+      bodyEl.innerHTML = `<div class="ooad-diagram-stage-inner">${innerSrc ? innerSrc.innerHTML : canvas.innerHTML}</div>`;
       openOverlayModal('uml-zoom-modal');
+      bindModalPanZoom();
     }
     window.openUmlZoomModal = openUmlZoomModal;
+
+    function openImageZoomModal(imgSrc, title) {
+      const titleEl = document.getElementById('uml-zoom-title');
+      const bodyEl = document.getElementById('uml-zoom-body');
+      if (!imgSrc || !titleEl || !bodyEl) return;
+      SoundFX.click();
+      titleEl.textContent = title || 'Phóng to hình ảnh câu hỏi';
+      bodyEl.innerHTML = `<div class="ooad-diagram-stage-inner"><img src="${escapeHtml(imgSrc)}" alt="Ảnh phóng to" draggable="false" style="max-width:86vw;max-height:78vh;object-fit:contain;border-radius:8px;background:#fff;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,0.16);display:block;" /></div>`;
+      openOverlayModal('uml-zoom-modal');
+      bindModalPanZoom();
+    }
+    window.openImageZoomModal = openImageZoomModal;
+    window.openLightbox = openImageZoomModal;
+    window.closeLightbox = () => closeOverlayModal('uml-zoom-modal');
 
     function selectOoadExercise(exId) {
       SoundFX.click();
@@ -30925,6 +31208,7 @@
       if (tabs.length && !tabs.some(t => t.key === activeOoadTab)) {
         activeOoadTab = tabs[0].key;
       }
+      saveNavState();
       renderOoadExerciseHub();
     }
     window.selectOoadExercise = selectOoadExercise;
@@ -30932,6 +31216,7 @@
     function selectOoadTab(tabKey) {
       SoundFX.click();
       activeOoadTab = tabKey;
+      saveNavState();
       renderOoadExerciseHub();
     }
     window.selectOoadTab = selectOoadTab;
@@ -30947,6 +31232,7 @@
     function selectUml25Tab(tabKey) {
       SoundFX.click();
       activeUml25Tab = tabKey;
+      saveNavState();
       renderUml25CheatSheet();
     }
     window.selectUml25Tab = selectUml25Tab;
@@ -31129,6 +31415,7 @@
     function selectOoadWorkspace(wsKey) {
       SoundFX.click();
       activeOoadWorkspace = wsKey;
+      saveNavState();
       renderGuideView('pttkhdt');
     }
     window.selectOoadWorkspace = selectOoadWorkspace;
@@ -31136,6 +31423,7 @@
     function selectOoadTheoryGroup(grpKey) {
       SoundFX.click();
       activeOoadTheoryGroup = grpKey;
+      saveNavState();
       renderOoadTheoryWorkspace();
     }
     window.selectOoadTheoryGroup = selectOoadTheoryGroup;
@@ -31155,6 +31443,7 @@
     function setOoadPromptMode(mode) {
       SoundFX.click();
       ooadPromptMode = mode;
+      saveNavState();
       renderOoadExerciseHub();
     }
     window.setOoadPromptMode = setOoadPromptMode;
@@ -31339,7 +31628,13 @@ ${escapeHtml(noteText)}</div>` : '';
             <div class="ooad-diagram-stage">
               <div class="ooad-diagram-toolbar">
                 <span>${escapeHtml(stageTitle)}</span>
-                <button type="button" class="ooad-zoom-btn" onclick="openUmlZoomModal('${escapeHtml(stageTitle).replace(/'/g, "\'")}')">Phóng to 🔍</button>
+                <div class="zoom-controls-group">
+                  <span class="zoom-hint-chip">Cuộn chuột để zoom · Kéo để di chuyển</span>
+                  <button type="button" class="zoom-pill-btn" id="btn-inline-zoom-out" title="Thu nhỏ">−</button>
+                  <button type="button" class="zoom-pill-btn zoom-readout-btn" id="btn-inline-zoom-reset" title="Đặt lại 100%">100%</button>
+                  <button type="button" class="zoom-pill-btn" id="btn-inline-zoom-in" title="Phóng to">+</button>
+                  <button type="button" class="ooad-zoom-btn" onclick="openUmlZoomModal('${escapeHtml(stageTitle).replace(/'/g, "\'")}')">Toàn màn hình 🔍</button>
+                </div>
               </div>
               <div class="ooad-diagram-canvas" id="ooad-diagram-canvas"></div>
             </div>
@@ -31358,15 +31653,32 @@ ${escapeHtml(noteText)}</div>` : '';
 
       const canvasEl = document.getElementById('ooad-diagram-canvas');
       if (!canvasEl) return;
+      if (inlineDiagramPanZoom) { inlineDiagramPanZoom.destroy(); inlineDiagramPanZoom = null; }
+      const initInlineZoom = () => {
+        const inner = canvasEl.querySelector('.ooad-diagram-stage-inner');
+        const readout = document.getElementById('btn-inline-zoom-reset');
+        if (!inner) return;
+        inlineDiagramPanZoom = createPanZoomController(canvasEl, inner, readout, { minScale: 0.45, maxScale: 4 });
+        const bOut = document.getElementById('btn-inline-zoom-out');
+        const bIn = document.getElementById('btn-inline-zoom-in');
+        if (bOut) bOut.onclick = () => inlineDiagramPanZoom && inlineDiagramPanZoom.zoomOut();
+        if (readout) readout.onclick = () => inlineDiagramPanZoom && inlineDiagramPanZoom.reset();
+        if (bIn) bIn.onclick = () => inlineDiagramPanZoom && inlineDiagramPanZoom.zoomIn();
+      };
       if (currentTab.key === 'useCase' && item.useCase) {
-        canvasEl.innerHTML = renderUseCaseSvg(item.useCase);
+        canvasEl.innerHTML = `<div class="ooad-diagram-stage-inner">${renderUseCaseSvg(item.useCase)}</div>`;
+        initInlineZoom();
       } else if (currentTab.key === 'activityDiagram' && item.activityDiagram && typeof item.activityDiagram === 'object') {
-        canvasEl.innerHTML = renderActivitySvg(item.activityDiagram);
+        canvasEl.innerHTML = `<div class="ooad-diagram-stage-inner">${renderActivitySvg(item.activityDiagram)}</div>`;
+        initInlineZoom();
       } else {
         const mmdCode = item[currentTab.key];
         if (mmdCode) {
-          canvasEl.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);">Đang dựng biểu đồ UML...</div>';
-          renderMermaidInto(canvasEl, `${item.id}_${currentTab.key}`, mmdCode);
+          canvasEl.innerHTML = '<div class="ooad-diagram-stage-inner"><div style="font-size:12.5px;color:var(--text-muted);">Đang dựng biểu đồ UML...</div></div>';
+          const innerTarget = canvasEl.querySelector('.ooad-diagram-stage-inner');
+          Promise.resolve(renderMermaidInto(innerTarget, `${item.id}_${currentTab.key}`, mmdCode)).then(() => {
+            initInlineZoom();
+          });
         }
       }
     }
@@ -31402,8 +31714,36 @@ ${escapeHtml(noteText)}</div>` : '';
     }
     window.copyLocalPath = copyLocalPath;
 
-    function switchView(viewName) {
+    const NAV_STATE_KEY = 'vit_app_nav_state_v1';
+
+    function saveNavState() {
+      try {
+        localStorage.setItem(NAV_STATE_KEY, JSON.stringify({
+          currentView,
+          currentSubjectId,
+          activeGuideExamId,
+          activeOoadWorkspace,
+          activeOoadExId,
+          activeOoadTab,
+          activeUml25Tab,
+          ooadPromptMode,
+          activeOoadTheoryGroup
+        }));
+      } catch (_) {}
+    }
+
+    function loadNavState() {
+      try {
+        const raw = localStorage.getItem(NAV_STATE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function switchView(viewName, skipSave = false) {
       currentView = viewName;
+      if (!skipSave) saveNavState();
       const calEl = document.getElementById('calendar-home-view');
       const guideEl = document.getElementById('guide-study-view');
       const qHead = document.getElementById('quiz-header-bar');
@@ -31439,7 +31779,34 @@ ${escapeHtml(noteText)}</div>` : '';
         if (!confirm('Bạn đang trong bài thi thử. Quay về lịch thi sẽ hủy bài thi thử hiện tại. Tiếp tục?')) return;
         exitMockExam();
       }
-      switchView('calendar');
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const zm = document.getElementById('uml-zoom-modal');
+          if (zm && zm.classList.contains('active')) {
+            closeOverlayModal('uml-zoom-modal');
+          }
+        }
+      });
+
+      const savedNav = loadNavState();
+      if (savedNav && typeof savedNav === 'object') {
+        if (savedNav.activeOoadWorkspace) activeOoadWorkspace = savedNav.activeOoadWorkspace;
+        if (savedNav.activeOoadExId) activeOoadExId = savedNav.activeOoadExId;
+        if (savedNav.activeOoadTab) activeOoadTab = savedNav.activeOoadTab;
+        if (savedNav.activeUml25Tab) activeUml25Tab = savedNav.activeUml25Tab;
+        if (savedNav.ooadPromptMode) ooadPromptMode = savedNav.ooadPromptMode;
+        if (savedNav.activeOoadTheoryGroup) activeOoadTheoryGroup = savedNav.activeOoadTheoryGroup;
+
+        if (savedNav.currentView === 'quiz' && savedNav.currentSubjectId && SUBJECT_CONFIGS[savedNav.currentSubjectId]) {
+          openQuizForSubject(savedNav.currentSubjectId, { silent: true });
+          return;
+        }
+        if (savedNav.currentView === 'guide' && savedNav.activeGuideExamId && EXAM_SCHEDULE.some(e => e.id === savedNav.activeGuideExamId)) {
+          openGuideForExam(savedNav.activeGuideExamId, { silent: true });
+          return;
+        }
+      }
+      switchView('calendar', true);
     }
     window.openCalendarHome = openCalendarHome;
 
@@ -31613,7 +31980,7 @@ ${escapeHtml(noteText)}</div>` : '';
     }
     window.openExamDetailModal = openExamDetailModal;
 
-    function openQuizForSubject(subjectId) {
+    function openQuizForSubject(subjectId, opts = {}) {
       const ex = EXAM_SCHEDULE.find(e => e.quizSubjectId === subjectId);
       const pill = document.getElementById('quiz-exam-context-pill');
       const btnGuide = document.getElementById('btn-quiz-open-guide');
@@ -31628,15 +31995,17 @@ ${escapeHtml(noteText)}</div>` : '';
           btnGuide.style.display = 'none';
         }
       }
-      switchView('quiz');
+      switchView('quiz', !!opts.silent);
       if (subjectId !== currentSubjectId) {
         switchSubject(subjectId);
       } else {
+        syncStudyControlsUI();
         renderMapGrid();
         renderCurrentQuestion();
       }
+      if (!opts.silent) saveNavState();
       const nextBtn = document.getElementById('quiz-exam-context-pill');
-      AnimeVFX.tabSlash(document.getElementById('cal-hero-next'), nextBtn);
+      if (!opts.silent) AnimeVFX.tabSlash(document.getElementById('cal-hero-next'), nextBtn);
     }
     window.openQuizForSubject = openQuizForSubject;
 
@@ -31656,10 +32025,11 @@ ${escapeHtml(noteText)}</div>` : '';
     }
     window.toggleGuideMastered = toggleGuideMastered;
 
-    function openGuideForExam(examId) {
-      SoundFX.click();
+    function openGuideForExam(examId, opts = {}) {
+      if (!opts.silent) SoundFX.click();
       activeGuideExamId = examId;
-      switchView('guide');
+      switchView('guide', !!opts.silent);
+      if (!opts.silent) saveNavState();
       renderGuideView(examId);
     }
     window.openGuideForExam = openGuideForExam;
@@ -31861,7 +32231,34 @@ ${escapeHtml(noteText)}</div>` : '';
         btnCalVfx.classList.toggle('is-active', AnimeVFX.getLevel() !== 'off');
       }
 
-      switchView('calendar');
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const zm = document.getElementById('uml-zoom-modal');
+          if (zm && zm.classList.contains('active')) {
+            closeOverlayModal('uml-zoom-modal');
+          }
+        }
+      });
+
+      const savedNav = loadNavState();
+      if (savedNav && typeof savedNav === 'object') {
+        if (savedNav.activeOoadWorkspace) activeOoadWorkspace = savedNav.activeOoadWorkspace;
+        if (savedNav.activeOoadExId) activeOoadExId = savedNav.activeOoadExId;
+        if (savedNav.activeOoadTab) activeOoadTab = savedNav.activeOoadTab;
+        if (savedNav.activeUml25Tab) activeUml25Tab = savedNav.activeUml25Tab;
+        if (savedNav.ooadPromptMode) ooadPromptMode = savedNav.ooadPromptMode;
+        if (savedNav.activeOoadTheoryGroup) activeOoadTheoryGroup = savedNav.activeOoadTheoryGroup;
+
+        if (savedNav.currentView === 'quiz' && savedNav.currentSubjectId && SUBJECT_CONFIGS[savedNav.currentSubjectId]) {
+          openQuizForSubject(savedNav.currentSubjectId, { silent: true });
+          return;
+        }
+        if (savedNav.currentView === 'guide' && savedNav.activeGuideExamId && EXAM_SCHEDULE.some(e => e.id === savedNav.activeGuideExamId)) {
+          openGuideForExam(savedNav.activeGuideExamId, { silent: true });
+          return;
+        }
+      }
+      switchView('calendar', true);
     }
 
     </script>
