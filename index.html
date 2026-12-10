@@ -4503,8 +4503,8 @@
 
     .poke-roam-actor {
       position: relative;
-      width: 92px;
-      height: 92px;
+      width: 176px;
+      height: 176px;
       pointer-events: auto;
       cursor: grab;
       display: flex;
@@ -4515,20 +4515,6 @@
 
     .poke-roam-actor.is-dragging {
       cursor: grabbing;
-    }
-
-    .poke-roam-shadow {
-      position: absolute;
-      bottom: 2px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 44px;
-      height: 11px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.22);
-      filter: blur(1px);
-      pointer-events: none;
-      z-index: 1;
     }
 
     .poke-roam-canvas {
@@ -4632,6 +4618,38 @@
       font-weight: 600;
       color: var(--text);
       line-height: 1.4;
+    }
+
+    .poke-mini-hud:empty {
+      display: none;
+    }
+
+    .poke-modal-status-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+    }
+
+    .poke-modal-status-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .poke-modal-status-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .poke-mini-hud {
@@ -4998,7 +5016,39 @@
     }
 
     @media (max-width: 980px) {
-      .poke-mini-hud {
+      .poke-mini-hud:empty {
+      display: none;
+    }
+
+    .poke-modal-status-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+    }
+
+    .poke-modal-status-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .poke-modal-status-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .poke-mini-hud {
         left: auto;
         right: 10px;
         bottom: 76px;
@@ -33211,6 +33261,56 @@ ${escapeHtml(noteText)}</div></div>` : '';
         animLockUntil = holdMs > 0 ? Date.now() + holdMs : 0;
       };
 
+      const footMetricsCache = new Map();
+      const getFootMetrics = (sheet, anim) => {
+        const key = `${anim.file}|${anim.fw}x${anim.fh}`;
+        if (footMetricsCache.has(key)) return footMetricsCache.get(key);
+        const fallback = {
+          footBottomPad: Math.round(anim.fh * 0.14),
+          footSpanW: Math.round(anim.fw * 0.55)
+        };
+        try {
+          const off = document.createElement('canvas');
+          off.width = anim.fw;
+          off.height = anim.fh;
+          const octx = off.getContext('2d', { willReadFrequently: true });
+          if (!octx) { footMetricsCache.set(key, fallback); return fallback; }
+          octx.drawImage(sheet, 0, 0, anim.fw, anim.fh, 0, 0, anim.fw, anim.fh);
+          const data = octx.getImageData(0, 0, anim.fw, anim.fh).data;
+          let maxY = -1;
+          for (let y = anim.fh - 1; y >= 0; y--) {
+            let rowHasPixel = false;
+            for (let x = 0; x < anim.fw; x++) {
+              if (data[(y * anim.fw + x) * 4 + 3] > 20) {
+                rowHasPixel = true;
+                break;
+              }
+            }
+            if (rowHasPixel) { maxY = y; break; }
+          }
+          if (maxY < 0) { footMetricsCache.set(key, fallback); return fallback; }
+          let minX = anim.fw, maxX = -1;
+          const scanTop = Math.max(0, maxY - 6);
+          for (let y = scanTop; y <= maxY; y++) {
+            for (let x = 0; x < anim.fw; x++) {
+              if (data[(y * anim.fw + x) * 4 + 3] > 20) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+              }
+            }
+          }
+          const metrics = {
+            footBottomPad: Math.max(0, (anim.fh - 1) - maxY),
+            footSpanW: maxX >= minX ? Math.max(8, maxX - minX + 1) : fallback.footSpanW
+          };
+          footMetricsCache.set(key, metrics);
+          return metrics;
+        } catch (_) {
+          footMetricsCache.set(key, fallback);
+          return fallback;
+        }
+      };
+
       const renderRoamer = () => {
         const roamer = document.getElementById('poke-roamer');
         if (!roamer) return;
@@ -33227,19 +33327,19 @@ ${escapeHtml(noteText)}</div></div>` : '';
         if (!existingActor) {
           const portUrl = (st.meta.portraits && st.meta.portraits.Normal) || '';
           roamer.innerHTML = `
-            <div class="poke-roam-actor ${st.isShiny ? 'is-shiny-aura' : ''}" id="poke-roam-actor" title="Nhấn để vuốt ve · Kéo để di chuyển · Nhấp đúp để đổi Pokémon">
+            <div class="poke-roam-actor ${st.isShiny ? 'is-shiny-aura' : ''}" id="poke-roam-actor" title="Nhấn để mở bảng Pokémon · Kéo để di chuyển tới góc khác">
               <div class="poke-speech-bubble" id="poke-speech-bubble">
                 <img src="${portUrl}" alt="" class="poke-speech-portrait" id="poke-speech-portrait" />
                 <div class="poke-speech-text" id="poke-speech-text"></div>
               </div>
-              <div class="poke-roam-shadow"></div>
-              <canvas id="poke-roam-canvas" class="poke-roam-canvas" width="92" height="92"></canvas>
+              <canvas id="poke-roam-canvas" class="poke-roam-canvas" width="176" height="176"></canvas>
             </div>
           `;
           const actor = document.getElementById('poke-roam-actor');
           if (actor) {
             actor.addEventListener('pointerdown', (e) => {
               if (e.button !== 0) return;
+              e.preventDefault();
               isDragging = true;
               dragMoved = false;
               dragStartPtrX = e.clientX;
@@ -33255,36 +33355,38 @@ ${escapeHtml(noteText)}</div></div>` : '';
               if (!isDragging) return;
               const dx = e.clientX - dragStartPtrX;
               const dy = e.clientY - dragStartPtrY;
-              if (Math.hypot(dx, dy) > 6) dragMoved = true;
+              if (Math.hypot(dx, dy) > 5) dragMoved = true;
               if (dragMoved) {
                 const vw = window.innerWidth || 1024;
                 const vh = window.innerHeight || 720;
-                roamX = Math.max(8, Math.min(vw - 100, dragStartRoamX + dx));
-                roamY = Math.max(56, Math.min(vh - 104, dragStartRoamY + dy));
+                roamX = Math.max(0, Math.min(vw - 176, dragStartRoamX + dx));
+                roamY = Math.max(16, Math.min(vh - 176, dragStartRoamY + dy));
                 targetX = roamX;
                 targetY = roamY;
+                roamer.style.left = `${Math.round(roamX)}px`;
+                roamer.style.top = `${Math.round(roamY)}px`;
+                updateBubbleAlignment();
               }
             });
             const endDrag = (e) => {
               if (!isDragging) return;
+              const wasDragged = dragMoved;
               isDragging = false;
+              dragMoved = false;
               actor.classList.remove('is-dragging');
               if (actor.releasePointerCapture) {
                 try { actor.releasePointerCapture(e.pointerId); } catch (_) {}
               }
-              if (!dragMoved) {
-                pet();
+              if (!wasDragged) {
+                openSelectorModal();
               } else {
                 roamState = 'idle';
-                nextRoamDecisionTs = Date.now() + 2600;
+                nextRoamDecisionTs = Date.now() + 4500;
+                playAnim('Hop', 700);
               }
             };
             actor.addEventListener('pointerup', endDrag);
             actor.addEventListener('pointercancel', endDrag);
-            actor.addEventListener('dblclick', (e) => {
-              e.stopPropagation();
-              openSelectorModal();
-            });
           }
         } else {
           existingActor.classList.toggle('is-shiny-aura', !!st.isShiny);
@@ -33296,42 +33398,20 @@ ${escapeHtml(noteText)}</div></div>` : '';
       const renderMiniHud = () => {
         const hud = document.getElementById('poke-mini-hud');
         if (!hud) return;
+        if (!prefs.hidden) {
+          hud.innerHTML = '';
+          return;
+        }
         const st = getCurrentState();
         const portUrl = (st.meta.portraits && st.meta.portraits.Normal) || '';
-        const modeLabel = prefs.mode === 'manual' ? `#${st.dex}` : `Lv.${st.stageIdx + 1}`;
-        const pillText = st.isShiny ? '★' : modeLabel;
-
-        if (prefs.hidden) {
-          hud.innerHTML = `
-            <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="poke-mini-port" onerror="this.style.visibility='hidden'" />
-            <span class="poke-buddy-name">${escapeHtml(st.meta.name)}</span>
-            <button type="button" class="poke-icon-btn" id="btn-poke-toggle-hide" title="Hiện Pokémon đi dạo">👁️</button>
-            <button type="button" class="poke-icon-btn" id="btn-poke-open-sel" title="Kho Pokémon PMDCollab">🐾</button>
-          `;
-        } else {
-          hud.innerHTML = `
-            <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="poke-mini-port" onerror="this.style.visibility='hidden'" />
-            <div class="poke-mini-info">
-              <div class="poke-mini-top">
-                <span class="poke-buddy-name">${escapeHtml(st.meta.name)}</span>
-                <span class="poke-stage-pill ${st.isShiny ? 'is-shiny' : ''}">${pillText}</span>
-              </div>
-              <div class="poke-exp-track" title="${escapeHtml(st.line.subjectName)} · ${st.pct}% EXP">
-                <div class="poke-exp-fill" style="width:${Math.min(100, st.pct)}%"></div>
-              </div>
-            </div>
-            <div class="poke-head-actions">
-              <button type="button" class="poke-icon-btn" id="btn-poke-open-sel" title="Chọn toàn bộ Pokémon PMDCollab">🐾</button>
-              <button type="button" class="poke-icon-btn ${prefs.roamEnabled ? 'is-active' : ''}" id="btn-poke-toggle-roam" title="${prefs.roamEnabled ? 'Đang tự do đi dạo (nhấn để nghỉ)' : 'Đang đứng nghỉ (nhấn để đi dạo)'}">${prefs.roamEnabled ? '🚶' : '⏸'}</button>
-              <button type="button" class="poke-icon-btn" id="btn-poke-toggle-hide" title="Ẩn Pokémon">👁️</button>
-            </div>
-          `;
-        }
-
+        hud.innerHTML = `
+          <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="poke-mini-port" onerror="this.style.visibility='hidden'" />
+          <span class="poke-buddy-name">${escapeHtml(st.meta.name)}</span>
+          <button type="button" class="poke-icon-btn" id="btn-poke-toggle-hide" title="Hiện Pokémon đi dạo">👁️</button>
+          <button type="button" class="poke-icon-btn" id="btn-poke-open-sel" title="Kho Pokémon PMDCollab">🐾</button>
+        `;
         const btnSel = document.getElementById('btn-poke-open-sel');
         if (btnSel) btnSel.addEventListener('click', (e) => { e.stopPropagation(); openSelectorModal(); });
-        const btnRoam = document.getElementById('btn-poke-toggle-roam');
-        if (btnRoam) btnRoam.addEventListener('click', (e) => { e.stopPropagation(); toggleRoam(); });
         const btnHide = document.getElementById('btn-poke-toggle-hide');
         if (btnHide) btnHide.addEventListener('click', (e) => { e.stopPropagation(); toggleHidden(); });
       };
@@ -33353,6 +33433,8 @@ ${escapeHtml(noteText)}</div></div>` : '';
           nextRoamDecisionTs = Date.now() + 300;
         }
         renderMiniHud();
+        const modal = document.getElementById('poke-selector-modal');
+        if (modal && modal.classList.contains('active')) renderSelectorBody();
       };
 
       const toggleHidden = () => {
@@ -33360,6 +33442,8 @@ ${escapeHtml(noteText)}</div></div>` : '';
         savePrefs();
         SoundFX.click();
         renderDock();
+        const modal = document.getElementById('poke-selector-modal');
+        if (modal && modal.classList.contains('active')) renderSelectorBody();
       };
 
       const pet = () => {
@@ -33402,10 +33486,10 @@ ${escapeHtml(noteText)}</div></div>` : '';
       const pickNewWaypoint = () => {
         const vw = window.innerWidth || 1024;
         const vh = window.innerHeight || 720;
-        const minX = 24;
-        const maxX = Math.max(minX + 40, vw - 116);
-        const minY = 68;
-        const maxY = Math.max(minY + 40, vh - 116);
+        const minX = 12;
+        const maxX = Math.max(minX + 40, vw - 188);
+        const minY = 48;
+        const maxY = Math.max(minY + 40, vh - 188);
         targetX = minX + Math.random() * (maxX - minX);
         targetY = minY + Math.random() * (maxY - minY);
       };
@@ -33433,8 +33517,8 @@ ${escapeHtml(noteText)}</div></div>` : '';
         const now = Date.now();
         const vw = window.innerWidth || 1024;
         const vh = window.innerHeight || 720;
-        roamX = Math.max(8, Math.min(vw - 100, roamX));
-        roamY = Math.max(56, Math.min(vh - 104, roamY));
+        roamX = Math.max(0, Math.min(vw - 176, roamX));
+        roamY = Math.max(16, Math.min(vh - 176, roamY));
 
         if (!isDragging && now > animLockUntil) {
           if (now - lastActivityTs > 75000) {
@@ -33512,11 +33596,26 @@ ${escapeHtml(noteText)}</div></div>` : '';
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.imageSmoothingEnabled = false;
         const maxDim = Math.max(anim.fw, anim.fh);
-        const scale = maxDim > 64 ? 1.0 : (maxDim > 44 ? 1.35 : 1.75);
+        const rawScale = maxDim > 64 ? 2.0 : (maxDim > 44 ? 2.6 : 3.4);
+        const scale = Math.min(rawScale, (canvas.width - 12) / anim.fw, (canvas.height - 16) / anim.fh);
         const dw = Math.round(anim.fw * scale);
         const dh = Math.round(anim.fh * scale);
+        const fm = getFootMetrics(sheet, anim);
+        const groundY = canvas.height - 14;
+        const footPadPx = Math.round(fm.footBottomPad * scale);
+        const dragLift = (isDragging && dragMoved) ? 12 : 0;
         const dx = Math.round(canvas.width / 2 - dw / 2);
-        const dy = Math.round(canvas.height - dh - 4);
+        const dy = Math.round(groundY - dh + footPadPx - dragLift);
+
+        const shadowRx = Math.max(18, Math.round(fm.footSpanW * scale * 0.52 * (dragLift ? 0.8 : 1)));
+        const shadowRy = Math.max(6, Math.round(shadowRx * 0.28));
+        ctx.save();
+        ctx.fillStyle = dragLift ? 'rgba(15, 23, 42, 0.16)' : 'rgba(15, 23, 42, 0.26)';
+        ctx.beginPath();
+        ctx.ellipse(canvas.width / 2, groundY, shadowRx, shadowRy, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
         ctx.drawImage(sheet, col * anim.fw, row * anim.fh, anim.fw, anim.fh, dx, dy, dw, dh);
       };
 
@@ -33571,8 +33670,34 @@ ${escapeHtml(noteText)}</div></div>` : '';
       const renderSelectorBody = () => {
         const body = document.getElementById('poke-selector-body');
         if (!body) return;
+        const st = getCurrentState();
+        const portUrl = (st.meta.portraits && st.meta.portraits.Normal) || '';
+        const modeLabel = prefs.mode === 'manual' ? `#${st.dex}` : `Cấp ${st.stageIdx + 1}`;
+        const pillText = st.isShiny ? '★ Shiny' : modeLabel;
+
+        const statusCard = `
+          <div class="poke-modal-status-card" id="poke-modal-status-card">
+            <div class="poke-modal-status-left">
+              <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="pmd-portrait-frame" style="width:50px;height:50px;" onerror="this.style.visibility='hidden'" />
+              <div style="flex:1;min-width:120px;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:14px;">${escapeHtml(st.meta.name)}</strong>
+                  <span class="poke-stage-pill ${st.isShiny ? 'is-shiny' : ''}">${pillText}</span>
+                </div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin:3px 0 4px;">${escapeHtml(st.line.subjectName)} · ${st.pct}% EXP</div>
+                <div class="poke-exp-track" style="height:6px;"><div class="poke-exp-fill" style="width:${Math.min(100, st.pct)}%"></div></div>
+              </div>
+            </div>
+            <div class="poke-modal-status-actions">
+              <button type="button" class="ooad-prompt-toggle" onclick="PokeBuddy.pet()">❤️ Vuốt ve (${prefs.petCount || 0})</button>
+              <button type="button" class="ooad-prompt-toggle ${prefs.roamEnabled ? 'is-active' : ''}" onclick="PokeBuddy.toggleRoam()">${prefs.roamEnabled ? '🚶 Đang đi dạo' : '⏸ Đang nghỉ'}</button>
+              <button type="button" class="ooad-prompt-toggle ${prefs.hidden ? 'is-active' : ''}" onclick="PokeBuddy.toggleHidden()">${prefs.hidden ? '👁️ Hiện pet' : '👁️ Ẩn pet'}</button>
+            </div>
+          </div>
+        `;
 
         const topBar = `
+          ${statusCard}
           <div class="poke-modal-tabs">
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="ooad-prompt-toggle ${modalTab === 'pokedex' ? 'is-active' : ''}" onclick="PokeBuddy.setModalTab('pokedex')">Kho PMDCollab (${pmdCatalog.length || '960+'})</button>
@@ -33789,6 +33914,8 @@ ${escapeHtml(noteText)}</div></div>` : '';
       return {
         init,
         refresh,
+        pet,
+        openSelectorModal,
         onCorrect,
         onWrong,
         onMastered,
