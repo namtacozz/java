@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
 
   <style>
     /* ==========================================================================
@@ -3654,6 +3655,237 @@
       color: #FFFFFF;
     }
 
+    /* OOAD Visual UML Exercises Studio */
+    .ooad-ex-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ooad-ex-pill {
+      padding: 7px 13px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ooad-ex-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .ooad-ex-pill.is-mastered {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .ooad-ex-pill.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .ooad-ex-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      padding: 16px;
+    }
+
+    .ooad-ex-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .ooad-ex-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .ooad-ex-prompt {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-card);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .ooad-diag-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .ooad-diag-tab {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ooad-diag-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .ooad-diag-tab.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .ooad-diagram-stage {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .ooad-diagram-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ooad-zoom-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ooad-zoom-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .ooad-diagram-canvas {
+      padding: 14px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 220px;
+    }
+
+    .ooad-diagram-canvas svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ooad-spec-box {
+      margin-top: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      padding: 14px;
+    }
+
+    .ooad-spec-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 8px;
+    }
+
+    .ooad-spec-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px 14px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .ooad-spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+
+    .ooad-spec-table th,
+    .ooad-spec-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    .ooad-spec-table th {
+      background: var(--bg-main);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .ooad-notes-box {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+      background: var(--bg-card);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .explanation-modal-card.uml-zoom-card {
+      max-width: min(1160px, 96vw);
+      width: 96vw;
+      max-height: 92vh;
+    }
+
+    #uml-zoom-body {
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 18px;
+    }
+
+    #uml-zoom-body svg {
+      max-width: none;
+      min-width: min(760px, 100%);
+      height: auto;
+    }
+
     @media (max-width: 768px) {
       .guide-shell {
         padding: 14px 12px 40px;
@@ -4137,6 +4369,24 @@
         </button>
       </div>
       <div class="explanation-modal-body" id="exam-detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- UML Diagram Fullscreen Zoom Modal -->
+  <div id="uml-zoom-modal" class="explanation-modal-overlay" role="dialog" aria-modal="true" aria-label="Phóng to biểu đồ UML">
+    <div class="explanation-modal-card uml-zoom-card">
+      <div class="explanation-modal-header">
+        <div class="explanation-modal-title-box">
+          <span id="uml-zoom-title">Biểu đồ UML</span>
+        </div>
+        <button type="button" class="explanation-modal-close" id="btn-close-uml-zoom" aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="explanation-modal-body" id="uml-zoom-body"></div>
     </div>
   </div>
 
@@ -21044,51 +21294,6 @@
         "id": "oo12",
         "q": "Quy tắc ánh xạ từ Class Diagram và Interaction Diagram sang mã nguồn OOP (ví dụ Java)?",
         "a": "1. Từ Class Diagram → Khai báo lớp & thuộc tính:\n- Mỗi lớp thành class/interface tương ứng.\n- Mỗi Association có hướng từ A → B tạo ra thuộc tính tham chiếu trong A: nếu bội số 1 tạo biến đơn (private AirPlane airPlane;); nếu bội số * hoặc 1..* tạo tập hợp (private List<OneOrder> orders;).\n- Nếu không ghi tên vai trò (role name) trên association, tên thuộc tính lấy theo tên lớp đích.\n2. Từ Interaction Diagram (Sequence/Collaboration) → Thân hàm:\n- Các thông điệp gửi đi theo thứ tự từ trên xuống (hoặc theo số 1, 2, 3...) trở thành các câu lệnh gọi phương thức trong thân hàm của lớp gửi (VD: vòng lặp *[for each] trong Sequence Diagram trở thành vòng lặp for trong hàm getTotal())."
-      },
-      {
-        "id": "ex1",
-        "q": "[Bài tập 1] Doctor's Office Appointment System — Phân tích & Mô hình hóa UML đầy đủ",
-        "a": "1. Use Case Diagram:\n- Actors: Patient, Receptionist.\n- Use Cases: Schedule New Appointment, Change Appointment, Complete Patient Info Form, Mail Reminder Postcard.\n- Quan hệ: 'Schedule New Appointment' <<extend>> 'Create Incomplete Patient Entry' (khi là bệnh nhân mới chưa có hồ sơ); 'Complete Patient Info Form' được thực hiện khi bệnh nhân mới đến khám.\n- Đặc tả mẫu (Schedule New Appointment): Actor = Patient, Receptionist; Pre = bệnh nhân gọi đặt hẹn; Main = (1) Receptionist kiểm tra lịch trống trong Appointment File → (2) Chọn giờ phù hợp và lưu lịch hẹn → (3) Nếu là bệnh nhân mới, tạo bản ghi tạm (Incomplete) trong Patient File; Post = lịch hẹn được lưu, thông tin đầy đủ sẽ bổ sung khi bệnh nhân đến khám.\n\n2. Class Diagram (lớp, thuộc tính, bội số):\n- Patient(patientId, name, address, phone, medicalHistory, isComplete)\n- Appointment(appointmentId, dateTime, status, reminderSent)\n- Receptionist(staffId, name)\n- Bội số: Patient 1 — 0..* Appointment; Receptionist 1 — 0..* Appointment.\n\n3. Activity Diagram:\n- Gọi điện đặt/đổi hẹn → Kiểm tra Appointment File → [Trùng giờ] Chọn giờ khác → [Trống] Lưu Appointment → Decision [Bệnh nhân mới?] → (Có) Tạo hồ sơ tạm trong Patient File / (Không) Kết thúc; Nhánh định kỳ trước 2 tuần: Gửi bưu thiếp nhắc hẹn.\n\n4. State Diagram (lớp Appointment):\n- Requested → Scheduled (saveAppointment) → Reminded (after 2 weeks before date) → CheckedIn (patientArrived) → Completed; từ Scheduled có thể chuyển sang Rescheduled (changeTime) hoặc Cancelled.\n\n5. Sequence Diagram (Use Case Schedule New Appointment):\n- :Patient → :Receptionist : requestAppointment(date)\n- :Receptionist → :AppointmentFile : checkAvailability(date) → return slot\n- :Receptionist → :Appointment : create(patient, slot)\n- opt [newPatient]: :Receptionist → :PatientFile : createIncompleteEntry(basicInfo)"
-      },
-      {
-        "id": "ex2",
-        "q": "[Bài tập 2] Online University Registration System — Phân tích & Mô hình hóa UML đầy đủ",
-        "a": "1. Use Case Diagram:\n- Actors: Student, Department Staff, Financial Office System (External System — chỉ đọc).\n- Use Cases (Student): View Available Courses, Add Course to Schedule, Drop Course, View Enrolled Courses.\n- Use Cases (Staff): View Dept Courses, Add/Remove Course, Update Course Info (maxStudents), Print Course/Student Reports.\n- Quan hệ: 'Add Course to Schedule' <<include>> 'Verify Tuition Fees' (giao tiếp Financial Office) và 'Check Course Limit & Capacity'.\n- Đặc tả mẫu (Add Course to Schedule): Pre = Student đã đăng nhập; Main = (1) Chọn môn mở → (2) Hệ thống hỏi Financial Office kiểm tra nợ học phí → (3) Kiểm tra tổng số môn đăng ký chưa vượt ngưỡng và lớp còn chỗ → (4) Thêm môn vào thời khóa biểu sinh viên; Exception = Còn nợ học phí hoặc quá số môn tối đa → Từ chối đăng ký.\n\n2. Class Diagram:\n- Department(deptId, name) 1 ◇— 1..* Course(courseId, title, maxStudents, currentEnrolled)\n- DepartmentStaff(staffId, name) thuộc 1 Department\n- Student(studentId, name, maxAllowedCourses) 0..* — 0..* Course (qua Association Class Enrollment(enrollDate, status))\n- FinancialAccount(studentId, unpaidBalance) — truy vấn read-only từ Financial Office.\n\n3. Activity Diagram (Đăng ký môn):\n- Đăng nhập → Chọn môn → Kiểm tra nợ học phí [Nợ > 0] → Báo lỗi & Dừng | [Không nợ] → Kiểm tra [Số môn < Max & Sĩ số < maxStudents] → Lưu Enrollment → Cập nhật lịch học.\n\n4. State Diagram (lớp Course / Offering):\n- Created → OpenForRegistration → [enrolled == maxStudents] Full → [dropCourse] OpenForRegistration → Closed (hết hạn đăng ký) / Cancelled.\n\n5. Sequence Diagram (Add Course):\n- :Student → :RegistrationController : addCourse(studentId, courseId)\n- :RegistrationController → :FinancialOfficeProxy : hasUnpaidFees(studentId) → return false\n- :RegistrationController → :Student : canEnrollMore() → return true\n- :RegistrationController → :Course : hasSeat() → return true\n- :RegistrationController → :Enrollment : create(student, course)"
-      },
-      {
-        "id": "ex3",
-        "q": "[Bài tập 3] A Real Estate Inc. (AREI) — Phân tích & Mô hình hóa UML đầy đủ",
-        "a": "1. Use Case Diagram:\n- Actors: Seller, Buyer (tổng quát hóa thành SpecificHouseBuyer và AdvisoryBuyer), Real Estate Agent, Citywide MLS (External System).\n- Use Cases: Sign Listing Contract & Record House Info (Seller/Agent), Publish Subset to MLS (<<include>>), Print Specific House Info (SpecificHouseBuyer/Agent), Submit Buyer Info Form (AdvisoryBuyer), Search Houses on AREI & MLS & Print Results (Agent).\n- Đặc tả mẫu (Search Houses for Advisory Buyer): Actor = AdvisoryBuyer, Agent; Main = (1) Buyer điền Buyer Info Form lưu vào Buyer DB → (2) Agent nhập tiêu chí tìm kiếm trên AREI DB và Citywide MLS → (3) Hệ thống tổng hợp và in danh sách nhà phù hợp để Agent dẫn đi xem.\n\n2. Class Diagram:\n- Seller(sellerId, name, phone) 1 — 1..* Contract(contractId, signedDate, commissionRate) 1 — 1 House(houseId, address, price, specs, publicSubset)\n- Buyer(buyerId, name, phone, preferences) 0..* — 0..* House (lượt quan tâm/tìm kiếm)\n- RealEstateAgent(agentId, name) 1 — 0..* Buyer; RealEstateAgent 1 — 0..* Contract\n- MLSListingGateway (giao tiếp gửi publicSubset và truy vấn Citywide MLS).\n\n3. Activity Diagram (Quy trình người mua nhờ tư vấn):\n- Buyer điền Buyer Info Form → Lưu Buyer DB → Agent thực hiện tìm kiếm song song (Fork): [Tìm AREI DB] & [Tìm Citywide MLS] → Join kết quả → In danh sách nhà gợi ý → Agent dẫn đi xem nhà (ngoài phạm vi hệ thống).\n\n4. State Diagram (lớp House):\n- Submitted → ContractSigned → ListedOnAREI → SyncedToMLS → UnderShowing → Sold / Withdrawn.\n\n5. Sequence Diagram (Search & Print Houses):\n- :Agent → :SearchController : searchForBuyer(buyerId)\n- :SearchController → :BuyerDB : getPreferences(buyerId) → return criteria\n- :SearchController → :HouseDB : findMatching(criteria) → return listA\n- :SearchController → :MLSGateway : queryMLS(criteria) → return listB\n- :SearchController → :ReportPrinter : printMatchedHouses(listA + listB)"
-      },
-      {
-        "id": "ex4",
-        "q": "[Bài tập 4] A Video Store (AVS) — Phân tích & Mô hình hóa UML đầy đủ",
-        "a": "1. Use Case Diagram:\n- Actors: Customer, Cashier/Staff, Store Manager.\n- Use Cases: Catalog Video, Rent Video (3 days), Return Video, Pay Overdue/Damage Fee, Print Daily Overdue Report (Manager), Call Overdue Customer (>=2 days), Remove Damaged Video.\n- Quan hệ: 'Rent Video' <<include>> 'Verify Customer Card' và 'Check Overdue Videos & Unpaid Fees'; 'Return Video' <<extend>> 'Pay Overdue Fee' (nếu trễ) và 'Handle Damaged Video' (nếu băng hỏng).\n- Đặc tả mẫu (Rent Video): Pre = Customer có AVS Card hợp lệ; Main = (1) Kiểm tra thẻ → (2) Kiểm tra không còn băng quá hạn và không nợ phí quá hạn → (3) Tạo phiếu thuê hạn trả +3 ngày; Exception = Có băng quá hạn (yêu cầu trả + nộp phí trước) hoặc chưa nộp phí cũ (yêu cầu nộp phí trước).\n\n2. Class Diagram:\n- Video(videoId, title, category, status, isDamaged) 1 — 0..* RentalItem\n- Customer(cardId, name, phone, cardValid, unpaidFee) 1 — 0..* Rental(rentalId, rentDate, dueDate=rentDate+3, returnDate, overdueFee)\n- Rental 1 ♦— 1..* RentalItem\n- StoreManager(managerId, name) — sinh DailyOverdueReport.\n\n3. Activity Diagram (Thuê băng):\n- Quét thẻ AVS → [Thẻ không hợp lệ] Từ chối | [Hợp lệ] Kiểm tra băng quá hạn? → [Có] Yêu cầu trả băng & tính phí → Kiểm tra nợ phí chưa trả? → [Còn nợ] Thu phí phạt → Cho phép quét băng & tạo Rental (+3 ngày).\n\n4. State Diagram (lớp Video):\n- Cataloged → Available → Rented (dueDate = +3d) → [quá hạn] Overdue → [trả nguyên vẹn] Available | [trả hỏng] Damaged → RemovedFromDB.\n\n5. Sequence Diagram (Rent Video):\n- :Customer → :RentalController : rentVideos(cardId, videoIds)\n- :RentalController → :Customer : isCardValid() & getUnpaidFee() & hasOverdueItems()\n- alt [hợp lệ & không nợ]: :RentalController → :Rental : create(customer, videoIds, dueDate=+3)\n- else: :RentalController → :UI : requireReturnAndPayFee()"
-      },
-      {
-        "id": "ex5",
-        "q": "[Bài tập 5] Gym Membership System — Phân tích & Mô hình hóa UML đầy đủ",
-        "a": "1. Use Case Diagram:\n- Actors: Member, Staff, Gym Manager.\n- Use Cases: Join Gym / Create Membership (2m–1y, áp dụng Promotion), Check-in Gym Visit, Send Renewal Reminder (1 month before expiry), Override Renewal Price (Manager), Generate Heavy Users Report, Generate Inactive Members Report (>1 month no visit).\n- Quan hệ: 'Join Gym' <<extend>> 'Apply Promotional Discount' (VD: Valentine 2-for-1); 'Send Renewal Reminder' <<extend>> 'Apply Manager Price Override'.\n- Đặc tả mẫu (Process Renewal): Main = (1) Hệ thống lọc các gói còn 1 tháng hết hạn → (2) Kiểm tra lịch sử giá gốc đã đóng và các lượt tập → (3) Manager quyết định giữ giá ưu đãi hoặc giảm giá cho Heavy User → (4) Gửi thư nhắc gia hạn.\n\n2. Class Diagram:\n- Member(memberId, name, address, phone, joinDate) 1 — 1..* Membership(memId, startDate, durationMonths, originalPricePaid, renewalPriceOverride, expiryDate)\n- Promotion(promoId, name, discountRule) 0..* — 0..* Membership\n- GymVisit(visitId, checkInTime) * — 1 Member\n- GymManager — tạo HeavyUserReport & InactiveMemberReport.\n\n3. Activity Diagram (Theo dõi & Báo cáo gia hạn):\n- Định kỳ kiểm tra tất cả Member: (a) [Còn 1 tháng hết hạn] Lấy originalPricePaid → Manager duyệt/ghi đè giá → Gửi thư nhắc gia hạn; (b) [Số lần CheckIn cao] Đưa vào Heavy Users Report → Gợi ý gia hạn sớm giá ưu đãi; (c) [Không CheckIn > 1 tháng] Đưa vào Inactive Report → Manager gọi điện chăm sóc.\n\n4. State Diagram (lớp Membership):\n- Active → ExpiringSoon (1 month before expiry) → RenewalNotified → Renewed (Active chu kỳ mới) hoặc Expired (hết hạn không gia hạn).\n\n5. Sequence Diagram (Generate Heavy/Inactive Reports):\n- :Manager → :ReportController : generateEngagementReports()\n- :ReportController → :MemberRepo : findHeavyUsers(threshold) → loop getVisitCount()\n- :ReportController → :MemberRepo : findInactiveMembers(days > 30)\n- :ReportController → :ManagerUI : displayReports(heavyList, inactiveList)"
-      },
-      {
-        "id": "ex6",
-        "q": "[Bài tập 6] Picnics R Us (PRU) — Phân tích & Mô hình hóa UML đầy đủ",
-        "a": "1. Use Case Diagram:\n- Actors: Customer, Receptionist, Owner.\n- Use Cases: Browse Standard Menus (10 menus), Book Picnic & Sign Contract, Request Custom Item Quote (<<extend>>), Pay Deposit (Card), Collect Remaining Balance on Delivery, Order Weekly Supplies (Owner), Track Marketing Source & Unsigned Contracts.\n- Đặc tả mẫu (Book Picnic with Custom Quote): Main = (1) Receptionist nhận thông tin khách, ngày giờ, địa điểm, menu chuẩn → (2) Nếu có yêu cầu đặc biệt, chuyển Owner định giá → Receptionist báo lại Customer (lặp nếu khách sửa đổi đến khi đồng ý) → (3) Fax hợp đồng → (4) Khách ký gửi lại + đóng cọc → Hợp đồng chính thức Booked.\n\n2. Class Diagram:\n- Customer(custId, name, address, phone, referralSource, isRepeat) 1 — 1..* PicnicContract(contractId, place, date, time, totalPrice, depositPaid, balanceDue, isSigned, status)\n- StandardMenu(menuId, name, basePrice) 1 — 0..* PicnicContract\n- CustomRequest(reqId, description, estimatedCost) * —♦ 1 PicnicContract\n- SupplyOrder(orderId, weekDate, itemsList) — do Owner lập từ các PicnicContract đã Booked cuối tuần.\n\n3. Activity Diagram (Đặt tiệc dã ngoại):\n- Khách gọi hỏi menu → Chọn menu chuẩn → Decision [Có món đặc biệt?] → (Có) Gửi Owner báo giá → Báo lại khách → Loop [Khách yêu cầu sửa] → Lập & Fax hợp đồng → Chờ ký + Đóng cọc → [Chưa ký] Lưu vết Unsigned Contract (Marketing) | [Đã ký + Cọc] Đánh dấu Booked → Thu phần còn lại khi giao.\n\n4. State Diagram (lớp PicnicContract):\n- Draft → PendingCustomQuote (nếu có món riêng) → ContractSent (đã fax, chờ ký) → [Không ký] UnclosedLead | [Đã ký + Cọc] OfficiallyBooked → DeliveredAndPaid.\n\n5. Sequence Diagram (Custom Quote & Booking):\n- :Customer → :Receptionist : requestPicnic(info, customItems)\n- :Receptionist → :Owner : estimateCustomCost(customItems) → return cost\n- :Receptionist → :Customer : quotePriceAndFaxContract(totalPrice)\n- :Customer → :Receptionist : returnSignedContractAndDeposit(cardInfo)\n- :Receptionist → :PicnicContract : confirmBooking()"
-      },
-      {
-        "id": "ex7",
-        "q": "[Bài tập 7] Of-the-Month Club (OTMC) — Phân tích & Mô hình hóa UML đầy đủ",
-        "a": "1. Use Case Diagram:\n- Actors: Customer, Telephone Operator, Billing/Shipping System.\n- Use Cases: Join OTMC / Subscribe Membership (1-year, sắp mở rộng 3m/6m), Select Game Preferences (<<extend>> khi chọn Computer Games), Manage Product Catalog (mở rộng loại Club mới), Process Monthly Shipment.\n- Đặc tả mẫu (Subscribe Membership): Actor = Customer, Telephone Operator; Main = (1) Operator nhập tên, địa chỉ gửi thư, SĐT, email, thẻ tín dụng, ngày bắt đầu → (2) Chọn một hoặc nhiều Club (coffee, wine, beer, cigars, flowers, computer games...) và số lượng gói (single/double/triple) + kỳ hạn (3/6/12 tháng) → (3) Nếu là Computer Games, chọn thêm gameType (action, arcade, sci-fi, educational...) và ageLevel → (4) Lưu Subscription.\n\n2. Class Diagram (Thiết kế mở rộng):\n- Customer(custId, name, mailAddress, phone, email, creditCardInfo) 1 — 1..* Subscription(subId, startDate, durationMonths, quantityMultiplier)\n- Subscription * — 1 ClubProduct(productId, name, baseMonthlyFee, description)\n- ComputerGameClub kế thừa ClubProduct, bổ sung thuộc tính (gameType, ageLevel) — giúp mở rộng thêm VideoGames, Movies, Toys, Cheese, Fruit dễ dàng theo OCP.\n- MonthlyShipment(shipId, shipDate, quantity) * — 1 Subscription.\n\n3. Activity Diagram (Đăng ký thành viên):\n- Nhập thông tin Customer & Credit Card → Chọn kỳ hạn (3/6/12 tháng) → Chọn ClubProduct & hệ số nhân (1x/2x/3x) → [Nếu là ComputerGameClub] Chọn gameType & ageLevel → Tính tổng phí → Xác nhận Subscription → Lên lịch giao hàng hàng tháng.\n\n4. State Diagram (lớp Subscription):\n- PendingPayment → Active (giao hàng mỗi tháng) → ExpiringSoon → Renewed / Expired / Cancelled.\n\n5. Sequence Diagram (Subscribe Computer Game Club):\n- :Operator → :SubscriptionController : createSubscription(custData, productId, qty=2, duration=6)\n- :SubscriptionController → :Customer : saveOrUpdate(custData)\n- opt [product is ComputerGameClub]: :SubscriptionController → :GamePreference : setOptions(gameType, ageLevel)\n- :SubscriptionController → :Subscription : create(customer, product, qty, duration)"
-      },
-      {
-        "id": "ex8",
-        "q": "[Bài tập 8] Holiday Travel Vehicles — Phân tích & Mô hình hóa UML (Chú ý 5 ràng buộc bội số)",
-        "a": "1. Use Case Diagram:\n- Actors: Customer, Salesperson, Inventory Clerk.\n- Use Cases: Record New Vehicle Arrival, Negotiate & Create Sales Invoice, Add Dealer-Installed Options (<<extend>>), Record Trade-in Vehicle (<<extend>>), Sign Sales Invoice.\n- Đặc tả mẫu (Create Sales Invoice): Pre = Xe mới đã có trong kho; Main = (1) Salesperson thương lượng giá và lập Sales Invoice → (2) Nếu khách mới, cấp Customer ID lần đầu → (3) Ghi thông tin xe mới, các Dealer-Installed Options (nếu có), xe Trade-in + khoản trừ (nếu có) → (4) Tính giá cuối + thuế + phí biển số → (5) Khách ký xác nhận trên hóa đơn.\n\n2. Class Diagram (CÁC BỘI SỐ BẮT BUỘC CHÍNH XÁC):\n- Customer(customerId, name, address, phone) [1] ————— [1..*] SalesInvoice (chỉ thành Customer khi mua xe đầu tiên, có thể mua nhiều xe).\n- Salesperson(empId, name) [1] ————— [0..*] SalesInvoice (nhân viên mới có thể chưa bán xe nào = 0).\n- NewVehicle(serialNo, name, model, year, manufacturer, baseCost) [1] ————— [0..1] SalesInvoice (xe chưa bán = 0 hóa đơn; đã bán = đúng 1 hóa đơn).\n- SalesInvoice [0..*] ————— [0..*] DealerOption(optionCode, description, price) (một hóa đơn chọn 0..* option; một option nằm trên 0..* hóa đơn).\n- SalesInvoice [0..*] ————— [0..1] TradeInVehicle(serialNo, make, model, year) (mỗi giao dịch đổi tối đa 1 xe cũ; cùng xe cũ đó có thể bán cho người khác rồi lại được trade-in lần sau nên phía SalesInvoice là 0..*).\n\n3. Activity Diagram (Quy trình bán xe):\n- Xe mới nhập kho (tạo NewVehicle record) → Khách & Salesperson thương lượng → Thỏa thuận thành công → [Khách mua lần đầu?] Cấp Customer ID → Lập SalesInvoice → [Thêm Option?] Chọn DealerOption → [Đổi xe cũ?] Nhập TradeInVehicle & allowance → Tính tổng giá + thuế + phí → Khách ký SalesInvoice.\n\n4. State Diagram (lớp NewVehicle):\n- InInventory (0 invoice) → UnderNegotiation → Sold (1 invoice, không bán lại dưới dạng xe mới) / Delivered.\n\n5. Sequence Diagram (Complete Sales Invoice):\n- :Salesperson → :SaleController : createInvoice(custInfo, newSerial, optionCodes, tradeInInfo)\n- :SaleController → :NewVehicle : markSold(newSerial)\n- opt [firstPurchase]: :SaleController → :Customer : assignCustomerId()\n- loop [each optionCode]: :SaleController → :SalesInvoice : addOption(option)\n- :SaleController → :SalesInvoice : calculateFinalTotal() & recordCustomerSignature()"
-      },
-      {
-        "id": "ex9",
-        "q": "[Bài tập 9] Travel Authorization Form — Vẽ & Giải thích State Diagram quy trình duyệt",
-        "a": "Đề bài tập 9 yêu cầu mô tả State Diagram cho đối tượng TravelAuthorizationForm qua toàn bộ quy trình phê duyệt:\n\n1. Các trạng thái (States) chính:\n- BlankForm: Nhân viên lấy mẫu trắng.\n- Filled / Submitted: Nhân viên điền đầy đủ thông tin và gửi sếp (Boss).\n- PendingBossApproval: Chờ sếp xem xét.\n- PendingCFOApproval: Chờ CFO xem xét (khi chi phí > $300).\n- Rejected: Bị Boss hoặc CFO từ chối vì chi phí chưa hợp lý.\n- AccountsPayableProcessing: Đã duyệt, chuyển sang bộ phận Kế toán phải trả (Accounts Payable) nhập hệ thống.\n- CheckIssued: Hệ thống đã xuất séc (check) gửi cho nhân viên, bắt đầu đếm thời hạn 90 ngày.\n- Filed (Final): Nhân viên đã đổi tiền séc (cashed), hồ sơ được lưu trữ cùng séc đã thanh toán.\n- Expired (Final): Quá 90 ngày chưa đổi tiền séc → biểu mẫu hết hiệu lực.\n- SelfPaid / Cancelled (Final): Sau khi bị Rejected, nhân viên chọn tự trả chi phí thay vì sửa lại biểu mẫu.\n\n2. Các chuyển trạng thái (Transitions) & Guard Conditions:\n- [*] → BlankForm\n- BlankForm → PendingBossApproval : employeeSubmit(form)\n- PendingBossApproval → AccountsPayableProcessing : bossSign [amount <= $300]\n- PendingBossApproval → PendingCFOApproval : bossSign [amount > $300] / attachPurposeParagraph\n- PendingBossApproval → Rejected : bossReject [unreasonableExpenses]\n- PendingCFOApproval → AccountsPayableProcessing : cfoSign\n- PendingCFOApproval → Rejected : cfoReject [unreasonableExpenses]\n- Rejected → PendingBossApproval : employeeReviseAndResubmit / addExplanation\n- Rejected → SelfPaid / Cancelled : employeeDecideSelfPay → [*]\n- AccountsPayableProcessing → CheckIssued : inputToAccountingSystem / issueCheck\n- CheckIssued → Filed : checkCashed [within 90 days] / fileWithCanceledCheck → [*]\n- CheckIssued → Expired : after(90 days) [!checkCashed] → [*]"
       }
     ]
   },
@@ -21637,6 +21842,1395 @@
       return Math.round((t1 - t0) / 86400000);
     }
 
+    const OOAD_EXERCISES = [
+  {
+    "id": "ex1",
+    "shortTitle": "Bài 1 · Phòng khám",
+    "title": "Bài 1: Doctor's Office Appointment System",
+    "prompt": "Phòng khám quản lý lịch hẹn. Bệnh nhân mới điền phiếu thông tin (tên, địa chỉ, SĐT, tiền sử bệnh) lưu vào Patient File. Khi gọi đặt hoặc đổi hẹn, Lễ tân kiểm tra Appointment File tìm giờ trống rồi lên lịch; nếu là bệnh nhân mới thì tạo hồ sơ tạm (Incomplete), thông tin đầy đủ thu thập khi đến khám. Trước ngày hẹn 2 tuần, Lễ tân gửi bưu thiếp nhắc hẹn.",
+    "useCase": {
+      "systemName": "Doctor's Office Appointment System",
+      "leftActors": [
+        {
+          "id": "patient",
+          "label": "Patient",
+          "y": 140
+        }
+      ],
+      "rightActors": [
+        {
+          "id": "receptionist",
+          "label": "Receptionist",
+          "y": 140
+        }
+      ],
+      "useCases": [
+        {
+          "id": "uc1",
+          "label": "Schedule New Appointment",
+          "x": 380,
+          "y": 65
+        },
+        {
+          "id": "uc2",
+          "label": "Create Incomplete Entry",
+          "x": 585,
+          "y": 65
+        },
+        {
+          "id": "uc3",
+          "label": "Change Appointment",
+          "x": 380,
+          "y": 140
+        },
+        {
+          "id": "uc4",
+          "label": "Complete Patient Info Form",
+          "x": 380,
+          "y": 215
+        },
+        {
+          "id": "uc5",
+          "label": "Mail Reminder Postcard",
+          "x": 575,
+          "y": 215
+        }
+      ],
+      "links": [
+        [
+          "patient",
+          "uc1"
+        ],
+        [
+          "patient",
+          "uc3"
+        ],
+        [
+          "patient",
+          "uc4"
+        ],
+        [
+          "receptionist",
+          "uc1"
+        ],
+        [
+          "receptionist",
+          "uc3"
+        ],
+        [
+          "receptionist",
+          "uc4"
+        ],
+        [
+          "receptionist",
+          "uc5"
+        ]
+      ],
+      "relations": [
+        {
+          "from": "uc2",
+          "to": "uc1",
+          "type": "extend"
+        }
+      ],
+      "spec": {
+        "name": "Schedule New Appointment",
+        "actors": "Patient (chính), Receptionist (chính)",
+        "objective": "Đặt lịch hẹn khám mới cho bệnh nhân và tạo hồ sơ tạm nếu là bệnh nhân lần đầu.",
+        "pre": "Bệnh nhân gọi điện yêu cầu đặt lịch khám.",
+        "post": "Lịch hẹn được lưu trong Appointment File; nếu bệnh nhân mới, bản ghi tạm được tạo trong Patient File.",
+        "mainFlow": [
+          [
+            "1. Bệnh nhân gọi điện yêu cầu đặt lịch khám vào ngày/giờ mong muốn.",
+            "2. Lễ tân kiểm tra Appointment File tìm khung giờ còn trống."
+          ],
+          [
+            "3. Bệnh nhân xác nhận khung giờ phù hợp và cung cấp họ tên, SĐT.",
+            "4. Hệ thống tạo lịch hẹn mới với trạng thái Scheduled."
+          ],
+          [
+            "5. (Nếu là bệnh nhân mới) Chưa có hồ sơ trước đó.",
+            "6. Hệ thống tạo bản ghi tạm (isComplete = false) trong Patient File."
+          ]
+        ],
+        "exceptions": [
+          "Giờ yêu cầu đã kín: Lễ tân đề xuất khung giờ trống gần nhất.",
+          "Trước ngày hẹn 2 tuần: Hệ thống liệt kê danh sách để Lễ tân gửi bưu thiếp nhắc hẹn."
+        ]
+      }
+    },
+    "classDiagram": "classDiagram\n  class Patient {\n    -String patientId\n    -String name\n    -String address\n    -String phone\n    -String medicalHistory\n    -Boolean isComplete\n    +completeProfile()\n  }\n  class Appointment {\n    -String appointmentId\n    -DateTime dateTime\n    -String status\n    -Boolean reminderSent\n    +reschedule(newTime)\n    +markReminded()\n  }\n  class Receptionist {\n    -String staffId\n    -String name\n    +checkAvailability(date)\n    +mailReminder(appointment)\n  }\n  Patient \"1\" -- \"0..*\" Appointment : books\n  Receptionist \"1\" -- \"0..*\" Appointment : manages",
+    "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Nhận yêu cầu đặt hoặc đổi hẹn\"]\n  A --> B[\"Kiểm tra Appointment File tìm giờ trống\"]\n  B --> D1{\"Giờ phù hợp?\"}\n  D1 -- \"Không\" --> B\n  D1 -- \"Có\" --> C[\"Lưu lịch hẹn mới\"]\n  C --> D2{\"Bệnh nhân mới?\"}\n  D2 -- \"Có\" --> E[\"Tạo hồ sơ tạm Incomplete\"]\n  D2 -- \"Không\" --> F[\"Hoàn tất đặt hẹn\"]\n  E --> F\n  F --> G[\"Trước 2 tuần: Gửi bưu thiếp nhắc hẹn\"]\n  G --> H[\"Khi đến khám: Điền đủ Patient Info Form\"]\n  H --> End((( )))",
+    "stateDiagram": "stateDiagram-v2\n  [*] --> Requested\n  Requested --> Scheduled : saveAppointment\n  Scheduled --> Scheduled : changeAppointment\n  Scheduled --> Reminded : twoWeeksBefore\n  Reminded --> CheckedIn : patientArrives\n  Scheduled --> CheckedIn : patientArrives\n  CheckedIn --> Completed : finishVisit\n  Scheduled --> Cancelled : cancel\n  Completed --> [*]\n  Cancelled --> [*]",
+    "sequenceDiagram": "sequenceDiagram\n  actor Patient\n  actor Receptionist\n  participant AppointmentFile\n  participant Appointment\n  participant PatientFile\n  Patient->>Receptionist: requestAppointment(preferredDate)\n  Receptionist->>AppointmentFile: checkAvailableSlot(preferredDate)\n  AppointmentFile-->>Receptionist: availableSlot\n  Receptionist->>Appointment: create(patientInfo, availableSlot)\n  opt newPatient == true\n    Receptionist->>PatientFile: createIncompleteEntry(name, phone)\n  end\n  Receptionist-->>Patient: confirmAppointment(slot)",
+    "notes": {
+      "useCase": "Điểm ăn tiền: tách rõ Use Case 'Create Incomplete Entry' mở rộng (<<extend>>) từ 'Schedule New Appointment' khi là bệnh nhân mới; 'Complete Patient Info Form' diễn ra khi bệnh nhân đến phòng khám.",
+      "class": "Bội số chuẩn: Patient (1) — (0..*) Appointment; thuộc tính isComplete phân biệt hồ sơ tạm khi gọi điện với hồ sơ đầy đủ khi đến khám.",
+      "activity": "Thể hiện rõ vòng lặp kiểm tra giờ trống và nhánh rẽ [Bệnh nhân mới?] tạo hồ sơ tạm trước khi hoàn tất.",
+      "state": "Chọn lớp Appointment làm đối tượng vẽ State Diagram vì vòng đời chuyển qua Requested → Scheduled → Reminded → CheckedIn → Completed.",
+      "sequence": "Dùng khung opt [newPatient == true] để biểu diễn thao tác tạo bản ghi tạm trong PatientFile."
+    }
+  },
+  {
+    "id": "ex2",
+    "shortTitle": "Bài 2 · Đăng ký môn",
+    "title": "Bài 2: Online University Registration System",
+    "prompt": "Hệ thống đăng ký môn học trực tuyến: Nhân viên khoa (Department Staff) xem danh sách môn của khoa, thêm/xóa môn, sửa thông tin (như sĩ số tối đa) và in báo cáo môn học/sinh viên. Sinh viên xem môn đang mở, thêm/bỏ môn khỏi thời khóa biểu và xem các môn đã đăng ký. Hệ thống chặn đăng ký quá số môn tối đa và chặn sinh viên còn nợ học phí (truy vấn dữ liệu từ Phòng Tài chính — chỉ đọc, không sửa).",
+    "useCase": {
+      "systemName": "Online University Registration System",
+      "leftActors": [
+        {
+          "id": "student",
+          "label": "Student",
+          "y": 95
+        },
+        {
+          "id": "staff",
+          "label": "Dept Staff",
+          "y": 215
+        }
+      ],
+      "rightActors": [
+        {
+          "id": "finance",
+          "label": "Financial Office",
+          "y": 95
+        }
+      ],
+      "useCases": [
+        {
+          "id": "uc1",
+          "label": "View Available Courses",
+          "x": 360,
+          "y": 50
+        },
+        {
+          "id": "uc2",
+          "label": "Add / Drop Course",
+          "x": 360,
+          "y": 110
+        },
+        {
+          "id": "uc3",
+          "label": "Verify Tuition Fees",
+          "x": 575,
+          "y": 110
+        },
+        {
+          "id": "uc4",
+          "label": "Manage Dept Courses",
+          "x": 360,
+          "y": 185
+        },
+        {
+          "id": "uc5",
+          "label": "Print Course Reports",
+          "x": 360,
+          "y": 245
+        }
+      ],
+      "links": [
+        [
+          "student",
+          "uc1"
+        ],
+        [
+          "student",
+          "uc2"
+        ],
+        [
+          "staff",
+          "uc4"
+        ],
+        [
+          "staff",
+          "uc5"
+        ],
+        [
+          "uc3",
+          "finance"
+        ]
+      ],
+      "relations": [
+        {
+          "from": "uc2",
+          "to": "uc3",
+          "type": "include"
+        }
+      ],
+      "spec": {
+        "name": "Add Course to Schedule",
+        "actors": "Student (chính), Financial Office System (phụ — chỉ đọc)",
+        "objective": "Cho phép sinh viên thêm môn học vào thời khóa biểu nếu đủ điều kiện học phí, sĩ số và giới hạn số môn.",
+        "pre": "Sinh viên đã đăng nhập hệ thống.",
+        "post": "Môn học được ghi nhận vào danh sách đăng ký của sinh viên.",
+        "mainFlow": [
+          [
+            "1. Sinh viên xem danh sách môn mở và chọn môn muốn đăng ký.",
+            "2. Hệ thống truy vấn Financial Office kiểm tra nợ học phí."
+          ],
+          [
+            "3. Không có nợ học phí.",
+            "4. Hệ thống kiểm tra tổng số môn đã đăng ký < giới hạn tối đa và sĩ số lớp < maxStudents."
+          ],
+          [
+            "5. Sinh viên xác nhận đăng ký.",
+            "6. Hệ thống tạo bản ghi Enrollment và cập nhật thời khóa biểu."
+          ]
+        ],
+        "exceptions": [
+          "Sinh viên còn nợ học phí: Hệ thống từ chối đăng ký và thông báo liên hệ Phòng Tài chính.",
+          "Vượt số môn tối đa hoặc lớp đã đầy: Thông báo không thể thêm môn."
+        ]
+      }
+    },
+    "classDiagram": "classDiagram\n  class Department {\n    -String deptId\n    -String name\n  }\n  class DepartmentStaff {\n    -String staffId\n    -String name\n    +addCourse(c)\n    +removeCourse(c)\n    +printReport()\n  }\n  class Course {\n    -String courseId\n    -String title\n    -Int maxStudents\n    -Int currentEnrolled\n    +hasSeat() Boolean\n  }\n  class Student {\n    -String studentId\n    -String name\n    -Int maxCourses\n    +canEnrollMore() Boolean\n  }\n  class Enrollment {\n    -Date enrollDate\n    -String status\n  }\n  class FinancialRecord {\n    -String studentId\n    -Double unpaidFee\n    +hasUnpaidFee() Boolean\n  }\n  Department \"1\" o-- \"1..*\" Course : offers\n  Department \"1\" -- \"1..*\" DepartmentStaff : employs\n  Student \"1\" -- \"0..*\" Enrollment : registers\n  Course \"1\" -- \"0..*\" Enrollment : includes\n  Student \"1\" ..> \"1\" FinancialRecord : checks",
+    "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Sinh viên chọn môn muốn thêm\"]\n  A --> B[\"Truy vấn nợ học phí từ Financial Office\"]\n  B --> D1{\"Còn nợ học phí?\"}\n  D1 -- \"Có\" --> E1[\"Từ chối đăng ký\"] --> End((( )))\n  D1 -- \"Không\" --> D2{\"Chưa quá số môn & lớp còn chỗ?\"}\n  D2 -- \"Không\" --> E2[\"Thông báo vượt giới hạn / đầy lớp\"] --> End\n  D2 -- \"Có\" --> C[\"Tạo Enrollment & cập nhật sĩ số\"] --> End",
+    "stateDiagram": "stateDiagram-v2\n  [*] --> Created\n  Created --> OpenForReg : publishCourse\n  OpenForReg --> Full : enroll [current == max]\n  Full --> OpenForReg : drop [current < max]\n  OpenForReg --> Closed : deadlinePassed\n  Full --> Closed : deadlinePassed\n  OpenForReg --> Cancelled : removeCourse\n  Closed --> [*]\n  Cancelled --> [*]",
+    "sequenceDiagram": "sequenceDiagram\n  actor Student\n  participant RegCtrl\n  participant FinancialProxy\n  participant Course\n  participant Enrollment\n  Student->>RegCtrl: addCourse(studentId, courseId)\n  RegCtrl->>FinancialProxy: hasUnpaidFee(studentId)\n  FinancialProxy-->>RegCtrl: false\n  RegCtrl->>Course: hasSeat()\n  Course-->>RegCtrl: true\n  RegCtrl->>Enrollment: create(studentId, courseId)\n  RegCtrl-->>Student: confirmSuccess()",
+    "notes": {
+      "useCase": "Financial Office là Actor phụ nằm bên phải, chỉ được truy vấn đọc (read-only) qua Use Case <<include>> Verify Tuition Fees.",
+      "class": "Tách quan hệ M-N giữa Student và Course qua lớp trung gian Enrollment; đường nét đứt (Dependency) tới FinancialRecord thể hiện chỉ đọc dữ liệu bên ngoài.",
+      "activity": "Hai điều kiện chặn bắt buộc: kiểm tra nợ học phí trước, sau đó kiểm tra đồng thời giới hạn số môn của sinh viên và sĩ số tối đa của môn.",
+      "state": "Course chuyển qua lại giữa OpenForReg và Full khi có sinh viên đăng ký đầy hoặc rút môn.",
+      "sequence": "RegCtrl đóng vai trò GRASP Controller điều phối kiểm tra từ FinancialProxy và Course trước khi tạo Enrollment."
+    }
+  },
+  {
+    "id": "ex3",
+    "shortTitle": "Bài 3 · Bất động sản AREI",
+    "title": "Bài 3: A Real Estate Inc. (AREI)",
+    "prompt": "Công ty bất động sản AREI nhận ký gửi bán nhà từ Seller (ký hợp đồng, lưu thông tin nhà vào DB và gửi tập con thông tin lên hệ thống MLS toàn thành phố). AREI phục vụ 2 nhóm Buyer: (1) Buyer quan tâm 1 căn nhà cụ thể thì in thông tin từ DB AREI để môi giới dẫn đi xem; (2) Buyer nhờ tư vấn tìm nhà thì điền Buyer Info Form lưu DB, môi giới dùng tiêu chí đó tìm trên cả DB AREI lẫn MLS rồi in kết quả.",
+    "useCase": {
+      "systemName": "AREI Real Estate System",
+      "leftActors": [
+        {
+          "id": "seller",
+          "label": "Seller",
+          "y": 65
+        },
+        {
+          "id": "buyer",
+          "label": "Buyer",
+          "y": 175
+        },
+        {
+          "id": "agent",
+          "label": "Real Estate Agent",
+          "y": 265
+        }
+      ],
+      "rightActors": [
+        {
+          "id": "mls",
+          "label": "Citywide MLS",
+          "y": 145
+        }
+      ],
+      "useCases": [
+        {
+          "id": "uc1",
+          "label": "Record House & Contract",
+          "x": 360,
+          "y": 55
+        },
+        {
+          "id": "uc2",
+          "label": "Send Subset to MLS",
+          "x": 575,
+          "y": 55
+        },
+        {
+          "id": "uc3",
+          "label": "Print Specific House Info",
+          "x": 360,
+          "y": 140
+        },
+        {
+          "id": "uc4",
+          "label": "Submit Buyer Info Form",
+          "x": 360,
+          "y": 210
+        },
+        {
+          "id": "uc5",
+          "label": "Search AREI & MLS Houses",
+          "x": 360,
+          "y": 275
+        }
+      ],
+      "links": [
+        [
+          "seller",
+          "uc1"
+        ],
+        [
+          "buyer",
+          "uc3"
+        ],
+        [
+          "buyer",
+          "uc4"
+        ],
+        [
+          "agent",
+          "uc1"
+        ],
+        [
+          "agent",
+          "uc3"
+        ],
+        [
+          "agent",
+          "uc5"
+        ],
+        [
+          "uc2",
+          "mls"
+        ],
+        [
+          "uc5",
+          "mls"
+        ]
+      ],
+      "relations": [
+        {
+          "from": "uc1",
+          "to": "uc2",
+          "type": "include"
+        }
+      ],
+      "spec": {
+        "name": "Search AREI & MLS Houses",
+        "actors": "Buyer (gián tiếp qua phiếu), Real Estate Agent (chính), Citywide MLS (phụ)",
+        "objective": "Tìm kiếm danh sách nhà phù hợp với nhu cầu Buyer trên cả DB AREI và MLS để in cho môi giới.",
+        "pre": "Buyer đã điền Buyer Info Form và lưu vào Buyer DB.",
+        "post": "Danh sách nhà phù hợp được tổng hợp và in ra.",
+        "mainFlow": [
+          [
+            "1. Agent chọn hồ sơ Buyer từ Buyer DB.",
+            "2. Hệ thống đọc tiêu chí tìm kiếm của Buyer."
+          ],
+          [
+            "3. Agent kích hoạt tìm kiếm.",
+            "4. Hệ thống truy vấn đồng thời AREI House DB và Citywide MLS."
+          ],
+          [
+            "5. Agent xem kết quả tổng hợp.",
+            "6. Hệ thống in báo cáo danh sách nhà phù hợp."
+          ]
+        ],
+        "exceptions": [
+          "Không có nhà phù hợp: Hệ thống thông báo mở rộng tiêu chí tìm kiếm.",
+          "Quá trình dẫn khách đi xem nhà thực tế nằm ngoài phạm vi hệ thống."
+        ]
+      }
+    },
+    "classDiagram": "classDiagram\n  class Seller {\n    -String sellerId\n    -String name\n    -String phone\n  }\n  class ListingContract {\n    -String contractId\n    -Date signedDate\n    +sendSubsetToMLS()\n  }\n  class House {\n    -String houseId\n    -String address\n    -Double price\n    -String specs\n    -String publicSubset\n  }\n  class Buyer {\n    -String buyerId\n    -String name\n    -String preferences\n  }\n  class RealEstateAgent {\n    -String agentId\n    -String name\n    +searchHouses(criteria)\n  }\n  Seller \"1\" -- \"1..*\" ListingContract : signs\n  ListingContract \"1\" -- \"1\" House : lists\n  RealEstateAgent \"1\" -- \"0..*\" ListingContract : handles\n  RealEstateAgent \"1\" -- \"0..*\" Buyer : advises\n  Buyer \"0..*\" -- \"0..*\" House : views",
+    "activityDiagram": "flowchart TD\n  Start(( )) --> D1{\"Nhóm khách mua?\"}\n  D1 -- \"Chọn nhà cụ thể\" --> A1[\"Truy vấn nhà trong AREI DB\"]\n  A1 --> P1[\"In thông tin căn nhà\"] --> End((( )))\n  D1 -- \"Nhờ tư vấn tìm nhà\" --> B1[\"Nhập Buyer Info Form vào Buyer DB\"]\n  B1 --> F1[\"--- Fork ---\"]\n  F1 --> Q1[\"Tìm trên AREI DB\"]\n  F1 --> Q2[\"Tìm trên Citywide MLS\"]\n  Q1 --> J1[\"--- Join ---\"]\n  Q2 --> J1\n  J1 --> P2[\"In danh sách nhà gợi ý\"] --> End",
+    "stateDiagram": "stateDiagram-v2\n  [*] --> Submitted\n  Submitted --> ContractSigned : signContract\n  ContractSigned --> SyncedToMLS : publishSubset\n  SyncedToMLS --> UnderShowing : printForAgent\n  UnderShowing --> Sold : closeDeal\n  SyncedToMLS --> Withdrawn : cancelContract\n  Sold --> [*]\n  Withdrawn --> [*]",
+    "sequenceDiagram": "sequenceDiagram\n  actor Agent\n  participant SearchCtrl\n  participant BuyerDB\n  participant HouseDB\n  participant MLSGateway\n  participant Printer\n  Agent->>SearchCtrl: searchForBuyer(buyerId)\n  SearchCtrl->>BuyerDB: getPreferences(buyerId)\n  BuyerDB-->>SearchCtrl: criteria\n  SearchCtrl->>HouseDB: findMatching(criteria)\n  HouseDB-->>SearchCtrl: areiHouses\n  SearchCtrl->>MLSGateway: queryMLS(criteria)\n  MLSGateway-->>SearchCtrl: mlsHouses\n  SearchCtrl->>Printer: printResults(areiHouses, mlsHouses)",
+    "notes": {
+      "useCase": "Chú ý câu đề: 'show the house to the buyer (beyond the scope of the system)' → KHÔNG vẽ Use Case 'Dẫn khách đi xem nhà' vào trong khung hệ thống.",
+      "class": "ListingContract gắn 1-1 với House đang ký gửi và lưu publicSubset để đồng bộ sang hệ thống MLS ngoài.",
+      "activity": "Dùng Fork/Join để thể hiện tìm kiếm song song trên 2 nguồn dữ liệu AREI DB và Citywide MLS.",
+      "state": "Vòng đời đối tượng House đi từ Submitted → ContractSigned → SyncedToMLS → UnderShowing → Sold/Withdrawn.",
+      "sequence": "Thể hiện rõ thứ tự: đọc tiêu chí từ BuyerDB trước, sau đó truy vấn lần lượt HouseDB và MLSGateway rồi mới in kết quả."
+    }
+  },
+  {
+    "id": "ex4",
+    "shortTitle": "Bài 4 · Thuê băng AVS",
+    "title": "Bài 4: A Video Store (AVS)",
+    "prompt": "Hệ thống cửa hàng băng đĩa AVS: Băng trước khi lên kệ phải được lập danh mục vào Video DB. Khách phải có thẻ AVS hợp lệ mới được thuê (thời hạn 3 ngày). Mỗi lần thuê, hệ thống phải kiểm tra khách không có băng quá hạn và không nợ phí phạt; nếu có phải trả băng và đóng phí trước. Mỗi sáng Manager in báo cáo băng quá hạn; quá hạn >= 2 ngày thì gọi điện nhắc. Băng trả bị hỏng thì Manager xóa khỏi DB và có thể tính phí khách.",
+    "useCase": {
+      "systemName": "AVS Video Rental System",
+      "leftActors": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "y": 110
+        },
+        {
+          "id": "manager",
+          "label": "Store Manager",
+          "y": 235
+        }
+      ],
+      "rightActors": [],
+      "useCases": [
+        {
+          "id": "uc1",
+          "label": "Rent Video (3 days)",
+          "x": 350,
+          "y": 55
+        },
+        {
+          "id": "uc2",
+          "label": "Check Overdue & Fees",
+          "x": 575,
+          "y": 55
+        },
+        {
+          "id": "uc3",
+          "label": "Return Video",
+          "x": 350,
+          "y": 125
+        },
+        {
+          "id": "uc4",
+          "label": "Pay Overdue / Damage Fee",
+          "x": 575,
+          "y": 125
+        },
+        {
+          "id": "uc5",
+          "label": "Catalog New Video",
+          "x": 350,
+          "y": 195
+        },
+        {
+          "id": "uc6",
+          "label": "Print Overdue Report",
+          "x": 350,
+          "y": 260
+        },
+        {
+          "id": "uc7",
+          "label": "Remove Damaged Video",
+          "x": 575,
+          "y": 260
+        }
+      ],
+      "links": [
+        [
+          "customer",
+          "uc1"
+        ],
+        [
+          "customer",
+          "uc3"
+        ],
+        [
+          "customer",
+          "uc4"
+        ],
+        [
+          "manager",
+          "uc5"
+        ],
+        [
+          "manager",
+          "uc6"
+        ],
+        [
+          "manager",
+          "uc7"
+        ]
+      ],
+      "relations": [
+        {
+          "from": "uc1",
+          "to": "uc2",
+          "type": "include"
+        },
+        {
+          "from": "uc4",
+          "to": "uc3",
+          "type": "extend"
+        },
+        {
+          "from": "uc7",
+          "to": "uc3",
+          "type": "extend"
+        }
+      ],
+      "spec": {
+        "name": "Rent Video",
+        "actors": "Customer (chính)",
+        "objective": "Cho khách hàng có thẻ hợp lệ thuê băng trong 3 ngày sau khi xác nhận không có băng quá hạn hay nợ phí.",
+        "pre": "Khách xuất trình thẻ AVS Customer Card; băng đã được catalog vào Video DB.",
+        "post": "Phiếu thuê mới được tạo với hạn trả +3 ngày; trạng thái băng chuyển sang Rented.",
+        "mainFlow": [
+          [
+            "1. Khách đưa thẻ AVS và các băng cần thuê.",
+            "2. Hệ thống kiểm tra thẻ hợp lệ."
+          ],
+          [
+            "3. Hệ thống thực hiện <<include>> Check Overdue & Fees.",
+            "4. Xác nhận khách không có băng quá hạn và unpaidFee == 0."
+          ],
+          [
+            "5. Khách xác nhận thuê.",
+            "6. Hệ thống tạo phiếu thuê với dueDate = today + 3 days."
+          ]
+        ],
+        "exceptions": [
+          "Khách có băng quá hạn hoặc nợ phí phạt: Chặn giao dịch thuê mới cho đến khi trả băng quá hạn và thanh toán đủ phí."
+        ]
+      }
+    },
+    "classDiagram": "classDiagram\n  class Customer {\n    -String cardId\n    -String name\n    -String phone\n    -Boolean cardValid\n    -Double unpaidFee\n    +hasOverdue() Boolean\n  }\n  class Rental {\n    -String rentalId\n    -Date rentDate\n    -Date dueDate\n    -Date returnDate\n    -Double overdueFee\n  }\n  class Video {\n    -String videoId\n    -String title\n    -String status\n    -Boolean isDamaged\n    +markRented()\n    +removeFromDB()\n  }\n  class StoreManager {\n    -String managerId\n    -String name\n    +printOverdueReport()\n    +removeDamagedVideo(v)\n  }\n  Customer \"1\" -- \"0..*\" Rental : makes\n  Rental \"1\" -- \"1..*\" Video : contains\n  StoreManager \"1\" -- \"0..*\" Video : catalogs",
+    "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Quét thẻ AVS Customer Card\"]\n  A --> D1{\"Thẻ hợp lệ?\"}\n  D1 -- \"Không\" --> E1[\"Từ chối giao dịch\"] --> End((( )))\n  D1 -- \"Có\" --> D2{\"Có băng quá hạn?\"}\n  D2 -- \"Có\" --> F1[\"Yêu cầu trả băng & tính phí quá hạn\"] --> D3\n  D2 -- \"Không\" --> D3{\"Còn nợ phí chưa trả?\"}\n  D3 -- \"Có\" --> F2[\"Yêu cầu thanh toán hết nợ phí\"] --> C\n  D3 -- \"Không\" --> C[\"Tạo phiếu thuê mới (hạn 3 ngày)\"] --> End",
+    "stateDiagram": "stateDiagram-v2\n  [*] --> Cataloged\n  Cataloged --> Available : putOnShelf\n  Available --> Rented : rentVideo\n  Rented --> Overdue : past3Days\n  Rented --> Available : returnGood\n  Overdue --> Available : returnGoodAndPayFee\n  Rented --> Damaged : returnDamaged\n  Overdue --> Damaged : returnDamaged\n  Damaged --> RemovedFromDB : managerRemoves\n  RemovedFromDB --> [*]",
+    "sequenceDiagram": "sequenceDiagram\n  actor Customer\n  participant RentalCtrl\n  participant CustomerRec\n  participant Rental\n  participant Video\n  Customer->>RentalCtrl: rentVideos(cardId, videoIds)\n  RentalCtrl->>CustomerRec: checkEligibility(cardId)\n  CustomerRec-->>RentalCtrl: valid & noOverdue & noUnpaidFee\n  RentalCtrl->>Rental: create(cardId, videoIds, dueDate=+3d)\n  loop each videoId\n    RentalCtrl->>Video: setStatus(\"Rented\")\n  end\n  RentalCtrl-->>Customer: issueReceipt(dueDate)",
+    "notes": {
+      "useCase": "Bắt buộc có <<include>> Check Overdue & Fees từ Rent Video. Khi trả băng có thể mở rộng (<<extend>>) sang thu phí phạt hoặc xóa băng hỏng.",
+      "class": "Customer lưu unpaidFee để xử lý trường hợp khách đã trả băng trễ nhưng chưa đóng tiền phạt thì vẫn bị chặn thuê tiếp.",
+      "activity": "Thể hiện chính xác 2 chốt chặn trong đề: (1) còn băng quá hạn chưa trả, (2) đã trả nhưng còn nợ phí.",
+      "state": "Vòng đời Video phản ánh đủ trạng thái Cataloged → Available → Rented → Overdue / Damaged → RemovedFromDB.",
+      "sequence": "Dùng khung loop để cập nhật trạng thái từng băng trong phiếu thuê."
+    }
+  },
+  {
+    "id": "ex5",
+    "shortTitle": "Bài 5 · Phòng Gym",
+    "title": "Bài 5: Gym Membership System",
+    "prompt": "Hệ thống quản lý hội viên phòng Gym: Hội viên đóng phí theo kỳ hạn (thường 1 năm, ngắn nhất 2 tháng), có nhiều chương trình giảm giá (như Valentine 2-for-1). Hệ thống gửi thư nhắc gia hạn trước 1 tháng và lưu lịch sử giá đã đóng để Manager có thể ghi đè giá gia hạn ưu đãi. Ngoài ra hệ thống ghi nhận mỗi lần hội viên vào tập để lập báo cáo Heavy Users (mời gia hạn sớm giá giảm) và Inactive Members (không tập > 1 tháng để gọi chăm sóc).",
+    "useCase": {
+      "systemName": "Gym Membership System",
+      "leftActors": [
+        {
+          "id": "member",
+          "label": "Member",
+          "y": 115
+        },
+        {
+          "id": "staff",
+          "label": "Gym Staff",
+          "y": 235
+        }
+      ],
+      "rightActors": [
+        {
+          "id": "manager",
+          "label": "Gym Manager",
+          "y": 175
+        }
+      ],
+      "useCases": [
+        {
+          "id": "uc1",
+          "label": "Create Membership",
+          "x": 355,
+          "y": 55
+        },
+        {
+          "id": "uc2",
+          "label": "Apply Promo Discount",
+          "x": 580,
+          "y": 55
+        },
+        {
+          "id": "uc3",
+          "label": "Check-in Gym Visit",
+          "x": 355,
+          "y": 125
+        },
+        {
+          "id": "uc4",
+          "label": "Send Renewal Reminder",
+          "x": 355,
+          "y": 195
+        },
+        {
+          "id": "uc5",
+          "label": "Override Renewal Price",
+          "x": 580,
+          "y": 195
+        },
+        {
+          "id": "uc6",
+          "label": "Heavy & Inactive Reports",
+          "x": 355,
+          "y": 265
+        }
+      ],
+      "links": [
+        [
+          "member",
+          "uc1"
+        ],
+        [
+          "member",
+          "uc3"
+        ],
+        [
+          "staff",
+          "uc1"
+        ],
+        [
+          "staff",
+          "uc4"
+        ],
+        [
+          "uc5",
+          "manager"
+        ],
+        [
+          "uc6",
+          "manager"
+        ]
+      ],
+      "relations": [
+        {
+          "from": "uc2",
+          "to": "uc1",
+          "type": "extend"
+        },
+        {
+          "from": "uc5",
+          "to": "uc4",
+          "type": "extend"
+        }
+      ],
+      "spec": {
+        "name": "Send Renewal Reminder & Override Price",
+        "actors": "Gym Staff (chính), Gym Manager (chính)",
+        "objective": "Gửi thư nhắc gia hạn trước 1 tháng theo mức giá thực tế đã đóng hoặc giá ưu đãi do Manager ghi đè.",
+        "pre": "Gói tập còn đúng 1 tháng trước ngày hết hạn.",
+        "post": "Thư nhắc gia hạn kèm mức giá chính xác được gửi tới hội viên.",
+        "mainFlow": [
+          [
+            "1. Hệ thống lọc các Membership còn 1 tháng hết hạn.",
+            "2. Truy xuất originalPricePaid trong hợp đồng cũ."
+          ],
+          [
+            "3. Manager xem xét tần suất tập và lịch sử giá.",
+            "4. (Tùy chọn) Manager ghi đè giá gia hạn đặc biệt."
+          ],
+          [
+            "5. Staff xuất thư nhắc gia hạn.",
+            "6. Hệ thống ghi nhận đã gửi thông báo gia hạn."
+          ]
+        ],
+        "exceptions": [
+          "Không có ghi đè từ Manager: Hệ thống vẫn giữ tham chiếu giá gốc để tránh tăng giá đột ngột gây phẫn nộ."
+        ]
+      }
+    },
+    "classDiagram": "classDiagram\n  class Member {\n    -String memberId\n    -String name\n    -String address\n    -String phone\n    +getVisitCount() Int\n  }\n  class Membership {\n    -String memId\n    -Date startDate\n    -Int durationMonths\n    -Double originalPricePaid\n    -Double overrideRenewalPrice\n    -Date expiryDate\n  }\n  class Promotion {\n    -String promoId\n    -String name\n    -String discountRule\n  }\n  class GymVisit {\n    -String visitId\n    -DateTime checkInTime\n  }\n  class GymManager {\n    -String managerId\n    +overridePrice(mem, price)\n    +generateReports()\n  }\n  Member \"1\" -- \"1..*\" Membership : holds\n  Promotion \"0..*\" -- \"0..*\" Membership : appliesTo\n  Member \"1\" -- \"0..*\" GymVisit : logs\n  GymManager \"1\" -- \"0..*\" Membership : overrides",
+    "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Kiểm tra định kỳ hội viên & lượt GymVisit\"]\n  A --> F1[\"--- Fork ---\"]\n  F1 --> B1[\"Còn 1 tháng hết hạn?\"] --> C1[\"Lấy giá gốc / Manager ghi đè giá -> Gửi thư nhắc\"]\n  F1 --> B2[\"Tập thường xuyên (Heavy User)?\"] --> C2[\"Lập báo cáo mời gia hạn sớm giá giảm\"]\n  F1 --> B3[\"Không tập > 1 tháng?\"] --> C3[\"Lập báo cáo Inactive để Manager gọi điện\"]\n  C1 --> J1[\"--- Join ---\"]\n  C2 --> J1\n  C3 --> J1\n  J1 --> End((( )))",
+    "stateDiagram": "stateDiagram-v2\n  [*] --> Active\n  Active --> ExpiringSoon : oneMonthBeforeExpiry\n  ExpiringSoon --> RenewalNotified : sendReminder\n  RenewalNotified --> Active : renewMembership\n  Active --> Active : earlyRenewHeavyUser\n  RenewalNotified --> Expired : pastExpiryDate\n  Expired --> [*]",
+    "sequenceDiagram": "sequenceDiagram\n  actor Manager\n  participant ReportCtrl\n  participant MemberRepo\n  participant GymVisit\n  Manager->>ReportCtrl: generateEngagementReports()\n  ReportCtrl->>MemberRepo: getAllActiveMembers()\n  loop each member\n    ReportCtrl->>GymVisit: countVisitsLast30Days(memberId)\n  end\n  ReportCtrl-->>Manager: return heavyUsers & inactiveMembers",
+    "notes": {
+      "useCase": "Hai điểm nhấn nghiệp vụ: Manager <<extend>> ghi đè giá gia hạn và tạo 2 báo cáo phân tích hành vi tập (Heavy vs Inactive).",
+      "class": "Membership bắt buộc phải có originalPricePaid và overrideRenewalPrice vì đề nhấn mạnh các thành viên trả giá khác nhau cho cùng kỳ hạn.",
+      "activity": "Dùng Fork/Join biểu diễn 3 luồng xử lý song song: nhắc gia hạn 1 tháng, lọc Heavy Users và lọc Inactive > 1 tháng.",
+      "state": "Membership hỗ trợ chuyển vòng lặp Active → Active khi Heavy User đồng ý gia hạn sớm.",
+      "sequence": "Vòng lặp đếm lượt GymVisit trong 30 ngày gần nhất để phân loại hai nhóm hội viên."
+    }
+  },
+  {
+    "id": "ex6",
+    "shortTitle": "Bài 6 · Tiệc PRU",
+    "title": "Bài 6: Picnics R Us (PRU)",
+    "prompt": "Công ty đặt tiệc dã ngoại PRU có 10 menu chuẩn. Khách gọi đặt tiệc, Lễ tân ghi thông tin khách và tiệc vào hợp đồng, fax cho khách; khách phải ký gửi lại kèm tiền đặt cọc thì mới chính thức đặt thành công (phần còn lại thu khi giao). Nếu khách đặt món đặc biệt (như bánh sinh nhật), Owner báo giá và có thể lặp lại thương lượng nếu khách đổi ý. Cuối tuần Owner tổng hợp đơn đặt nguyên liệu. Hệ thống còn theo dõi nguồn marketing (khách biết qua đâu, khách cũ) và các hợp đồng đã gửi nhưng chưa ký.",
+    "useCase": {
+      "systemName": "PRU Catering Order System",
+      "leftActors": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "y": 110
+        },
+        {
+          "id": "receptionist",
+          "label": "Receptionist",
+          "y": 235
+        }
+      ],
+      "rightActors": [
+        {
+          "id": "owner",
+          "label": "PRU Owner",
+          "y": 175
+        }
+      ],
+      "useCases": [
+        {
+          "id": "uc1",
+          "label": "Browse Standard Menus",
+          "x": 355,
+          "y": 50
+        },
+        {
+          "id": "uc2",
+          "label": "Book Picnic & Fax Contract",
+          "x": 355,
+          "y": 115
+        },
+        {
+          "id": "uc3",
+          "label": "Estimate Custom Item Cost",
+          "x": 580,
+          "y": 115
+        },
+        {
+          "id": "uc4",
+          "label": "Confirm Sign & Pay Deposit",
+          "x": 355,
+          "y": 190
+        },
+        {
+          "id": "uc5",
+          "label": "Order Weekly Supplies",
+          "x": 580,
+          "y": 190
+        },
+        {
+          "id": "uc6",
+          "label": "Marketing & Unsigned Report",
+          "x": 465,
+          "y": 265
+        }
+      ],
+      "links": [
+        [
+          "customer",
+          "uc1"
+        ],
+        [
+          "customer",
+          "uc2"
+        ],
+        [
+          "customer",
+          "uc4"
+        ],
+        [
+          "receptionist",
+          "uc1"
+        ],
+        [
+          "receptionist",
+          "uc2"
+        ],
+        [
+          "receptionist",
+          "uc4"
+        ],
+        [
+          "uc3",
+          "owner"
+        ],
+        [
+          "uc5",
+          "owner"
+        ],
+        [
+          "uc6",
+          "owner"
+        ]
+      ],
+      "relations": [
+        {
+          "from": "uc3",
+          "to": "uc2",
+          "type": "extend"
+        }
+      ],
+      "spec": {
+        "name": "Book Picnic & Custom Quote",
+        "actors": "Customer (chính), Receptionist (chính), PRU Owner (phụ/chính)",
+        "objective": "Lập hợp đồng đặt tiệc, báo giá món đặc biệt nếu có, fax hợp đồng và chỉ xác nhận đặt khi khách ký + đặt cọc.",
+        "pre": "Khách chọn được menu chuẩn hoặc nêu yêu cầu đặc biệt.",
+        "post": "Hợp đồng ở trạng thái ContractSent hoặc OfficiallyBooked sau khi nhận chữ ký và tiền cọc.",
+        "mainFlow": [
+          [
+            "1. Khách cung cấp thông tin liên hệ, nguồn biết PRU, ngày/giờ/địa điểm và menu.",
+            "2. Hệ thống ghi hợp đồng Draft."
+          ],
+          [
+            "3. (Nếu có món đặc biệt) Yêu cầu báo giá riêng.",
+            "4. Owner tính giá, Lễ tân gọi báo lại khách (lặp nếu khách sửa)."
+          ],
+          [
+            "5. Khách đồng ý giá, nhận bản fax hợp đồng.",
+            "6. Hệ thống đánh dấu ContractSent."
+          ],
+          [
+            "7. Khách ký gửi lại hợp đồng kèm tiền cọc.",
+            "8. Hệ thống chuyển hợp đồng sang OfficiallyBooked."
+          ]
+        ],
+        "exceptions": [
+          "Khách không ký hoặc không đóng cọc: Hợp đồng lưu vết Unsigned để theo dõi marketing, không đặt nguyên liệu."
+        ]
+      }
+    },
+    "classDiagram": "classDiagram\n  class Customer {\n    -String custId\n    -String name\n    -String phone\n    -String referralSource\n    -Boolean isRepeat\n  }\n  class StandardMenu {\n    -String menuId\n    -String name\n    -Double basePrice\n  }\n  class PicnicContract {\n    -String contractId\n    -String place\n    -DateTime eventTime\n    -Double totalPrice\n    -Double depositPaid\n    -Double balanceDue\n    -Boolean isSigned\n    -String status\n  }\n  class CustomRequest {\n    -String reqId\n    -String description\n    -Double estimatedCost\n  }\n  class SupplyOrder {\n    -String orderId\n    -Date weekDate\n    -String itemsList\n  }\n  Customer \"1\" -- \"1..*\" PicnicContract : places\n  StandardMenu \"1\" -- \"0..*\" PicnicContract : selectedIn\n  PicnicContract \"1\" *-- \"0..*\" CustomRequest : has\n  SupplyOrder \"0..*\" -- \"1..*\" PicnicContract : aggregates",
+    "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Nhận thông tin khách, nguồn marketing & menu chuẩn\"]\n  A --> D1{\"Có yêu cầu món đặc biệt?\"}\n  D1 -- \"Có\" --> B[\"Owner định giá -> Lễ tân báo khách\"]\n  B --> D2{\"Khách đồng ý giá?\"}\n  D2 -- \"Sửa lại\" --> B\n  D2 -- \"Đồng ý\" --> C[\"Lập & Fax hợp đồng cho khách\"]\n  D1 -- \"Không\" --> C\n  C --> D3{\"Đã ký & đóng tiền cọc?\"}\n  D3 -- \"Không\" --> E[\"Lưu vết hợp đồng chưa ký (Marketing)\"] --> End((( )))\n  D3 -- \"Có\" --> F[\"Chính thức Booked -> Đặt nguyên liệu & Thu nốt khi giao\"] --> End",
+    "stateDiagram": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> PendingCustomQuote : hasCustomItem\n  PendingCustomQuote --> PendingCustomQuote : reviseQuote\n  PendingCustomQuote --> ContractSent : quoteAccepted\n  Draft --> ContractSent : faxStandardContract\n  ContractSent --> OfficiallyBooked : signedAndDepositPaid\n  ContractSent --> UnclosedLead : expiredUnsigned\n  OfficiallyBooked --> DeliveredAndPaid : collectRemainingBalance\n  DeliveredAndPaid --> [*]\n  UnclosedLead --> [*]",
+    "sequenceDiagram": "sequenceDiagram\n  actor Customer\n  actor Receptionist\n  actor Owner\n  participant PicnicContract\n  Customer->>Receptionist: requestPicnic(info, menu, customItem)\n  opt hasCustomItem\n    Receptionist->>Owner: estimateCost(customItem)\n    Owner-->>Receptionist: customCost\n    Receptionist-->>Customer: quoteTotalPrice(total)\n  end\n  Receptionist->>PicnicContract: createAndFax(total)\n  Customer->>Receptionist: returnSignedAndDeposit(card)\n  Receptionist->>PicnicContract: confirmBooked()",
+    "notes": {
+      "useCase": "Lưu ý: Giao dịch chỉ OfficiallyBooked khi đủ CẢ HAI điều kiện (ký hợp đồng + đặt cọc). Hợp đồng gửi đi mà chưa ký vẫn phải lưu lại để Owner thống kê.",
+      "class": "PicnicContract *-- CustomRequest dùng Composition (thoi đặc) vì món đặt thêm thuộc về hợp đồng đó.",
+      "activity": "Thể hiện rõ vòng lặp thương lượng giá giữa Receptionist ↔ Owner ↔ Customer trước khi fax hợp đồng.",
+      "state": "Tách rõ ContractSent (đã fax, chờ ký) với OfficiallyBooked (đã ký + cọc) và UnclosedLead (chưa ký).",
+      "sequence": "Khung opt xử lý phần báo giá món đặc biệt của Owner."
+    }
+  },
+  {
+    "id": "ex7",
+    "shortTitle": "Bài 7 · Câu lạc bộ OTMC",
+    "title": "Bài 7: Of-the-Month Club (OTMC)",
+    "prompt": "OTMC bán gói thành viên nhận sản phẩm hàng tháng (hiện có 6 loại: coffee, wine, beer, cigars, flowers, computer games; giá khác nhau). Khách có thể đăng ký nhiều gói hoặc gói double/triple (2–3 suất/tháng). Riêng Computer Games phải chọn thêm thể loại (action, arcade, sci-fi, educational...) và độ tuổi (age level). Hệ thống cần thiết kế linh hoạt để sắp tới mở rộng thêm nhiều loại (movies, toys, cheese, fruit...) và kỳ hạn 3 tháng, 6 tháng ngoài gói 1 năm.",
+    "useCase": {
+      "systemName": "OTMC Membership System",
+      "leftActors": [
+        {
+          "id": "customer",
+          "label": "Customer",
+          "y": 115
+        },
+        {
+          "id": "operator",
+          "label": "Phone Operator",
+          "y": 225
+        }
+      ],
+      "rightActors": [
+        {
+          "id": "billing",
+          "label": "Billing & Shipping",
+          "y": 140
+        }
+      ],
+      "useCases": [
+        {
+          "id": "uc1",
+          "label": "Join / Subscribe Club",
+          "x": 355,
+          "y": 65
+        },
+        {
+          "id": "uc2",
+          "label": "Select Game Type & Age",
+          "x": 575,
+          "y": 65
+        },
+        {
+          "id": "uc3",
+          "label": "Manage Club Catalog",
+          "x": 355,
+          "y": 155
+        },
+        {
+          "id": "uc4",
+          "label": "Process Monthly Shipment",
+          "x": 355,
+          "y": 240
+        }
+      ],
+      "links": [
+        [
+          "customer",
+          "uc1"
+        ],
+        [
+          "operator",
+          "uc1"
+        ],
+        [
+          "operator",
+          "uc3"
+        ],
+        [
+          "uc1",
+          "billing"
+        ],
+        [
+          "uc4",
+          "billing"
+        ]
+      ],
+      "relations": [
+        {
+          "from": "uc2",
+          "to": "uc1",
+          "type": "extend"
+        }
+      ],
+      "spec": {
+        "name": "Join / Subscribe Club",
+        "actors": "Customer (chính), Telephone Operator (chính), Billing & Shipping (phụ)",
+        "objective": "Đăng ký một hoặc nhiều gói thành viên với hệ số suất (1x/2x/3x) và kỳ hạn (3/6/12 tháng).",
+        "pre": "Khách hàng gọi điện cung cấp thông tin cá nhân và thẻ tín dụng.",
+        "post": "Subscription được lưu và lên lịch giao hàng hàng tháng.",
+        "mainFlow": [
+          [
+            "1. Khách cung cấp tên, địa chỉ, SĐT, email, thẻ tín dụng.",
+            "2. Operator lưu/cập nhật hồ sơ Customer."
+          ],
+          [
+            "3. Khách chọn loại Club, kỳ hạn (3/6/12 tháng) và số suất (1x/2x/3x).",
+            "4. Hệ thống tính phí dựa trên loại Club, kỳ hạn và hệ số suất."
+          ],
+          [
+            "5. (Nếu chọn Computer Games) Chọn gameType và ageLevel.",
+            "6. Hệ thống lưu Subscription và gửi yêu cầu thanh toán."
+          ]
+        ],
+        "exceptions": [
+          "Mở rộng thêm Club mới (movies, cheese...): Admin thêm bản ghi ClubProduct mà không cần sửa cấu trúc cốt lõi."
+        ]
+      }
+    },
+    "classDiagram": "classDiagram\n  class Customer {\n    -String custId\n    -String name\n    -String mailingAddress\n    -String email\n    -String creditCardInfo\n  }\n  class Subscription {\n    -String subId\n    -Date startDate\n    -Int durationMonths\n    -Int quantityMultiplier\n    +calcTotalFee() Double\n  }\n  class ClubProduct {\n    -String productId\n    -String name\n    -Double monthlyFee\n  }\n  class ComputerGameClub {\n    -String gameType\n    -String ageLevel\n  }\n  class MonthlyShipment {\n    -String shipId\n    -Date shipDate\n    -Int quantity\n  }\n  Customer \"1\" -- \"1..*\" Subscription : owns\n  Subscription \"0..*\" -- \"1\" ClubProduct : subscribesTo\n  ClubProduct <|-- ComputerGameClub\n  Subscription \"1\" -- \"1..*\" MonthlyShipment : schedules",
+    "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Nhập thông tin Customer & Credit Card\"]\n  A --> B[\"Chọn kỳ hạn (3, 6 hoặc 12 tháng)\"]\n  B --> C[\"Chọn ClubProduct & số suất (Single/Double/Triple)\"]\n  C --> D1{\"Là ComputerGameClub?\"}\n  D1 -- \"Có\" --> E[\"Chọn thêm gameType & ageLevel\"] --> F\n  D1 -- \"Không\" --> F[\"Tính tổng phí & Lưu Subscription\"]\n  F --> G[\"Lên lịch MonthlyShipment hàng tháng\"] --> End((( )))",
+    "stateDiagram": "stateDiagram-v2\n  [*] --> PendingPayment\n  PendingPayment --> Active : paymentAuthorized\n  Active --> Active : shipMonthlyProduct\n  Active --> ExpiringSoon : lastMonthReached\n  ExpiringSoon --> Active : renew\n  ExpiringSoon --> Expired : endOfDuration\n  Active --> Cancelled : cancelSubscription\n  Expired --> [*]\n  Cancelled --> [*]",
+    "sequenceDiagram": "sequenceDiagram\n  actor Operator\n  participant SubCtrl\n  participant Customer\n  participant ClubProduct\n  participant Subscription\n  Operator->>SubCtrl: createSub(custInfo, productId, qty, months)\n  SubCtrl->>Customer: saveCustomer(custInfo)\n  SubCtrl->>ClubProduct: getMonthlyFee(productId)\n  ClubProduct-->>SubCtrl: fee\n  opt product is ComputerGameClub\n    Operator->>SubCtrl: setGamePrefs(gameType, ageLevel)\n  end\n  SubCtrl->>Subscription: create(cust, product, qty, months, fee)",
+    "notes": {
+      "useCase": "Tách riêng 'Select Game Type & Age' thành <<extend>> vì chỉ kích hoạt khi khách chọn gói Computer Games.",
+      "class": "Điểm ăn tiền mở rộng (OCP): mô hình hóa ClubProduct làm lớp cha (catalog động), ComputerGameClub kế thừa để thêm gameType/ageLevel; durationMonths và quantityMultiplier nằm trên Subscription.",
+      "activity": "Đảm bảo có bước chọn kỳ hạn 3/6/12 tháng và hệ số nhân 1x/2x/3x trước khi tính tiền.",
+      "state": "Subscription tự lặp trạng thái Active mỗi tháng khi xuất hàng (shipMonthlyProduct) cho đến hết kỳ hạn.",
+      "sequence": "Khung opt xử lý tùy chọn riêng của ComputerGameClub."
+    }
+  },
+  {
+    "id": "ex8",
+    "shortTitle": "Bài 8 · Đại lý xe HTV",
+    "title": "Bài 8: Holiday Travel Vehicles (HTV)",
+    "prompt": "Đại lý xe Holiday Travel Vehicles: Xe mới về tạo NewVehicle record (serial, name, model, year, manufacturer, baseCost). Khi bán, Salesperson lập SalesInvoice ghi thông tin Customer (chỉ thành Customer khi mua xe đầu tiên; có thể mua nhiều xe), thông tin xe mới (1 hóa đơn chỉ bán 1 xe mới; xe chưa bán có 0 hóa đơn), Dealer-Installed Options (0..* hai chiều), và Trade-in Vehicle (mỗi hóa đơn đổi tối đa 1 xe cũ; xe cũ đó có thể bán lại rồi bị người khác trade-in tiếp nên phía Invoice là 0..*). Nhân viên mới có thể chưa bán hóa đơn nào (0..*). Cuối giao dịch khách ký hóa đơn.",
+    "useCase": {
+      "systemName": "Holiday Travel Vehicles Sales System",
+      "leftActors": [
+        {
+          "id": "clerk",
+          "label": "Inventory Clerk",
+          "y": 65
+        },
+        {
+          "id": "sales",
+          "label": "Salesperson",
+          "y": 155
+        },
+        {
+          "id": "customer",
+          "label": "Customer",
+          "y": 245
+        }
+      ],
+      "rightActors": [],
+      "useCases": [
+        {
+          "id": "uc1",
+          "label": "Record New Vehicle",
+          "x": 365,
+          "y": 65
+        },
+        {
+          "id": "uc2",
+          "label": "Create Sales Invoice",
+          "x": 365,
+          "y": 145
+        },
+        {
+          "id": "uc3",
+          "label": "Add Dealer Options",
+          "x": 585,
+          "y": 115
+        },
+        {
+          "id": "uc4",
+          "label": "Record Trade-in Vehicle",
+          "x": 585,
+          "y": 185
+        },
+        {
+          "id": "uc5",
+          "label": "Sign Sales Invoice",
+          "x": 365,
+          "y": 245
+        }
+      ],
+      "links": [
+        [
+          "clerk",
+          "uc1"
+        ],
+        [
+          "sales",
+          "uc2"
+        ],
+        [
+          "customer",
+          "uc2"
+        ],
+        [
+          "customer",
+          "uc5"
+        ]
+      ],
+      "relations": [
+        {
+          "from": "uc3",
+          "to": "uc2",
+          "type": "extend"
+        },
+        {
+          "from": "uc4",
+          "to": "uc2",
+          "type": "extend"
+        }
+      ],
+      "spec": {
+        "name": "Create Sales Invoice",
+        "actors": "Salesperson (chính), Customer (chính)",
+        "objective": "Lập hóa đơn bán 1 xe mới, kèm tùy chọn lắp thêm và xe đổi cũ (nếu có), chốt giá cuối và lấy chữ ký khách.",
+        "pre": "Xe mới đã có bản ghi trong kho NewVehicle và chưa bán.",
+        "post": "Hóa đơn được lưu, khách được cấp Customer ID nếu mua lần đầu, xe mới chuyển trạng thái Sold.",
+        "mainFlow": [
+          [
+            "1. Khách & Salesperson chốt giá xe mới.",
+            "2. Nếu khách mua lần đầu, hệ thống cấp Customer ID mới."
+          ],
+          [
+            "3. Salesperson chọn xe mới (NewVehicle).",
+            "4. (Tùy chọn) Thêm các Dealer-Installed Options."
+          ],
+          [
+            "5. (Tùy chọn) Nhập thông tin Trade-in Vehicle & tiền trừ.",
+            "6. Hệ thống tính giá cuối + thuế + phí biển số và in hóa đơn để khách ký."
+          ]
+        ],
+        "exceptions": [
+          "Xe mới đã có hóa đơn: Không cho phép lập hóa đơn thứ hai cho cùng NewVehicle."
+        ]
+      }
+    },
+    "classDiagram": "classDiagram\n  class Customer {\n    -String customerId\n    -String name\n    -String address\n    -String phone\n  }\n  class Salesperson {\n    -String empId\n    -String name\n  }\n  class NewVehicle {\n    -String serialNo\n    -String name\n    -String model\n    -Int year\n    -String manufacturer\n    -Double baseCost\n  }\n  class SalesInvoice {\n    -String invoiceId\n    -Double finalPrice\n    -Double taxes\n    -Double licenseFee\n    -Double tradeInAllowance\n    -Boolean customerSigned\n  }\n  class DealerOption {\n    -String optionCode\n    -String description\n    -Double price\n  }\n  class TradeInVehicle {\n    -String serialNo\n    -String make\n    -String model\n    -Int year\n  }\n  Customer \"1\" -- \"1..*\" SalesInvoice : signs\n  Salesperson \"1\" -- \"0..*\" SalesInvoice : fillsOut\n  NewVehicle \"1\" -- \"0..1\" SalesInvoice : soldOn\n  SalesInvoice \"0..*\" -- \"0..*\" DealerOption : includes\n  SalesInvoice \"0..*\" -- \"0..1\" TradeInVehicle : tradesIn",
+    "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Nhập kho tạo bản ghi NewVehicle\"]\n  A --> B[\"Thương lượng giá mua xe\"]\n  B --> D1{\"Khách mua lần đầu?\"}\n  D1 -- \"Có\" --> C1[\"Cấp Customer ID mới\"] --> C2\n  D1 -- \"Không\" --> C2[\"Lập SalesInvoice gắn 1 NewVehicle\"]\n  C2 --> D2{\"Thêm Dealer Options?\"}\n  D2 -- \"Có\" --> C3[\"Chọn các DealerOption\"] --> D3\n  D2 -- \"Không\" --> D3{\"Đổi xe cũ Trade-in?\"}\n  D3 -- \"Có\" --> C4[\"Ghi TradeInVehicle & allowance\"] --> F\n  D3 -- \"Không\" --> F[\"Tính tổng giá + thuế + phí biển số\"]\n  F --> G[\"Khách ký xác nhận SalesInvoice\"] --> End((( )))",
+    "stateDiagram": "stateDiagram-v2\n  [*] --> InInventory\n  InInventory --> UnderNegotiation : customerInspects\n  UnderNegotiation --> InInventory : dealCancelled\n  UnderNegotiation --> Sold : invoiceSigned\n  Sold --> Delivered : handOverKeys\n  Delivered --> [*]",
+    "sequenceDiagram": "sequenceDiagram\n  actor Salesperson\n  actor Customer\n  participant SaleCtrl\n  participant NewVehicle\n  participant SalesInvoice\n  Salesperson->>SaleCtrl: createInvoice(custInfo, serialNo, options, tradeIn)\n  SaleCtrl->>NewVehicle: verifyAvailableAndLock(serialNo)\n  NewVehicle-->>SaleCtrl: vehicleData\n  opt firstTimeCustomer\n    SaleCtrl->>SaleCtrl: assignNewCustomerId()\n  end\n  SaleCtrl->>SalesInvoice: create(vehicleData, options, tradeIn)\n  SalesInvoice-->>Salesperson: printableInvoice\n  Customer->>SalesInvoice: signInvoice()",
+    "notes": {
+      "useCase": "Add Dealer Options và Record Trade-in Vehicle đều là tùy chọn nên vẽ <<extend>> trỏ về Create Sales Invoice.",
+      "class": "ĐỀ THI RẤT HAY CHẤM KỸ 5 BỘI SỐ NÀY:\n1) Customer 1 — 1..* SalesInvoice (mua xe mới thành khách hàng)\n2) Salesperson 1 — 0..* SalesInvoice (nhân viên mới = 0)\n3) NewVehicle 1 — 0..1 SalesInvoice (xe chưa bán = 0, đã bán = 1)\n4) SalesInvoice 0..* — 0..* DealerOption\n5) SalesInvoice 0..* — 0..1 TradeInVehicle (xe cũ bán lại rồi bị trade-in tiếp!).",
+      "activity": "Thể hiện đủ 3 nhánh điều kiện: cấp Customer ID lần đầu, thêm Options, đổi Trade-in trước khi tính thuế/phí.",
+      "state": "NewVehicle chỉ có thể đi tới Sold một lần duy nhất (0..1 invoice).",
+      "sequence": "Nhấn mạnh khóa xe mới trước khi lập hóa đơn và lấy chữ ký cuối giao dịch."
+    }
+  },
+  {
+    "id": "ex9",
+    "shortTitle": "Bài 9 · Duyệt công tác",
+    "title": "Bài 9: Travel Authorization Form (State Diagram)",
+    "prompt": "Vẽ State Diagram mô tả các trạng thái của biểu mẫu Travel Authorization Form: Nhân viên điền mẫu trắng gửi Boss ký. Nếu chi phí nhỏ (<$300), Boss ký chuyển thẳng Accounts Payable nhập hệ thống kế toán xuất séc (check); sau khi đổi séc lấy tiền mặt thì lưu hồ sơ (filed), quá 90 ngày không đổi séc thì hết hạn (expires). Nếu chi phí lớn (>$300), Boss ký kèm đoạn giải trình mục đích chuyển tiếp cho CFO ký rồi mới sang Accounts Payable. Cả Boss và CFO đều có quyền từ chối (reject); khi bị từ chối nhân viên có thể sửa lại giải trình hoặc tự trả chi phí.",
+    "useCase": null,
+    "classDiagram": null,
+    "activityDiagram": null,
+    "stateDiagram": "stateDiagram-v2\n  [*] --> BlankForm\n  BlankForm --> PendingBossApproval : employeeSubmit\n  PendingBossApproval --> AccountsPayable : bossSign [amount <= 300 USD]\n  PendingBossApproval --> PendingCFOApproval : bossSign [amount > 300 USD] / attachPurpose\n  PendingBossApproval --> Rejected : bossReject [unreasonable]\n  PendingCFOApproval --> AccountsPayable : cfoSign\n  PendingCFOApproval --> Rejected : cfoReject [unreasonable]\n  Rejected --> PendingBossApproval : reviseAndResubmit\n  Rejected --> SelfPaid : employeeSelfPay\n  AccountsPayable --> CheckIssued : issueCheck\n  CheckIssued --> Filed : checkCashed [within 90 days]\n  CheckIssued --> Expired : after(90 days) [not cashed]\n  Filed --> [*]\n  Expired --> [*]\n  SelfPaid --> [*]",
+    "sequenceDiagram": null,
+    "notes": {
+      "state": "Bài 9 trong Exercises.pdf chỉ yêu cầu vẽ State Diagram cho TravelAuthorizationForm.\nCần ghi đủ 3 Guard Conditions ăn điểm tuyệt đối:\n- [amount <= 300 USD] đi thẳng AccountsPayable\n- [amount > 300 USD] qua PendingCFOApproval kèm giải trình mục đích\n- after(90 days) [not cashed] chuyển từ CheckIssued sang Expired.\nNgoài ra phải có vòng lặp Rejected → PendingBossApproval khi nhân viên sửa lại giải trình, và nhánh kết thúc SelfPaid nếu nhân viên tự chi trả."
+    }
+  }
+];
+
+    let activeOoadExId = 'ex1';
+    let activeOoadTab = 'useCase';
+    const ooadMermaidCache = {};
+    let mermaidRenderSeq = 0;
+
+    function getOoadTabsForExercise(item) {
+      if (item.id === 'ex9') {
+        return [{ key: 'stateDiagram', label: 'State Diagram (Trọng tâm)', noteKey: 'state' }];
+      }
+      return [
+        { key: 'useCase', label: 'Use Case + Đặc tả', noteKey: 'useCase' },
+        { key: 'classDiagram', label: 'Class Diagram', noteKey: 'class' },
+        { key: 'activityDiagram', label: 'Activity Diagram', noteKey: 'activity' },
+        { key: 'stateDiagram', label: 'State Diagram', noteKey: 'state' },
+        { key: 'sequenceDiagram', label: 'Sequence Diagram', noteKey: 'sequence' }
+      ];
+    }
+
+    function wrapSvgLabel(text, maxChars) {
+      const words = String(text || '').split(' ');
+      const lines = [];
+      let cur = '';
+      for (const w of words) {
+        if ((cur + ' ' + w).trim().length > maxChars && cur) {
+          lines.push(cur);
+          cur = w;
+        } else {
+          cur = (cur + ' ' + w).trim();
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines.slice(0, 2);
+    }
+
+    function renderUseCaseSvg(uc) {
+      const W = 760;
+      const H = 315;
+      const boxX = 185, boxY = 16, boxW = 475, boxH = 285;
+      const actorCoords = {};
+
+      const drawActor = (a, x) => {
+        actorCoords[a.id] = { x: x < boxX ? x + 20 : x - 20, y: a.y };
+        const lines = wrapSvgLabel(a.label, 16);
+        const textSvg = lines.map((ln, i) =>
+          `<text x="${x}" y="${a.y + 40 + i * 13}" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">${escapeHtml(ln)}</text>`
+        ).join('');
+        return `
+          <g class="uc-actor">
+            <circle cx="${x}" cy="${a.y - 20}" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line x1="${x}" y1="${a.y - 10}" x2="${x}" y2="${a.y + 12}" stroke="currentColor" stroke-width="2"/>
+            <line x1="${x - 14}" y1="${a.y - 1}" x2="${x + 14}" y2="${a.y - 1}" stroke="currentColor" stroke-width="2"/>
+            <line x1="${x}" y1="${a.y + 12}" x2="${x - 11}" y2="${a.y + 27}" stroke="currentColor" stroke-width="2"/>
+            <line x1="${x}" y1="${a.y + 12}" x2="${x + 11}" y2="${a.y + 27}" stroke="currentColor" stroke-width="2"/>
+            ${textSvg}
+          </g>
+        `;
+      };
+
+      const actorsHtml = [
+        ...(uc.leftActors || []).map(a => drawActor(a, 78)),
+        ...(uc.rightActors || []).map(a => drawActor(a, 705))
+      ].join('');
+
+      const ucMap = {};
+      const ucsHtml = (uc.useCases || []).map(u => {
+        ucMap[u.id] = u;
+        const rx = 86, ry = 23;
+        const lines = wrapSvgLabel(u.label, 20);
+        const startY = lines.length === 1 ? u.y + 4 : u.y - 2;
+        const labelSvg = lines.map((ln, i) =>
+          `<text x="${u.x}" y="${startY + i * 13}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${escapeHtml(ln)}</text>`
+        ).join('');
+        return `
+          <g>
+            <ellipse cx="${u.x}" cy="${u.y}" rx="${rx}" ry="${ry}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            ${labelSvg}
+          </g>
+        `;
+      }).join('');
+
+      const edgePoint = (from, to) => {
+        const dx = to.x - from.x;
+        const dy = to.y - from.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        return {
+          x1: from.x + (dx / dist) * (from.rx ? 86 : 4),
+          y1: from.y + (dy / dist) * (from.ry ? 23 : 4),
+          x2: to.x - (dx / dist) * (to.rx ? 86 : 4),
+          y2: to.y - (dy / dist) * (to.ry ? 23 : 4)
+        };
+      };
+
+      const linksHtml = (uc.links || []).map(([aId, bId]) => {
+        const p1 = actorCoords[aId] || (ucMap[aId] ? { x: ucMap[aId].x, y: ucMap[aId].y, rx: 86, ry: 23 } : null);
+        const p2 = actorCoords[bId] || (ucMap[bId] ? { x: ucMap[bId].x, y: ucMap[bId].y, rx: 86, ry: 23 } : null);
+        if (!p1 || !p2) return '';
+        const e = edgePoint(p1, p2);
+        return `<line x1="${e.x1.toFixed(1)}" y1="${e.y1.toFixed(1)}" x2="${e.x2.toFixed(1)}" y2="${e.y2.toFixed(1)}" stroke="var(--text-secondary)" stroke-width="1.4"/>`;
+      }).join('');
+
+      const relsHtml = (uc.relations || []).map(rel => {
+        const u1 = ucMap[rel.from];
+        const u2 = ucMap[rel.to];
+        if (!u1 || !u2) return '';
+        const e = edgePoint({ x: u1.x, y: u1.y, rx: 86, ry: 23 }, { x: u2.x, y: u2.y, rx: 86, ry: 23 });
+        const mx = (e.x1 + e.x2) / 2;
+        const my = (e.y1 + e.y2) / 2;
+        const tag = rel.type === 'include' ? '<<include>>' : '<<extend>>';
+        return `
+          <g>
+            <line x1="${e.x1.toFixed(1)}" y1="${e.y1.toFixed(1)}" x2="${e.x2.toFixed(1)}" y2="${e.y2.toFixed(1)}" stroke="var(--accent-text)" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uc-arrow)"/>
+            <rect x="${(mx - 40).toFixed(1)}" y="${(my - 10).toFixed(1)}" width="80" height="16" rx="4" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1"/>
+            <text x="${mx.toFixed(1)}" y="${(my + 2).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-text)">${escapeHtml(tag)}</text>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeHtml(uc.systemName)}" style="color:var(--text);">
+          <defs>
+            <marker id="uc-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="var(--accent-text)" stroke-width="1.8"/>
+            </marker>
+          </defs>
+          <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="10" fill="var(--bg-main)" stroke="var(--border)" stroke-width="1.8"/>
+          <text x="${boxX + boxW / 2}" y="${boxY + 18}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${escapeHtml(uc.systemName)}</text>
+          ${linksHtml}
+          ${relsHtml}
+          ${ucsHtml}
+          ${actorsHtml}
+        </svg>
+      `;
+    }
+
+    async function renderMermaidInto(containerEl, cacheKey, code) {
+      if (!containerEl) return;
+      const isDark = document.body.classList.contains('dark-mode');
+      const fullKey = `${cacheKey}_${isDark ? 'dark' : 'light'}`;
+      if (ooadMermaidCache[fullKey]) {
+        containerEl.innerHTML = ooadMermaidCache[fullKey];
+        return;
+      }
+      if (typeof window.mermaid === 'undefined') {
+        containerEl.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:12px;">Đang tải thư viện vẽ biểu đồ Mermaid... Vui lòng thử bấm lại tab sau giây lát.</div>';
+        return;
+      }
+      try {
+        window.mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'loose',
+          theme: isDark ? 'dark' : 'base',
+          themeVariables: isDark ? {
+            primaryColor: '#262322',
+            primaryTextColor: '#F3EFEA',
+            primaryBorderColor: '#E0562D',
+            lineColor: '#A8A29E',
+            secondaryColor: '#1C1917',
+            tertiaryColor: '#292524',
+            fontFamily: 'Inter, sans-serif'
+          } : {
+            primaryColor: '#FFF7ED',
+            primaryTextColor: '#1C1917',
+            primaryBorderColor: '#E0562D',
+            lineColor: '#57534E',
+            secondaryColor: '#F5F5F4',
+            tertiaryColor: '#FFFFFF',
+            fontFamily: 'Inter, sans-serif'
+          }
+        });
+        mermaidRenderSeq += 1;
+        const uid = `ooad_mmd_${mermaidRenderSeq}`;
+        const out = await window.mermaid.render(uid, code);
+        ooadMermaidCache[fullKey] = out.svg;
+        containerEl.innerHTML = out.svg;
+      } catch (err) {
+        containerEl.innerHTML = `<div style="color:var(--bad);font-size:12.5px;padding:12px;">Lỗi dựng biểu đồ: ${escapeHtml(String(err && err.message ? err.message : err))}</div>`;
+      }
+    }
+
+    function openUmlZoomModal(title) {
+      const canvas = document.getElementById('ooad-diagram-canvas');
+      const titleEl = document.getElementById('uml-zoom-title');
+      const bodyEl = document.getElementById('uml-zoom-body');
+      if (!canvas || !titleEl || !bodyEl) return;
+      SoundFX.click();
+      titleEl.textContent = title;
+      bodyEl.innerHTML = canvas.innerHTML;
+      openOverlayModal('uml-zoom-modal');
+    }
+    window.openUmlZoomModal = openUmlZoomModal;
+
+    function selectOoadExercise(exId) {
+      SoundFX.click();
+      activeOoadExId = exId;
+      const item = OOAD_EXERCISES.find(e => e.id === exId);
+      const tabs = item ? getOoadTabsForExercise(item) : [];
+      if (tabs.length && !tabs.some(t => t.key === activeOoadTab)) {
+        activeOoadTab = tabs[0].key;
+      }
+      renderOoadExerciseHub();
+    }
+    window.selectOoadExercise = selectOoadExercise;
+
+    function selectOoadTab(tabKey) {
+      SoundFX.click();
+      activeOoadTab = tabKey;
+      renderOoadExerciseHub();
+    }
+    window.selectOoadTab = selectOoadTab;
+
+    function toggleOoadExerciseMastered(exId) {
+      toggleGuideMastered('pttkhdt', exId);
+      renderOoadExerciseHub();
+    }
+    window.toggleOoadExerciseMastered = toggleOoadExerciseMastered;
+
+    function renderOoadExerciseHub() {
+      const root = document.getElementById('ooad-exercises-hub');
+      if (!root) return;
+      const gp = loadGuideProgress();
+      const item = OOAD_EXERCISES.find(e => e.id === activeOoadExId) || OOAD_EXERCISES[0];
+      const tabs = getOoadTabsForExercise(item);
+      if (!tabs.some(t => t.key === activeOoadTab)) activeOoadTab = tabs[0].key;
+      const currentTab = tabs.find(t => t.key === activeOoadTab) || tabs[0];
+      const isMastered = !!gp[`pttkhdt_${item.id}`];
+
+      const pillsHtml = OOAD_EXERCISES.map(exItem => {
+        const done = !!gp[`pttkhdt_${exItem.id}`];
+        const act = exItem.id === item.id;
+        return `<button type="button" class="ooad-ex-pill ${act ? 'is-active' : ''} ${done ? 'is-mastered' : ''}" onclick="selectOoadExercise('${exItem.id}')">${escapeHtml(exItem.shortTitle)}${done ? ' ✓' : ''}</button>`;
+      }).join('');
+
+      const tabsHtml = tabs.map(tb =>
+        `<button type="button" class="ooad-diag-tab ${tb.key === currentTab.key ? 'is-active' : ''}" onclick="selectOoadTab('${tb.key}')">${escapeHtml(tb.label)}</button>`
+      ).join('');
+
+      let specHtml = '';
+      if (currentTab.key === 'useCase' && item.useCase && item.useCase.spec) {
+        const sp = item.useCase.spec;
+        const rowsHtml = (sp.mainFlow || []).map(([aStep, sStep]) =>
+          `<tr><td>${escapeHtml(aStep)}</td><td>${escapeHtml(sStep)}</td></tr>`
+        ).join('');
+        const excHtml = (sp.exceptions || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
+        specHtml = `
+          <div class="ooad-spec-box">
+            <div class="ooad-spec-title">Đặc tả Use Case chuẩn Slide: ${escapeHtml(sp.name)}</div>
+            <div class="ooad-spec-meta">
+              <div><strong>Actors:</strong> ${escapeHtml(sp.actors)}</div>
+              <div><strong>Mục tiêu:</strong> ${escapeHtml(sp.objective)}</div>
+              <div><strong>Pre-condition:</strong> ${escapeHtml(sp.pre)}</div>
+              <div><strong>Post-condition:</strong> ${escapeHtml(sp.post)}</div>
+            </div>
+            <table class="ooad-spec-table">
+              <thead><tr><th>Actions of Actor</th><th>Actions of System</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div style="font-size:12.5px;color:var(--text-secondary);"><strong>Ngoại lệ (Exceptional):</strong><ul style="padding-left:18px;margin-top:4px;">${excHtml}</ul></div>
+          </div>
+        `;
+      }
+
+      const noteText = (item.notes && item.notes[currentTab.noteKey]) ? item.notes[currentTab.noteKey] : '';
+      const notesHtml = noteText ? `<div class="ooad-notes-box"><strong>Chú ý ghi điểm thi:</strong>
+${escapeHtml(noteText)}</div>` : '';
+      const stageTitle = `${item.shortTitle} — ${currentTab.label}`;
+
+      root.innerHTML = `
+        <div class="ooad-ex-pills">${pillsHtml}</div>
+        <div class="ooad-ex-card">
+          <div class="ooad-ex-head">
+            <h3>${escapeHtml(item.title)}</h3>
+            <button type="button" class="guide-master-btn ${isMastered ? 'is-mastered' : ''}" style="${isMastered ? 'background:var(--ok);border-color:var(--ok);color:#fff;' : ''}" onclick="toggleOoadExerciseMastered('${item.id}')">
+              ${isMastered ? 'Đã làm ✓' : 'Đánh dấu đã làm'}
+            </button>
+          </div>
+          <div class="ooad-ex-prompt">${escapeHtml(item.prompt)}</div>
+          <div class="ooad-diag-tabs">${tabsHtml}</div>
+          <div class="ooad-diagram-stage">
+            <div class="ooad-diagram-toolbar">
+              <span>${escapeHtml(stageTitle)}</span>
+              <button type="button" class="ooad-zoom-btn" onclick="openUmlZoomModal('${escapeHtml(stageTitle).replace(/'/g, "\\'")}')">Phóng to 🔍</button>
+            </div>
+            <div class="ooad-diagram-canvas" id="ooad-diagram-canvas"></div>
+          </div>
+          ${specHtml}
+          ${notesHtml}
+        </div>
+      `;
+
+      const canvasEl = document.getElementById('ooad-diagram-canvas');
+      if (!canvasEl) return;
+      if (currentTab.key === 'useCase' && item.useCase) {
+        canvasEl.innerHTML = renderUseCaseSvg(item.useCase);
+      } else {
+        const mmdCode = item[currentTab.key];
+        if (mmdCode) {
+          canvasEl.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);">Đang dựng biểu đồ UML...</div>';
+          renderMermaidInto(canvasEl, `${item.id}_${currentTab.key}`, mmdCode);
+        }
+      }
+    }
+
     function getExamReadinessPct(exam) {
       if (exam.quizSubjectId && SUBJECT_CONFIGS[exam.quizSubjectId]) {
         const cfg = SUBJECT_CONFIGS[exam.quizSubjectId];
@@ -21645,8 +23239,11 @@
       }
       if (exam.qaList && exam.qaList.length) {
         const gp = loadGuideProgress();
-        const done = exam.qaList.filter(item => gp[`${exam.id}_${item.id}`]).length;
-        return Math.round((done / exam.qaList.length) * 100);
+        const extraEx = exam.id === 'pttkhdt' ? OOAD_EXERCISES : [];
+        const total = exam.qaList.length + extraEx.length;
+        const done = exam.qaList.filter(item => gp[`${exam.id}_${item.id}`]).length
+          + extraEx.filter(item => gp[`${exam.id}_${item.id}`]).length;
+        return Math.round((done / total) * 100);
       }
       return 0;
     }
@@ -21838,7 +23435,8 @@
       const quizTotalInfo = (ex.quizSubjectId && SUBJECT_CONFIGS[ex.quizSubjectId])
         ? `${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu Trắc nghiệm + `
         : '';
-      const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ (không cần mở liên kết ngoài).</div></div></div>`;
+      const exCountInfo = ex.id === 'pttkhdt' ? ` + ${OOAD_EXERCISES.length} bài tập vẽ 41 biểu đồ UML` : '';
+      const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm, ${(ex.qaList || []).length} câu hỏi lý thuyết${exCountInfo} (không cần mở liên kết ngoài).</div></div></div>`;
 
       const btnQuiz = ex.quizSubjectId
         ? `<button type="button" class="btn-primary-pill" onclick="closeOverlayModal('exam-detail-modal'); openQuizForSubject('${ex.quizSubjectId}')">Vào Luyện Trắc Nghiệm (${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu) →</button>`
@@ -21929,8 +23527,10 @@
       document.title = `ViT — Ôn ${ex.shortName} (${ex.format})`;
 
       const gp = loadGuideProgress();
-      const totalQa = (ex.qaList || []).length;
-      const doneQa = (ex.qaList || []).filter(item => gp[`${ex.id}_${item.id}`]).length;
+      const extraOoad = ex.id === 'pttkhdt' ? OOAD_EXERCISES : [];
+      const totalQa = (ex.qaList || []).length + extraOoad.length;
+      const doneQa = (ex.qaList || []).filter(item => gp[`${ex.id}_${item.id}`]).length
+        + extraOoad.filter(item => gp[`${ex.id}_${item.id}`]).length;
       const pct = totalQa > 0 ? Math.round((doneQa / totalQa) * 100) : 0;
 
       const quizTotalInfo = (ex.quizSubjectId && SUBJECT_CONFIGS[ex.quizSubjectId])
@@ -21990,14 +23590,25 @@
           <div class="guide-topics-grid">${topicsHtml}</div>
         </div>
 
+        ${ex.id === 'pttkhdt' ? `
         <div class="guide-section-card">
           <div class="guide-section-title">
-            <span>3. Ngân Hàng Câu Hỏi ${escapeHtml(ex.shortFormat)} Trọng Tâm</span>
+            <span>3. Giải Chi Tiết 9 Bài Tập Exercises.pdf (41 Biểu Đồ UML Trực Quan)</span>
+            <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Chọn bài &amp; loại biểu đồ để xem hình vẽ</span>
+          </div>
+          <div id="ooad-exercises-hub"></div>
+        </div>
+        ` : ''}
+
+        <div class="guide-section-card">
+          <div class="guide-section-title">
+            <span>${ex.id === 'pttkhdt' ? '4' : '3'}. Ngân Hàng Câu Hỏi ${escapeHtml(ex.shortFormat)} Trọng Tâm</span>
             <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Nhấn vào câu hỏi để xem đáp án mẫu</span>
           </div>
           <div class="guide-qa-list">${qaHtml}</div>
         </div>
       `;
+      if (ex.id === 'pttkhdt') renderOoadExerciseHub();
     }
 
     function initExamCalendarHub() {
@@ -22010,6 +23621,15 @@
       if (detailModal) {
         detailModal.addEventListener('click', (e) => {
           if (e.target === detailModal) closeOverlayModal('exam-detail-modal');
+        });
+      }
+
+      const btnCloseZoom = document.getElementById('btn-close-uml-zoom');
+      const zoomModal = document.getElementById('uml-zoom-modal');
+      if (btnCloseZoom) btnCloseZoom.addEventListener('click', () => closeOverlayModal('uml-zoom-modal'));
+      if (zoomModal) {
+        zoomModal.addEventListener('click', (e) => {
+          if (e.target === zoomModal) closeOverlayModal('uml-zoom-modal');
         });
       }
 
