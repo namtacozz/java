@@ -3795,15 +3795,14 @@
 
     .ooad-diagram-canvas {
       padding: 14px;
-      overflow: hidden;
+      overflow: auto;
       position: relative;
       display: flex;
-      justify-content: center;
-      align-items: center;
       min-height: 260px;
+      max-height: 74vh;
       cursor: grab;
       user-select: none;
-      touch-action: none;
+      touch-action: pan-x pan-y;
     }
 
     .ooad-diagram-canvas.is-dragging,
@@ -3812,11 +3811,11 @@
     }
 
     .ooad-diagram-stage-inner {
-      transform-origin: 0 0;
-      will-change: transform;
+      margin: auto;
       display: inline-flex;
       justify-content: center;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .zoom-controls-group {
@@ -3995,21 +3994,18 @@
 
     #uml-zoom-body {
       flex: 1;
-      overflow: hidden;
+      overflow: auto;
       position: relative;
       display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0;
+      padding: 20px;
       background: var(--bg-main);
       cursor: grab;
       user-select: none;
-      touch-action: none;
+      touch-action: pan-x pan-y;
     }
 
     #uml-zoom-body svg {
       max-width: none;
-      min-width: min(760px, 85vw);
       height: auto;
       display: block;
     }
@@ -31483,53 +31479,98 @@
 
     function createPanZoomController(viewportEl, innerEl, readoutEl, opts = {}) {
       if (!viewportEl || !innerEl) return null;
+      const mediaEl = innerEl.querySelector('svg, img') || innerEl.firstElementChild;
+      if (!mediaEl) return null;
       const minScale = opts.minScale || 0.4;
       const maxScale = opts.maxScale || 5;
-      const state = { scale: 1, tx: 0, ty: 0 };
+      const mode = opts.mode || 'inline';
+      const state = { scale: 1 };
+      let baseW = 0, baseH = 0;
       let dragging = false;
-      let startX = 0, startY = 0, startTx = 0, startTy = 0;
+      let startX = 0, startY = 0, startScrollLeft = 0, startScrollTop = 0;
 
-      const applyTransform = () => {
-        innerEl.style.transform = `translate(${state.tx.toFixed(1)}px, ${state.ty.toFixed(1)}px) scale(${state.scale.toFixed(4)})`;
+      const measureBaseSize = () => {
+        innerEl.style.transform = 'none';
+        mediaEl.style.transform = 'none';
+        if (mediaEl.tagName === 'IMG') {
+          if (!mediaEl.complete || !mediaEl.naturalWidth) return false;
+          mediaEl.style.maxWidth = 'none';
+          mediaEl.style.maxHeight = 'none';
+          const natW = mediaEl.naturalWidth;
+          const natH = mediaEl.naturalHeight;
+          const vw = Math.max(320, viewportEl.clientWidth - 40);
+          const vh = Math.max(240, viewportEl.clientHeight - 40);
+          const ratio = Math.min(vw / natW, vh / natH, 1.5);
+          baseW = Math.max(120, Math.round(natW * ratio));
+          baseH = Math.max(120, Math.round(natH * ratio));
+          return true;
+        }
+        mediaEl.style.maxWidth = 'none';
+        const vb = mediaEl.viewBox && mediaEl.viewBox.baseVal;
+        let natW = 0, natH = 0;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          natW = vb.width;
+          natH = vb.height;
+        } else {
+          const rect = mediaEl.getBoundingClientRect();
+          natW = rect.width || 800;
+          natH = rect.height || 500;
+        }
+        if (mode === 'modal') {
+          const vw = Math.max(360, viewportEl.clientWidth - 40);
+          const vh = Math.max(260, viewportEl.clientHeight - 40);
+          const s = Math.max(0.5, Math.min(2.2, Math.min(vw / natW, vh / natH)));
+          baseW = Math.round(natW * s);
+          baseH = Math.round(natH * s);
+        } else {
+          const vw = Math.max(300, viewportEl.clientWidth - 28);
+          const s = natW > vw ? (vw / natW) : 1;
+          baseW = Math.round(natW * s);
+          baseH = Math.round(natH * s);
+        }
+        return true;
+      };
+
+      const applySize = () => {
+        if (!baseW || !baseH) return;
+        const w = Math.max(40, Math.round(baseW * state.scale));
+        const h = Math.max(40, Math.round(baseH * state.scale));
+        mediaEl.style.width = `${w}px`;
+        mediaEl.style.height = `${h}px`;
         if (readoutEl) readoutEl.textContent = `${Math.round(state.scale * 100)}%`;
       };
 
       const zoomAt = (nextScale, clientX, clientY) => {
+        if (!baseW || !baseH) return;
         const clamped = Math.max(minScale, Math.min(maxScale, nextScale));
         if (Math.abs(clamped - state.scale) < 0.001) return;
-        const rect = innerEl.getBoundingClientRect();
         const vRect = viewportEl.getBoundingClientRect();
-        const cx = clientX != null ? clientX : vRect.left + vRect.width / 2;
-        const cy = clientY != null ? clientY : vRect.top + vRect.height / 2;
+        const px = clientX != null ? (clientX - vRect.left) : viewportEl.clientWidth / 2;
+        const py = clientY != null ? (clientY - vRect.top) : viewportEl.clientHeight / 2;
+        const contentX = viewportEl.scrollLeft + px;
+        const contentY = viewportEl.scrollTop + py;
         const ratio = clamped / state.scale;
-        state.tx -= (cx - rect.left) * (ratio - 1);
-        state.ty -= (cy - rect.top) * (ratio - 1);
         state.scale = clamped;
-        applyTransform();
+        applySize();
+        viewportEl.scrollLeft = Math.max(0, contentX * ratio - px);
+        viewportEl.scrollTop = Math.max(0, contentY * ratio - py);
       };
 
       const reset = () => {
         state.scale = 1;
-        state.tx = 0;
-        state.ty = 0;
-        applyTransform();
+        applySize();
+        viewportEl.scrollLeft = 0;
+        viewportEl.scrollTop = 0;
       };
 
       const fit = () => {
-        state.scale = 1;
-        state.tx = 0;
-        state.ty = 0;
-        applyTransform();
-        requestAnimationFrame(() => {
-          const vw = viewportEl.clientWidth - 36;
-          const vh = viewportEl.clientHeight - 36;
-          const iw = innerEl.offsetWidth || 1;
-          const ih = innerEl.offsetHeight || 1;
-          if (vw > 0 && vh > 0 && iw > 0 && ih > 0) {
-            const fitScale = Math.max(minScale, Math.min(2.2, Math.min(vw / iw, vh / ih)));
-            zoomAt(fitScale);
-          }
-        });
+        if (!baseW || !baseH) return;
+        const vw = Math.max(200, viewportEl.clientWidth - 36);
+        const vh = Math.max(200, viewportEl.clientHeight - 36);
+        state.scale = Math.max(minScale, Math.min(2.2, Math.min(vw / baseW, vh / baseH)));
+        applySize();
+        viewportEl.scrollLeft = 0;
+        viewportEl.scrollTop = 0;
       };
 
       const onWheel = (e) => {
@@ -31543,8 +31584,8 @@
         dragging = true;
         startX = e.clientX;
         startY = e.clientY;
-        startTx = state.tx;
-        startTy = state.ty;
+        startScrollLeft = viewportEl.scrollLeft;
+        startScrollTop = viewportEl.scrollTop;
         viewportEl.classList.add('is-dragging');
         if (viewportEl.setPointerCapture) {
           try { viewportEl.setPointerCapture(e.pointerId); } catch (_) {}
@@ -31553,9 +31594,8 @@
 
       const onPointerMove = (e) => {
         if (!dragging) return;
-        state.tx = startTx + (e.clientX - startX);
-        state.ty = startTy + (e.clientY - startY);
-        applyTransform();
+        viewportEl.scrollLeft = startScrollLeft - (e.clientX - startX);
+        viewportEl.scrollTop = startScrollTop - (e.clientY - startY);
       };
 
       const onPointerUp = (e) => {
@@ -31568,12 +31608,22 @@
       };
 
       const onDblClick = (e) => {
-        if (Math.abs(state.scale - 1) > 0.05 || Math.abs(state.tx) > 4 || Math.abs(state.ty) > 4) {
+        if (Math.abs(state.scale - 1) > 0.05) {
           reset();
         } else {
           zoomAt(1.8, e.clientX, e.clientY);
         }
       };
+
+      const onImgLoad = () => {
+        if (measureBaseSize()) applySize();
+      };
+
+      if (!measureBaseSize() && mediaEl.tagName === 'IMG') {
+        mediaEl.addEventListener('load', onImgLoad);
+      } else {
+        applySize();
+      }
 
       viewportEl.addEventListener('wheel', onWheel, { passive: false });
       viewportEl.addEventListener('pointerdown', onPointerDown);
@@ -31581,7 +31631,6 @@
       viewportEl.addEventListener('pointerup', onPointerUp);
       viewportEl.addEventListener('pointercancel', onPointerUp);
       viewportEl.addEventListener('dblclick', onDblClick);
-      applyTransform();
 
       return {
         zoomIn: () => zoomAt(state.scale * 1.25),
@@ -31595,6 +31644,7 @@
           viewportEl.removeEventListener('pointerup', onPointerUp);
           viewportEl.removeEventListener('pointercancel', onPointerUp);
           viewportEl.removeEventListener('dblclick', onDblClick);
+          if (mediaEl.tagName === 'IMG') mediaEl.removeEventListener('load', onImgLoad);
           viewportEl.classList.remove('is-dragging');
         }
       };
@@ -31605,7 +31655,7 @@
       const innerEl = bodyEl ? bodyEl.querySelector('.ooad-diagram-stage-inner') : null;
       const readoutEl = document.getElementById('btn-modal-zoom-reset');
       if (modalPanZoom) { modalPanZoom.destroy(); modalPanZoom = null; }
-      modalPanZoom = createPanZoomController(bodyEl, innerEl, readoutEl, { minScale: 0.35, maxScale: 6 });
+      modalPanZoom = createPanZoomController(bodyEl, innerEl, readoutEl, { minScale: 0.35, maxScale: 6, mode: 'modal' });
 
       const btnOut = document.getElementById('btn-modal-zoom-out');
       const btnIn = document.getElementById('btn-modal-zoom-in');
@@ -32129,7 +32179,7 @@ ${escapeHtml(noteText)}</div></div>` : '';
         const inner = canvasEl.querySelector('.ooad-diagram-stage-inner');
         const readout = document.getElementById('btn-inline-zoom-reset');
         if (!inner) return;
-        inlineDiagramPanZoom = createPanZoomController(canvasEl, inner, readout, { minScale: 0.45, maxScale: 4 });
+        inlineDiagramPanZoom = createPanZoomController(canvasEl, inner, readout, { minScale: 0.45, maxScale: 4, mode: 'inline' });
         const bOut = document.getElementById('btn-inline-zoom-out');
         const bIn = document.getElementById('btn-inline-zoom-in');
         if (bOut) bOut.onclick = () => inlineDiagramPanZoom && inlineDiagramPanZoom.zoomOut();
