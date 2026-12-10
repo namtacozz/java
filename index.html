@@ -4487,140 +4487,68 @@
       image-rendering: crisp-edges;
     }
 
-    .poke-buddy-dock {
+    /* Free-Roaming PMDCollab Pokémon Mascot + Mini HUD */
+    .poke-roamer {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 880;
-      width: 224px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .poke-buddy-dock.is-minimized {
-      width: auto;
-      padding: 6px 10px;
-      border-radius: 999px;
-      flex-direction: row;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .poke-buddy-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .poke-buddy-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .poke-buddy-name {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .poke-stage-pill {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border: 1px solid var(--accent-border);
-      flex-shrink: 0;
-    }
-
-    .poke-stage-pill.is-shiny {
-      background: linear-gradient(135deg, #FEF08A, #FDE047);
-      color: #854D0E;
-      border-color: #EAB308;
-    }
-
-    .poke-head-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .poke-icon-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-main);
-      color: var(--text-secondary);
-      font-size: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 0.14s ease, color 0.14s ease;
-    }
-
-    .poke-icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .poke-stage-box {
-      position: relative;
-      height: 88px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: radial-gradient(circle at 50% 72%, rgba(224, 86, 45, 0.10), transparent 72%), var(--bg-main);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .poke-stage-box.is-shiny-aura {
-      box-shadow: inset 0 0 16px rgba(250, 204, 21, 0.35);
-      border-color: #EAB308;
-    }
-
-    .poke-stage-ground {
-      position: absolute;
       left: 0;
-      right: 0;
-      bottom: 0;
-      height: 14px;
-      background: repeating-linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0 8px, rgba(5, 150, 105, 0.14) 8px 16px);
-      border-top: 1px dashed rgba(16, 185, 129, 0.35);
+      top: 0;
+      z-index: 880;
       pointer-events: none;
+      user-select: none;
     }
 
-    .poke-stage-canvas {
+    .poke-roamer.is-hidden {
+      display: none;
+    }
+
+    .poke-roam-actor {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      pointer-events: auto;
+      cursor: grab;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .poke-roam-actor.is-dragging {
+      cursor: grabbing;
+    }
+
+    .poke-roam-shadow {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.22);
+      filter: blur(1px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .poke-roam-canvas {
       display: block;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       position: relative;
       z-index: 2;
+      transition: filter 0.2s ease;
+    }
+
+    .poke-roam-actor.is-shiny-aura .poke-roam-canvas {
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.85));
     }
 
     .poke-speech-bubble {
       position: absolute;
-      right: 0;
-      bottom: calc(100% + 10px);
+      left: 50%;
+      bottom: calc(100% + 6px);
+      transform: translateX(-50%);
       width: 236px;
       background: var(--bg-card);
       border: 2px solid var(--text);
@@ -4631,6 +4559,7 @@
       align-items: flex-start;
       gap: 8px;
       z-index: 890;
+      pointer-events: none;
       animation: pokePopIn 0.18s ease-out;
     }
 
@@ -4638,17 +4567,53 @@
       display: flex;
     }
 
+    .poke-speech-bubble.align-left {
+      left: 0;
+      transform: none;
+    }
+
+    .poke-speech-bubble.align-right {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
+
+    .poke-speech-bubble.align-below {
+      bottom: auto;
+      top: calc(100% + 6px);
+    }
+
     .poke-speech-bubble::after {
       content: '';
       position: absolute;
-      right: 26px;
+      left: 50%;
       bottom: -8px;
       width: 12px;
       height: 12px;
       background: var(--bg-card);
       border-right: 2px solid var(--text);
       border-bottom: 2px solid var(--text);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    .poke-speech-bubble.align-left::after {
+      left: 34px;
       transform: rotate(45deg);
+    }
+
+    .poke-speech-bubble.align-right::after {
+      left: auto;
+      right: 34px;
+      transform: rotate(45deg);
+    }
+
+    .poke-speech-bubble.align-below::after {
+      bottom: auto;
+      top: -8px;
+      border-right: none;
+      border-bottom: none;
+      border-left: 2px solid var(--text);
+      border-top: 2px solid var(--text);
     }
 
     .poke-speech-portrait {
@@ -4669,17 +4634,79 @@
       line-height: 1.4;
     }
 
-    .poke-exp-row {
+    .poke-mini-hud {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 879;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      padding: 5px 8px 5px 6px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 10.5px;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+    }
+
+    .poke-mini-hud.poke-evo-flash {
+      animation: pokeEvoGlow 0.9s ease-in-out 2;
+    }
+
+    .poke-mini-port {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
+    }
+
+    .poke-mini-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 78px;
+      max-width: 138px;
+    }
+
+    .poke-mini-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .poke-buddy-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poke-stage-pill {
+      font-size: 9.5px;
       font-weight: 700;
-      color: var(--text-muted);
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      flex-shrink: 0;
+    }
+
+    .poke-stage-pill.is-shiny {
+      background: linear-gradient(135deg, #FEF08A, #FDE047);
+      color: #854D0E;
+      border-color: #EAB308;
     }
 
     .poke-exp-track {
-      height: 6px;
+      height: 4px;
       background: var(--bg-subtle);
       border-radius: 999px;
       overflow: hidden;
@@ -4692,30 +4719,56 @@
       transition: width 0.35s ease;
     }
 
+    .poke-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .poke-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+
+    .poke-icon-btn:hover,
+    .poke-icon-btn.is-active {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
     .poke-float-tag {
       position: absolute;
-      top: 10px;
-      right: 12px;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
       font-size: 12px;
       font-weight: 800;
       color: var(--accent-text);
+      white-space: nowrap;
       pointer-events: none;
       z-index: 5;
       animation: pokeFloatUp 0.9s ease-out forwards;
     }
 
     @keyframes pokeFloatUp {
-      0% { opacity: 1; transform: translateY(0) scale(0.9); }
-      100% { opacity: 0; transform: translateY(-24px) scale(1.1); }
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -26px) scale(1.1); }
     }
 
     @keyframes pokePopIn {
-      0% { opacity: 0; transform: translateY(6px) scale(0.96); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .poke-evo-flash {
-      animation: pokeEvoGlow 0.9s ease-in-out 2;
+      0% { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.96); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
     }
 
     @keyframes pokeEvoGlow {
@@ -4782,7 +4835,101 @@
       flex-shrink: 0;
     }
 
-    /* Poké-Buddy Selector Modal */
+    /* Poké-Buddy Selector & Full PMDCollab Pokédex Modal */
+    .poke-modal-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .poke-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .poke-search-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .poke-search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .poke-dex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .poke-dex-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      border-radius: 10px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text);
+      transition: border-color 0.14s ease, transform 0.12s ease, background 0.14s ease;
+    }
+
+    .poke-dex-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .poke-dex-card.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .poke-dex-card img {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .poke-dex-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .poke-dex-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
     .poke-selector-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -4848,13 +4995,12 @@
     }
 
     @media (max-width: 760px) {
-      .poke-buddy-dock {
+      .poke-mini-hud {
         right: 10px;
-        bottom: 72px;
-        width: 196px;
+        bottom: 68px;
       }
       .poke-speech-bubble {
-        width: 210px;
+        width: 205px;
       }
     }
 
@@ -5366,15 +5512,16 @@
   </div>
 
 
-  <!-- PMDCollab Pixel Art Pokémon Study Buddy -->
-  <div id="poke-buddy-dock" class="poke-buddy-dock" aria-live="polite"></div>
+  <!-- PMDCollab Free-Roaming Pixel Art Pokémon Mascot + Mini HUD -->
+  <div id="poke-roamer" class="poke-roamer" aria-live="polite"></div>
+  <div id="poke-mini-hud" class="poke-mini-hud"></div>
 
-  <!-- Pokémon Buddy Selector & Evolution Modal -->
+  <!-- Pokémon Buddy Selector & Full PMDCollab Pokédex Modal -->
   <div id="poke-selector-modal" class="explanation-modal-overlay" role="dialog" aria-modal="true" aria-label="Chọn Pokémon đồng hành">
-    <div class="explanation-modal-card" style="max-width:820px;">
+    <div class="explanation-modal-card" style="max-width:880px;">
       <div class="explanation-modal-header">
         <div class="explanation-modal-title-box">
-          <span>Đội Hình Pokémon Đồng Hành (PMDCollab Pixel Art)</span>
+          <span>Kho Pokémon Đồng Hành (PMDCollab Pixel Art)</span>
         </div>
         <button type="button" class="explanation-modal-close" id="btn-close-poke-selector" aria-label="Đóng">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -32756,7 +32903,7 @@ ${escapeHtml(noteText)}</div></div>` : '';
       },
       {
         lineId: 'qlda',
-        subjectName: 'Quản lý dự án (Ngài Vịt)',
+        subjectName: 'Quản lý dự án',
         quizId: 'qlda',
         examId: 'qlda',
         stages: [
@@ -32768,10 +32915,13 @@ ${escapeHtml(noteText)}</div></div>` : '';
 
     const PokeBuddy = (() => {
       const PREF_KEY = 'vit_poke_buddy_v1';
+      const PMD_RAW_BASE = 'https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master';
       let prefs = {
         mode: 'auto', // 'auto' | 'manual'
         manualDex: '0054',
-        minimized: false,
+        manualName: 'Psyduck',
+        roamEnabled: true,
+        hidden: false,
         shinyPreview: false,
         petCount: 0,
         lastStages: {}
@@ -32791,10 +32941,118 @@ ${escapeHtml(noteText)}</div></div>` : '';
         if (!src) return null;
         if (!imgCache.has(src)) {
           const im = new Image();
+          im.crossOrigin = 'anonymous';
           im.src = src;
           imgCache.set(src, im);
         }
         return imgCache.get(src);
+      };
+
+      let pmdCatalog = [];
+      let catalogPromise = null;
+      const pendingMeta = new Map();
+      let modalTab = 'pokedex'; // 'pokedex' | 'lines'
+      let dexSearch = '';
+      let dexFilter = 'all'; // 'all' | 'complete' | 'featured'
+      let dexLimit = 60;
+
+      const buildRemotePortraits = (dex) => ({
+        Normal: `${PMD_RAW_BASE}/portrait/${dex}/Normal.png`,
+        Happy: `${PMD_RAW_BASE}/portrait/${dex}/Happy.png`,
+        Joyous: `${PMD_RAW_BASE}/portrait/${dex}/Joyous.png`,
+        Inspired: `${PMD_RAW_BASE}/portrait/${dex}/Inspired.png`,
+        Determined: `${PMD_RAW_BASE}/portrait/${dex}/Determined.png`,
+        Worried: `${PMD_RAW_BASE}/portrait/${dex}/Worried.png`,
+        Stunned: `${PMD_RAW_BASE}/portrait/${dex}/Stunned.png`
+      });
+
+      const loadPmdCatalog = () => {
+        if (pmdCatalog.length) return Promise.resolve(pmdCatalog);
+        if (catalogPromise) return catalogPromise;
+        catalogPromise = fetch('assets/pokemon/pmd_catalog.json')
+          .then(r => (r.ok ? r.json() : []))
+          .then(rows => {
+            pmdCatalog = Array.isArray(rows)
+              ? rows.map(r => ({ dex: r[0], name: r[1], sc: r[2], pc: r[3] }))
+              : [];
+            return pmdCatalog;
+          })
+          .catch(() => []);
+        return catalogPromise;
+      };
+
+      const ensurePokemonMeta = (dex, fallbackName) => {
+        if (!dex) return Promise.resolve(null);
+        if (POKEMON_SPRITE_META[dex]) return Promise.resolve(POKEMON_SPRITE_META[dex]);
+        if (pendingMeta.has(dex)) return pendingMeta.get(dex);
+
+        const p = fetch(`${PMD_RAW_BASE}/sprite/${dex}/AnimData.xml`)
+          .then(r => {
+            if (!r.ok) throw new Error('AnimData not found');
+            return r.text();
+          })
+          .then(xmlText => {
+            const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+            const rawAnims = {};
+            doc.querySelectorAll('Anims > Anim').forEach(node => {
+              const nameEl = node.querySelector('Name');
+              if (!nameEl) return;
+              const aName = nameEl.textContent.trim();
+              const copyEl = node.querySelector('CopyOf');
+              if (copyEl && copyEl.textContent.trim()) {
+                rawAnims[aName] = { copyOf: copyEl.textContent.trim() };
+              } else {
+                const fw = parseInt((node.querySelector('FrameWidth') || {}).textContent, 10) || 32;
+                const fh = parseInt((node.querySelector('FrameHeight') || {}).textContent, 10) || 32;
+                const durs = Array.from(node.querySelectorAll('Durations > Duration'))
+                  .map(d => parseInt(d.textContent, 10) || 10);
+                rawAnims[aName] = {
+                  file: `${PMD_RAW_BASE}/sprite/${dex}/${aName}-Anim.png`,
+                  fw,
+                  fh,
+                  cols: Math.max(1, durs.length || 4),
+                  rows: 8,
+                  durs: durs.length ? durs : [10, 10]
+                };
+              }
+            });
+
+            const resolveAnim = (key, depth = 0) => {
+              const item = rawAnims[key];
+              if (!item || depth > 5) return null;
+              if (item.copyOf) return resolveAnim(item.copyOf, depth + 1);
+              return item;
+            };
+
+            const fallbackAnim = resolveAnim('Walk') || resolveAnim('Idle') || resolveAnim(Object.keys(rawAnims)[0]);
+            const anims = {
+              Idle: resolveAnim('Idle') || fallbackAnim,
+              Walk: resolveAnim('Walk') || fallbackAnim,
+              Hop: resolveAnim('Hop') || resolveAnim('Jump') || fallbackAnim,
+              Hurt: resolveAnim('Hurt') || resolveAnim('Pain') || fallbackAnim,
+              Sleep: resolveAnim('Sleep') || resolveAnim('EventSleep') || fallbackAnim,
+              Attack: resolveAnim('Attack') || resolveAnim('Strike') || resolveAnim('Shoot') || fallbackAnim
+            };
+
+            const catEntry = pmdCatalog.find(c => c.dex === dex);
+            const meta = {
+              name: (catEntry && catEntry.name) || fallbackName || `#${dex}`,
+              anims,
+              portraits: buildRemotePortraits(dex)
+            };
+            POKEMON_SPRITE_META[dex] = meta;
+            pendingMeta.delete(dex);
+            renderMiniHud();
+            renderRoamer();
+            return meta;
+          })
+          .catch(() => {
+            pendingMeta.delete(dex);
+            return null;
+          });
+
+        pendingMeta.set(dex, p);
+        return p;
       };
 
       let curDex = '0054';
@@ -32803,8 +33061,16 @@ ${escapeHtml(noteText)}</div></div>` : '';
       let frameIdx = 0;
       let tickAcc = 0;
       let lastTs = 0;
-      let posX = 0;
-      let walkDir = 1;
+      let roamX = Math.max(48, (window.innerWidth || 1024) - 180);
+      let roamY = Math.max(84, (window.innerHeight || 720) - 180);
+      let targetX = roamX;
+      let targetY = roamY;
+      let facingRow = 0;
+      let roamState = 'idle'; // 'idle' | 'walk' | 'sleep'
+      let nextRoamDecisionTs = Date.now() + 900;
+      let isDragging = false;
+      let dragMoved = false;
+      let dragStartPtrX = 0, dragStartPtrY = 0, dragStartRoamX = 0, dragStartRoamY = 0;
       let lastActivityTs = Date.now();
       let speechTimer = null;
       let rafId = null;
@@ -32852,13 +33118,23 @@ ${escapeHtml(noteText)}</div></div>` : '';
       };
 
       const getCurrentState = () => {
-        if (prefs.mode === 'manual' && POKEMON_SPRITE_META[prefs.manualDex]) {
-          const ownerLine = POKEMON_LINES.find(l => l.stages.some(s => s.dex === prefs.manualDex)) || POKEMON_LINES[4];
+        if (prefs.mode === 'manual') {
+          const dex = prefs.manualDex || '0054';
+          const ownerLine = POKEMON_LINES.find(l => l.stages.some(s => s.dex === dex)) || getActiveContextLine();
           const pct = getLineProgressPct(ownerLine);
-          const idx = ownerLine.stages.findIndex(s => s.dex === prefs.manualDex);
+          const idx = ownerLine.stages.findIndex(s => s.dex === dex);
+          let meta = POKEMON_SPRITE_META[dex];
+          if (!meta) {
+            ensurePokemonMeta(dex, prefs.manualName);
+            meta = {
+              name: prefs.manualName || `#${dex}`,
+              anims: null,
+              portraits: buildRemotePortraits(dex)
+            };
+          }
           return {
-            dex: prefs.manualDex,
-            meta: POKEMON_SPRITE_META[prefs.manualDex],
+            dex,
+            meta,
             line: ownerLine,
             pct,
             stageIdx: Math.max(0, idx),
@@ -32877,15 +33153,35 @@ ${escapeHtml(noteText)}</div></div>` : '';
         };
       };
 
+      const updateBubbleAlignment = () => {
+        const bubble = document.getElementById('poke-speech-bubble');
+        if (!bubble) return;
+        const vw = window.innerWidth || 1024;
+        bubble.classList.remove('align-left', 'align-right', 'align-below');
+        if (roamX < 130) bubble.classList.add('align-left');
+        else if (roamX > vw - 200) bubble.classList.add('align-right');
+        if (roamY < 135) bubble.classList.add('align-below');
+      };
+
       const showSpeech = (text, emotion = 'Happy', duration = 3800) => {
+        if (prefs.hidden) return;
         const bubble = document.getElementById('poke-speech-bubble');
         const pImg = document.getElementById('poke-speech-portrait');
         const tEl = document.getElementById('poke-speech-text');
         if (!bubble || !pImg || !tEl) return;
         const st = getCurrentState();
         const portUrl = (st.meta && st.meta.portraits && (st.meta.portraits[emotion] || st.meta.portraits.Normal)) || '';
-        if (portUrl) pImg.src = portUrl;
+        const normalUrl = (st.meta && st.meta.portraits && st.meta.portraits.Normal) || '';
+        pImg.onerror = () => {
+          if (normalUrl && pImg.src !== normalUrl) pImg.src = normalUrl;
+          else pImg.style.display = 'none';
+        };
+        if (portUrl) {
+          pImg.style.display = '';
+          pImg.src = portUrl;
+        }
         tEl.textContent = text;
+        updateBubbleAlignment();
         bubble.classList.add('is-visible');
         clearTimeout(speechTimer);
         speechTimer = setTimeout(() => {
@@ -32894,12 +33190,12 @@ ${escapeHtml(noteText)}</div></div>` : '';
       };
 
       const spawnFloatTag = (txt) => {
-        const stage = document.getElementById('poke-stage-box');
-        if (!stage) return;
+        const actor = document.getElementById('poke-roam-actor');
+        if (!actor || prefs.hidden) return;
         const el = document.createElement('span');
         el.className = 'poke-float-tag';
         el.textContent = txt;
-        stage.appendChild(el);
+        actor.appendChild(el);
         setTimeout(() => el.remove(), 920);
       };
 
@@ -32910,72 +33206,155 @@ ${escapeHtml(noteText)}</div></div>` : '';
         animLockUntil = holdMs > 0 ? Date.now() + holdMs : 0;
       };
 
-      const renderDock = () => {
-        const dock = document.getElementById('poke-buddy-dock');
-        if (!dock) return;
+      const renderRoamer = () => {
+        const roamer = document.getElementById('poke-roamer');
+        if (!roamer) return;
         const st = getCurrentState();
         curDex = st.dex;
-        const portUrl = (st.meta.portraits && st.meta.portraits.Normal) || '';
 
-        if (prefs.minimized) {
-          dock.classList.add('is-minimized');
-          dock.innerHTML = `
-            <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="pixelated-img" style="width:32px;height:32px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg-main);" />
-            <span class="poke-buddy-name">${escapeHtml(st.meta.name)}</span>
-            <span class="poke-stage-pill ${st.isShiny ? 'is-shiny' : ''}">${st.isShiny ? '★' : `Lv.${st.stageIdx + 1}`}</span>
-          `;
-          dock.onclick = () => {
-            prefs.minimized = false;
-            savePrefs();
-            SoundFX.click();
-            renderDock();
-          };
+        if (prefs.hidden) {
+          roamer.classList.add('is-hidden');
           return;
         }
+        roamer.classList.remove('is-hidden');
 
-        dock.classList.remove('is-minimized');
-        dock.onclick = null;
-        dock.innerHTML = `
-          <div class="poke-speech-bubble" id="poke-speech-bubble">
-            <img src="${portUrl}" alt="" class="poke-speech-portrait" id="poke-speech-portrait" />
-            <div class="poke-speech-text" id="poke-speech-text"></div>
-          </div>
-          <div class="poke-buddy-head">
-            <div class="poke-buddy-name-wrap">
-              <span class="poke-buddy-name">${escapeHtml(st.meta.name)}</span>
-              <span class="poke-stage-pill ${st.isShiny ? 'is-shiny' : ''}">${st.isShiny ? '★ Shiny' : `Cấp ${st.stageIdx + 1}`}</span>
+        const existingActor = document.getElementById('poke-roam-actor');
+        if (!existingActor) {
+          const portUrl = (st.meta.portraits && st.meta.portraits.Normal) || '';
+          roamer.innerHTML = `
+            <div class="poke-roam-actor ${st.isShiny ? 'is-shiny-aura' : ''}" id="poke-roam-actor" title="Nhấn để vuốt ve · Kéo để di chuyển · Nhấp đúp để đổi Pokémon">
+              <div class="poke-speech-bubble" id="poke-speech-bubble">
+                <img src="${portUrl}" alt="" class="poke-speech-portrait" id="poke-speech-portrait" />
+                <div class="poke-speech-text" id="poke-speech-text"></div>
+              </div>
+              <div class="poke-roam-shadow"></div>
+              <canvas id="poke-roam-canvas" class="poke-roam-canvas" width="92" height="92"></canvas>
+            </div>
+          `;
+          const actor = document.getElementById('poke-roam-actor');
+          if (actor) {
+            actor.addEventListener('pointerdown', (e) => {
+              if (e.button !== 0) return;
+              isDragging = true;
+              dragMoved = false;
+              dragStartPtrX = e.clientX;
+              dragStartPtrY = e.clientY;
+              dragStartRoamX = roamX;
+              dragStartRoamY = roamY;
+              actor.classList.add('is-dragging');
+              if (actor.setPointerCapture) {
+                try { actor.setPointerCapture(e.pointerId); } catch (_) {}
+              }
+            });
+            actor.addEventListener('pointermove', (e) => {
+              if (!isDragging) return;
+              const dx = e.clientX - dragStartPtrX;
+              const dy = e.clientY - dragStartPtrY;
+              if (Math.hypot(dx, dy) > 6) dragMoved = true;
+              if (dragMoved) {
+                const vw = window.innerWidth || 1024;
+                const vh = window.innerHeight || 720;
+                roamX = Math.max(8, Math.min(vw - 100, dragStartRoamX + dx));
+                roamY = Math.max(56, Math.min(vh - 104, dragStartRoamY + dy));
+                targetX = roamX;
+                targetY = roamY;
+              }
+            });
+            const endDrag = (e) => {
+              if (!isDragging) return;
+              isDragging = false;
+              actor.classList.remove('is-dragging');
+              if (actor.releasePointerCapture) {
+                try { actor.releasePointerCapture(e.pointerId); } catch (_) {}
+              }
+              if (!dragMoved) {
+                pet();
+              } else {
+                roamState = 'idle';
+                nextRoamDecisionTs = Date.now() + 2600;
+              }
+            };
+            actor.addEventListener('pointerup', endDrag);
+            actor.addEventListener('pointercancel', endDrag);
+            actor.addEventListener('dblclick', (e) => {
+              e.stopPropagation();
+              openSelectorModal();
+            });
+          }
+        } else {
+          existingActor.classList.toggle('is-shiny-aura', !!st.isShiny);
+        }
+        roamer.style.left = `${Math.round(roamX)}px`;
+        roamer.style.top = `${Math.round(roamY)}px`;
+      };
+
+      const renderMiniHud = () => {
+        const hud = document.getElementById('poke-mini-hud');
+        if (!hud) return;
+        const st = getCurrentState();
+        const portUrl = (st.meta.portraits && st.meta.portraits.Normal) || '';
+        const modeLabel = prefs.mode === 'manual' ? `#${st.dex}` : `Lv.${st.stageIdx + 1}`;
+        const pillText = st.isShiny ? '★' : modeLabel;
+
+        if (prefs.hidden) {
+          hud.innerHTML = `
+            <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="poke-mini-port" onerror="this.style.visibility='hidden'" />
+            <span class="poke-buddy-name">${escapeHtml(st.meta.name)}</span>
+            <button type="button" class="poke-icon-btn" id="btn-poke-toggle-hide" title="Hiện Pokémon đi dạo">👁️</button>
+            <button type="button" class="poke-icon-btn" id="btn-poke-open-sel" title="Kho Pokémon PMDCollab">🐾</button>
+          `;
+        } else {
+          hud.innerHTML = `
+            <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="poke-mini-port" onerror="this.style.visibility='hidden'" />
+            <div class="poke-mini-info">
+              <div class="poke-mini-top">
+                <span class="poke-buddy-name">${escapeHtml(st.meta.name)}</span>
+                <span class="poke-stage-pill ${st.isShiny ? 'is-shiny' : ''}">${pillText}</span>
+              </div>
+              <div class="poke-exp-track" title="${escapeHtml(st.line.subjectName)} · ${st.pct}% EXP">
+                <div class="poke-exp-fill" style="width:${Math.min(100, st.pct)}%"></div>
+              </div>
             </div>
             <div class="poke-head-actions">
-              <button type="button" class="poke-icon-btn" id="btn-poke-open-sel" title="Đổi Pokémon & Xem tiến hóa">🐾</button>
-              <button type="button" class="poke-icon-btn" id="btn-poke-min" title="Thu gọn">–</button>
+              <button type="button" class="poke-icon-btn" id="btn-poke-open-sel" title="Chọn toàn bộ Pokémon PMDCollab">🐾</button>
+              <button type="button" class="poke-icon-btn ${prefs.roamEnabled ? 'is-active' : ''}" id="btn-poke-toggle-roam" title="${prefs.roamEnabled ? 'Đang tự do đi dạo (nhấn để nghỉ)' : 'Đang đứng nghỉ (nhấn để đi dạo)'}">${prefs.roamEnabled ? '🚶' : '⏸'}</button>
+              <button type="button" class="poke-icon-btn" id="btn-poke-toggle-hide" title="Ẩn Pokémon">👁️</button>
             </div>
-          </div>
-          <div class="poke-stage-box ${st.isShiny ? 'is-shiny-aura' : ''}" id="poke-stage-box" title="Nhấn để vuốt ve ${escapeHtml(st.meta.name)}!">
-            <div class="poke-stage-ground"></div>
-            <canvas id="poke-stage-canvas" class="poke-stage-canvas" width="160" height="76"></canvas>
-          </div>
-          <div class="poke-exp-row">
-            <span>${escapeHtml(st.line.subjectName)}</span>
-            <span>${st.pct}% EXP</span>
-          </div>
-          <div class="poke-exp-track"><div class="poke-exp-fill" style="width:${Math.min(100, st.pct)}%"></div></div>
-        `;
+          `;
+        }
 
-        const stageBox = document.getElementById('poke-stage-box');
-        if (stageBox) stageBox.addEventListener('click', () => pet());
-        const btnMin = document.getElementById('btn-poke-min');
-        if (btnMin) btnMin.addEventListener('click', (e) => {
-          e.stopPropagation();
-          prefs.minimized = true;
-          savePrefs();
-          SoundFX.click();
-          renderDock();
-        });
         const btnSel = document.getElementById('btn-poke-open-sel');
-        if (btnSel) btnSel.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openSelectorModal();
-        });
+        if (btnSel) btnSel.addEventListener('click', (e) => { e.stopPropagation(); openSelectorModal(); });
+        const btnRoam = document.getElementById('btn-poke-toggle-roam');
+        if (btnRoam) btnRoam.addEventListener('click', (e) => { e.stopPropagation(); toggleRoam(); });
+        const btnHide = document.getElementById('btn-poke-toggle-hide');
+        if (btnHide) btnHide.addEventListener('click', (e) => { e.stopPropagation(); toggleHidden(); });
+      };
+
+      const renderDock = () => {
+        renderRoamer();
+        renderMiniHud();
+      };
+
+      const toggleRoam = () => {
+        prefs.roamEnabled = !prefs.roamEnabled;
+        savePrefs();
+        SoundFX.click();
+        if (!prefs.roamEnabled) {
+          roamState = 'idle';
+          curAnim = 'Idle';
+          facingRow = 0;
+        } else {
+          nextRoamDecisionTs = Date.now() + 300;
+        }
+        renderMiniHud();
+      };
+
+      const toggleHidden = () => {
+        prefs.hidden = !prefs.hidden;
+        savePrefs();
+        SoundFX.click();
+        renderDock();
       };
 
       const pet = () => {
@@ -32987,9 +33366,9 @@ ${escapeHtml(noteText)}</div></div>` : '';
         spawnFloatTag('❤️');
         const st = getCurrentState();
         const lines = [
-          `Ngài Vịt cố lên! ${st.meta.name} đang tiếp sức cho Ngài nè!`,
-          `Quá đỉnh luôn Ngài Vịt ơi! (${prefs.petCount} lần vuốt ve ❤️)`,
-          `Làm thêm vài câu nữa là ${st.meta.name} đủ EXP tiến hóa đó Ngài Vịt!`
+          `Cố lên nào Nhà huấn luyện! ${st.meta.name} luôn đồng hành cùng bạn!`,
+          `Tuyệt vời lắm chủ nhân! (${prefs.petCount} lần vuốt ve ❤️)`,
+          `Làm thêm vài câu nữa để tăng EXP cho ${st.meta.name} nhé bạn!`
         ];
         showSpeech(lines[prefs.petCount % lines.length], 'Happy', 3200);
       };
@@ -33003,23 +33382,42 @@ ${escapeHtml(noteText)}</div></div>` : '';
           savePrefs();
           playAnim('Attack', 2400);
           spawnFloatTag('✨ TIẾN HÓA!');
-          const dock = document.getElementById('poke-buddy-dock');
-          if (dock) {
-            dock.classList.add('poke-evo-flash');
-            setTimeout(() => dock.classList.remove('poke-evo-flash'), 2000);
+          const hud = document.getElementById('poke-mini-hud');
+          if (hud) {
+            hud.classList.add('poke-evo-flash');
+            setTimeout(() => hud.classList.remove('poke-evo-flash'), 2000);
           }
-          showSpeech(`Tuyệt vời Ngài Vịt! Đồng hành đã tiến hóa thành ${st.meta.name}!`, 'Joyous', 5000);
+          showSpeech(`Tuyệt vời Nhà huấn luyện! Đồng hành đã tiến hóa thành ${st.meta.name}!`, 'Joyous', 5000);
         } else if (prev === undefined) {
           prefs.lastStages[st.line.lineId] = st.stageIdx;
           savePrefs();
         }
       };
 
+      const pickNewWaypoint = () => {
+        const vw = window.innerWidth || 1024;
+        const vh = window.innerHeight || 720;
+        const minX = 24;
+        const maxX = Math.max(minX + 40, vw - 116);
+        const minY = 68;
+        const maxY = Math.max(minY + 40, vh - 116);
+        targetX = minX + Math.random() * (maxX - minX);
+        targetY = minY + Math.random() * (maxY - minY);
+      };
+
+      const angleToPmdRow = (dx, dy) => {
+        // PMDCollab 8-dir order: 0=S, 1=SE, 2=E, 3=NE, 4=N, 5=NW, 6=W, 7=SW
+        const deg = (Math.atan2(dy, dx) * 180) / Math.PI; // 0=E, 90=S, -90=N, 180=W
+        const shifted = (90 - deg + 360) % 360;
+        return Math.round(shifted / 45) % 8;
+      };
+
       const loop = (ts) => {
         rafId = requestAnimationFrame(loop);
-        if (prefs.minimized) return;
-        const canvas = document.getElementById('poke-stage-canvas');
-        if (!canvas) return;
+        if (prefs.hidden) return;
+        const roamer = document.getElementById('poke-roamer');
+        const canvas = document.getElementById('poke-roam-canvas');
+        if (!roamer || !canvas) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
@@ -33028,83 +33426,192 @@ ${escapeHtml(noteText)}</div></div>` : '';
         lastTs = ts;
 
         const now = Date.now();
-        if (now > animLockUntil) {
+        const vw = window.innerWidth || 1024;
+        const vh = window.innerHeight || 720;
+        roamX = Math.max(8, Math.min(vw - 100, roamX));
+        roamY = Math.max(56, Math.min(vh - 104, roamY));
+
+        if (!isDragging && now > animLockUntil) {
           if (now - lastActivityTs > 75000) {
             if (curAnim !== 'Sleep') {
+              roamState = 'sleep';
               curAnim = 'Sleep';
               frameIdx = 0;
               tickAcc = 0;
+              facingRow = 0;
               spawnFloatTag('Zzz');
             }
           } else if (curAnim === 'Sleep' || curAnim === 'Hurt' || curAnim === 'Hop' || curAnim === 'Attack') {
+            roamState = 'idle';
             curAnim = 'Idle';
             frameIdx = 0;
             tickAcc = 0;
-          } else if (curAnim === 'Idle' && Math.random() < 0.004) {
-            curAnim = 'Walk';
-            frameIdx = 0;
-            tickAcc = 0;
-            animLockUntil = now + 2600;
-          } else if (curAnim === 'Walk') {
+            nextRoamDecisionTs = now + 1500;
+          } else if (prefs.roamEnabled) {
+            if (roamState === 'idle' && now >= nextRoamDecisionTs) {
+              pickNewWaypoint();
+              roamState = 'walk';
+              curAnim = 'Walk';
+              frameIdx = 0;
+              tickAcc = 0;
+            } else if (roamState === 'walk') {
+              const dx = targetX - roamX;
+              const dy = targetY - roamY;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 6) {
+                roamState = 'idle';
+                curAnim = 'Idle';
+                frameIdx = 0;
+                tickAcc = 0;
+                facingRow = 0;
+                nextRoamDecisionTs = now + 2200 + Math.random() * 3000;
+              } else {
+                const step = (56 * dt) / 1000;
+                roamX += (dx / dist) * Math.min(step, dist);
+                roamY += (dy / dist) * Math.min(step, dist);
+                facingRow = angleToPmdRow(dx, dy);
+              }
+            }
+          } else if (curAnim !== 'Idle') {
+            roamState = 'idle';
             curAnim = 'Idle';
-            frameIdx = 0;
-            tickAcc = 0;
+            facingRow = 0;
           }
         }
 
+        roamer.style.left = `${Math.round(roamX)}px`;
+        roamer.style.top = `${Math.round(roamY)}px`;
+        updateBubbleAlignment();
+
         const meta = POKEMON_SPRITE_META[curDex];
         if (!meta || !meta.anims) return;
-        const anim = meta.anims[curAnim] || meta.anims.Idle;
-        if (!anim) return;
+        const anim = meta.anims[curAnim] || meta.anims.Idle || meta.anims.Walk;
+        if (!anim || !anim.file) return;
 
         const sheet = getSheetImg(anim.file);
         if (!sheet || !sheet.complete || !sheet.naturalWidth) return;
 
-        // Advance frame according to AnimData.xml duration (1 tick ~ 16.67ms)
-        const durMs = ((anim.durs && anim.durs[frameIdx % anim.durs.length]) || 10) * 18;
+        const maxCols = Math.max(1, Math.floor(sheet.naturalWidth / anim.fw));
+        const maxRows = Math.max(1, Math.floor(sheet.naturalHeight / anim.fh));
+        const durArr = anim.durs && anim.durs.length ? anim.durs : [10];
+        const durMs = (durArr[frameIdx % durArr.length] || 10) * 18;
         tickAcc += dt;
         if (tickAcc >= durMs) {
           tickAcc -= durMs;
-          frameIdx = (frameIdx + 1) % anim.cols;
+          frameIdx = (frameIdx + 1) % maxCols;
         }
 
-        // Gentle horizontal patrol during Walk
-        if (curAnim === 'Walk') {
-          posX += walkDir * 0.45;
-          if (posX > 36) { posX = 36; walkDir = -1; }
-          if (posX < -36) { posX = -36; walkDir = 1; }
-        }
-
-        // Direction row: Row 0 = Down/Front, Row 2 = Right, Row 6 = Left (clamped safely)
-        let desiredRow = 0;
-        if (curAnim === 'Walk' && anim.rows >= 7) {
-          desiredRow = walkDir >= 0 ? 2 : 6;
-        }
-        const row = Math.min(desiredRow, anim.rows - 1);
-        const col = frameIdx % anim.cols;
+        const row = curAnim === 'Sleep' ? 0 : Math.min(facingRow, maxRows - 1);
+        const col = frameIdx % maxCols;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.imageSmoothingEnabled = false;
-        const scale = anim.fh > 48 ? 1.35 : 1.75;
+        const maxDim = Math.max(anim.fw, anim.fh);
+        const scale = maxDim > 64 ? 1.0 : (maxDim > 44 ? 1.35 : 1.75);
         const dw = Math.round(anim.fw * scale);
         const dh = Math.round(anim.fh * scale);
-        const dx = Math.round(canvas.width / 2 - dw / 2 + posX);
+        const dx = Math.round(canvas.width / 2 - dw / 2);
         const dy = Math.round(canvas.height - dh - 4);
         ctx.drawImage(sheet, col * anim.fw, row * anim.fh, anim.fw, anim.fh, dx, dy, dw, dh);
+      };
+
+      const renderPokedexGrid = () => {
+        const grid = document.getElementById('poke-dex-grid');
+        const moreWrap = document.getElementById('poke-dex-more');
+        const countEl = document.getElementById('poke-dex-count');
+        if (!grid) return;
+
+        if (!pmdCatalog.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--text-muted);">Đang tải danh sách Pokémon từ PMDCollab...</div>';
+          return;
+        }
+
+        const q = dexSearch.trim().toLowerCase();
+        const featuredSet = new Set(Object.keys(POKEMON_SPRITE_META));
+        const filtered = pmdCatalog.filter(item => {
+          if (dexFilter === 'complete' && !(item.sc >= 2 && item.pc >= 2)) return false;
+          if (dexFilter === 'featured' && !featuredSet.has(item.dex)) return false;
+          if (!q) return true;
+          return item.name.toLowerCase().includes(q) || item.dex.includes(q);
+        });
+
+        if (countEl) countEl.textContent = `${filtered.length} / ${pmdCatalog.length} Pokémon`;
+
+        const visible = filtered.slice(0, dexLimit);
+        grid.innerHTML = visible.map(item => {
+          const isPicked = prefs.mode === 'manual' && prefs.manualDex === item.dex;
+          const localMeta = POKEMON_SPRITE_META[item.dex];
+          const portUrl = (localMeta && localMeta.portraits && localMeta.portraits.Normal)
+            || `${PMD_RAW_BASE}/portrait/${item.dex}/Normal.png`;
+          return `
+            <button type="button" class="poke-dex-card ${isPicked ? 'is-active' : ''}" onclick="PokeBuddy.pickManual('${item.dex}', '${escapeHtml(item.name).replace(/'/g, '&#39;')}')">
+              <img loading="lazy" src="${portUrl}" alt="${escapeHtml(item.name)}" onerror="this.style.opacity='0.25'" />
+              <span class="poke-dex-num">#${item.dex}${item.sc >= 2 ? ' ★' : ''}</span>
+              <span class="poke-dex-name">${escapeHtml(item.name)}</span>
+            </button>
+          `;
+        }).join('');
+
+        if (moreWrap) {
+          if (filtered.length > dexLimit) {
+            moreWrap.innerHTML = `<button type="button" class="ooad-prompt-toggle" id="btn-poke-load-more">Xem thêm (${filtered.length - dexLimit} Pokémon nữa)</button>`;
+            const btnMore = document.getElementById('btn-poke-load-more');
+            if (btnMore) btnMore.onclick = () => { dexLimit += 80; renderPokedexGrid(); };
+          } else {
+            moreWrap.innerHTML = '';
+          }
+        }
       };
 
       const renderSelectorBody = () => {
         const body = document.getElementById('poke-selector-body');
         if (!body) return;
+
+        const topBar = `
+          <div class="poke-modal-tabs">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="ooad-prompt-toggle ${modalTab === 'pokedex' ? 'is-active' : ''}" onclick="PokeBuddy.setModalTab('pokedex')">Kho PMDCollab (${pmdCatalog.length || '960+'})</button>
+              <button type="button" class="ooad-prompt-toggle ${modalTab === 'lines' ? 'is-active' : ''}" onclick="PokeBuddy.setModalTab('lines')">Tiến hóa theo môn</button>
+              <button type="button" class="ooad-prompt-toggle ${prefs.mode === 'auto' ? 'is-active' : ''}" onclick="PokeBuddy.setMode('auto')">Tự động theo môn</button>
+            </div>
+            <button type="button" class="ooad-prompt-toggle ${prefs.shinyPreview ? 'is-active' : ''}" onclick="PokeBuddy.toggleShinyPreview()">✨ Hiệu ứng Shiny</button>
+          </div>
+        `;
+
+        if (modalTab === 'pokedex') {
+          body.innerHTML = `
+            ${topBar}
+            <div class="poke-search-bar">
+              <input type="text" id="poke-dex-search" class="poke-search-input" value="${escapeHtml(dexSearch)}" placeholder="Tìm tên hoặc mã số Pokémon (vd: Lucario, Gengar, Eevee, 0025...)" />
+              <button type="button" class="ooad-prompt-toggle ${dexFilter === 'all' ? 'is-active' : ''}" onclick="PokeBuddy.setDexFilter('all')">Tất cả</button>
+              <button type="button" class="ooad-prompt-toggle ${dexFilter === 'complete' ? 'is-active' : ''}" onclick="PokeBuddy.setDexFilter('complete')">Hoàn chỉnh ★</button>
+              <button type="button" class="ooad-prompt-toggle" onclick="PokeBuddy.pickRandom()">🎲 Ngẫu nhiên</button>
+              <span id="poke-dex-count" style="font-size:12px;font-weight:700;color:var(--text-muted);"></span>
+            </div>
+            <div id="poke-dex-grid" class="poke-dex-grid"></div>
+            <div id="poke-dex-more" style="display:flex;justify-content:center;margin-top:10px;"></div>
+          `;
+          const input = document.getElementById('poke-dex-search');
+          if (input) {
+            input.addEventListener('input', (e) => {
+              dexSearch = e.target.value;
+              dexLimit = 60;
+              renderPokedexGrid();
+            });
+          }
+          loadPmdCatalog().then(() => renderPokedexGrid());
+          return;
+        }
+
         const cardsHtml = POKEMON_LINES.map(line => {
           const res = resolveStageForLine(line);
-          const stagesHtml = line.stages.map((s, idx) => {
+          const stagesHtml = line.stages.map(s => {
             const meta = POKEMON_SPRITE_META[s.dex];
             const port = (meta && meta.portraits && meta.portraits.Normal) || '';
             const isPicked = prefs.mode === 'manual' && prefs.manualDex === s.dex;
             const isAutoCur = prefs.mode === 'auto' && res.stage.dex === s.dex;
             return `
-              <button type="button" class="poke-pick-btn ${(isPicked || isAutoCur) ? 'is-active' : ''}" onclick="PokeBuddy.pickManual('${s.dex}')">
+              <button type="button" class="poke-pick-btn ${(isPicked || isAutoCur) ? 'is-active' : ''}" onclick="PokeBuddy.pickManual('${s.dex}', '${escapeHtml(s.label)}')">
                 <img src="${port}" alt="${escapeHtml(s.label)}" />
                 <span>${escapeHtml(s.label)} <small style="opacity:.78;">(${s.minPct}%)</small></span>
               </button>
@@ -33121,22 +33628,26 @@ ${escapeHtml(noteText)}</div></div>` : '';
           `;
         }).join('');
 
-        body.innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="ooad-prompt-toggle ${prefs.mode === 'auto' ? 'is-active' : ''}" onclick="PokeBuddy.setMode('auto')">Tự động theo môn &amp; tiến hóa</button>
-              <button type="button" class="ooad-prompt-toggle ${prefs.mode === 'manual' ? 'is-active' : ''}" onclick="PokeBuddy.setMode('manual')">Chọn Pokémon cố định</button>
-            </div>
-            <button type="button" class="ooad-prompt-toggle ${prefs.shinyPreview ? 'is-active' : ''}" onclick="PokeBuddy.toggleShinyPreview()">✨ Hiệu ứng Shiny (mở khóa 100%)</button>
-          </div>
-          <div class="poke-selector-grid">${cardsHtml}</div>
-        `;
+        body.innerHTML = `${topBar}<div class="poke-selector-grid">${cardsHtml}</div>`;
       };
 
       const openSelectorModal = () => {
         SoundFX.click();
         renderSelectorBody();
         openOverlayModal('poke-selector-modal');
+      };
+
+      const setModalTab = (tab) => {
+        modalTab = tab;
+        SoundFX.click();
+        renderSelectorBody();
+      };
+
+      const setDexFilter = (f) => {
+        dexFilter = f;
+        dexLimit = 60;
+        SoundFX.click();
+        renderSelectorBody();
       };
 
       const setMode = (m) => {
@@ -33147,16 +33658,31 @@ ${escapeHtml(noteText)}</div></div>` : '';
         renderDock();
       };
 
-      const pickManual = (dex) => {
+      const pickManual = (dex, name) => {
         prefs.mode = 'manual';
         prefs.manualDex = dex;
+        if (name) prefs.manualName = name;
+        prefs.hidden = false;
         savePrefs();
         SoundFX.click();
+        ensurePokemonMeta(dex, name).then(meta => {
+          renderDock();
+          playAnim('Hop', 1200);
+          const label = (meta && meta.name) || name || `#${dex}`;
+          showSpeech(`${label} sẵn sàng đồng hành cùng Nhà huấn luyện!`, 'Happy', 3200);
+        });
         renderSelectorBody();
         renderDock();
-        playAnim('Hop', 1200);
-        const meta = POKEMON_SPRITE_META[dex];
-        if (meta) showSpeech(`${meta.name} sẵn sàng đồng hành cùng Ngài Vịt!`, 'Happy', 3200);
+      };
+
+      const pickRandom = () => {
+        loadPmdCatalog().then(list => {
+          if (!list.length) return;
+          const pool = list.filter(x => x.sc >= 2 && x.pc >= 2);
+          const src = pool.length ? pool : list;
+          const pick = src[Math.floor(Math.random() * src.length)];
+          if (pick) pickManual(pick.dex, pick.name);
+        });
       };
 
       const toggleShinyPreview = () => {
@@ -33177,11 +33703,11 @@ ${escapeHtml(noteText)}</div></div>` : '';
         if (combo >= 3) {
           playAnim('Attack', 1600);
           spawnFloatTag(`🔥 Combo x${combo}!`);
-          showSpeech(`Combo x${combo} quá khét Ngài Vịt ơi! Tiến lên!`, 'Joyous', 3600);
+          showSpeech(`Combo x${combo} quá ấn tượng, Nhà huấn luyện ơi! Tiến lên!`, 'Joyous', 3600);
         } else {
           playAnim('Hop', 1200);
           spawnFloatTag('+EXP');
-          showSpeech('Chuẩn không cần chỉnh, Ngài Vịt!', 'Happy', 2600);
+          showSpeech('Chuẩn xác tuyệt đối! Tiếp tục phát huy nhé bạn!', 'Happy', 2600);
         }
         renderDock();
         checkEvolution();
@@ -33190,14 +33716,14 @@ ${escapeHtml(noteText)}</div></div>` : '';
       const onWrong = () => {
         lastActivityTs = Date.now();
         playAnim('Hurt', 1300);
-        showSpeech('Hơi trượt xíu thôi Ngài Vịt, bấm Gợi ý để xem phân tích nhé!', 'Worried', 3600);
+        showSpeech('Hơi lệch một chút thôi bạn ơi, bấm Gợi ý để xem phân tích nhé!', 'Worried', 3600);
       };
 
       const onMastered = () => {
         lastActivityTs = Date.now();
         playAnim('Hop', 1600);
         spawnFloatTag('+EXP ★');
-        showSpeech('Hoàn thành thêm một mục ôn tập! Ngài Vịt xuất sắc!', 'Joyous', 3600);
+        showSpeech('Hoàn thành thêm một mục ôn tập! Chủ nhân xuất sắc lắm!', 'Joyous', 3600);
         renderDock();
         checkEvolution();
       };
@@ -33215,13 +33741,13 @@ ${escapeHtml(noteText)}</div></div>` : '';
         const emotion = status === 'correct' ? 'Joyous' : (status === 'wrong' ? 'Worried' : 'Inspired');
         const portUrl = (st.meta && st.meta.portraits && (st.meta.portraits[emotion] || st.meta.portraits.Normal)) || '';
         const msg = status === 'correct'
-          ? `Tuyệt vời Ngài Vịt! ${st.meta.name} rất tự hào về câu trả lời vừa rồi.`
+          ? `Tuyệt vời! ${st.meta.name} rất tự hào về câu trả lời vừa rồi của bạn.`
           : (status === 'wrong'
-            ? `Đừng lo Ngài Vịt, ${st.meta.name} đã mở sẵn phân tích lý thuyết bên dưới để mình nhớ chắc câu này!`
-            : `${st.meta.name} gợi ý nhanh phần trọng tâm "${topic || 'kiến thức này'}" cho Ngài Vịt:`);
+            ? `Đừng lo Nhà huấn luyện, ${st.meta.name} đã mở sẵn phân tích lý thuyết bên dưới để mình nhớ chắc câu này!`
+            : `${st.meta.name} gợi ý nhanh phần trọng tâm "${topic || 'kiến thức này'}" cho bạn:`);
         return `
           <div class="pmd-portrait-banner">
-            <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="pmd-portrait-frame" />
+            <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="pmd-portrait-frame" onerror="this.style.display='none'" />
             <div class="pmd-portrait-meta">
               <div class="pmd-portrait-speaker">${escapeHtml(st.meta.name)} · Trợ lý Ôn thi</div>
               <div>${escapeHtml(msg)}</div>
@@ -33234,7 +33760,7 @@ ${escapeHtml(noteText)}</div></div>` : '';
         const st = getCurrentState();
         const portUrl = (st.meta && st.meta.portraits && (st.meta.portraits[emotion] || st.meta.portraits.Normal)) || '';
         if (!portUrl) return '';
-        return `<img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="pixelated-img" style="width:48px;height:48px;border-radius:8px;border:1.5px solid var(--text);background:var(--bg-card);flex-shrink:0;" />`;
+        return `<img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="pixelated-img" style="width:48px;height:48px;border-radius:8px;border:1.5px solid var(--text);background:var(--bg-card);flex-shrink:0;" onerror="this.style.display='none'" />`;
       };
 
       const init = () => {
@@ -33247,6 +33773,10 @@ ${escapeHtml(noteText)}</div></div>` : '';
         ['pointerdown', 'keydown'].forEach(ev => {
           document.addEventListener(ev, () => { lastActivityTs = Date.now(); }, { passive: true });
         });
+        loadPmdCatalog();
+        if (prefs.mode === 'manual' && prefs.manualDex) {
+          ensurePokemonMeta(prefs.manualDex, prefs.manualName);
+        }
         renderDock();
         if (!rafId) rafId = requestAnimationFrame(loop);
       };
@@ -33258,7 +33788,12 @@ ${escapeHtml(noteText)}</div></div>` : '';
         onWrong,
         onMastered,
         setMode,
+        setModalTab,
+        setDexFilter,
         pickManual,
+        pickRandom,
+        toggleRoam,
+        toggleHidden,
         toggleShinyPreview,
         getExamPortraitUrl,
         getPortraitBannerHtml,
