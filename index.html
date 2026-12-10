@@ -3627,6 +3627,7 @@
       font-size: 13.5px;
       color: var(--text-secondary);
       line-height: 1.6;
+      white-space: pre-line;
       border-top: 1px dashed var(--border);
       padding-top: 12px;
     }
@@ -20908,50 +20909,78 @@
     "hasGuide": true,
     "topics": [
       {
-        "title": "1. Use Case & Yêu cầu (OOAD 4)",
+        "title": "1. Tư duy Hướng đối tượng & Tổng quan UML (Ch.1–3)",
         "items": [
-          "Xác định Actor chính/phụ và Use Case từ đặc tả nghiệp vụ.",
-          "Quan hệ: <<include>> (bắt buộc luôn gọi), <<extend>> (tùy chọn tại Extension Point), Generalization (kế thừa Actor/Use Case: lớp con kế thừa toàn bộ liên kết của lớp cha)."
+          "Hướng chức năng (System = algorithms + data structures) tách rời dữ liệu và hàm; Hướng đối tượng (System = Σ objects, Object = state + behaviour + identity) đóng gói trạng thái và hành vi.",
+          "4 trụ cột OOP: Encapsulation (che giấu thông tin qua visibility), Inheritance (tái sử dụng), Polymorphism (liên kết động — dynamic linking), Abstraction (abstract class / abstract method).",
+          "5 góc nhìn UML: User Views (Use Case), Static view (Class/Object), Dynamic view (Activity/State/Sequence/Collaboration), Architectural view (Package/Component), Deployment view.",
+          "Cơ chế mở rộng UML: Stereotypes (<<...>>), Tagged values ({tag=val}), Notes, Constraints (OCL hoặc {xor}).",
+          "Analysis (nhấn mạnh 'What' — điều tra miền bài toán, khái niệm domain) vs Design (nhấn mạnh 'How' — giải pháp phần mềm dẫn hướng cài đặt)."
         ]
       },
       {
-        "title": "2. Cấu trúc Tĩnh & Class Diagram (OOAD 5)",
+        "title": "2. Yêu cầu & Use Case Diagram (Ch.4)",
         "items": [
-          "Association (bội số 1..*, 0..1), ràng buộc {xor} khi đối tượng chỉ tham gia 1 trong nhiều liên kết, tự liên kết (self-association).",
-          "Aggregation (thoi rỗng — tồn tại độc lập) vs Composition (thoi đặc — phụ thuộc vòng đời).",
-          "Chuyển Class Diagram sang CSDL quan hệ: tách bảng trung gian cho M-N; 3 cách ánh xạ kế thừa."
+          "5 bước lập Use Case Diagram: (1) Định ranh giới hệ thống → (2) Xác định Actor → (3) Xác định Use Case (tên bắt đầu bằng động từ) → (4) Xác định quan hệ → (5) Kiểm chứng.",
+          "Mẫu đặc tả Use Case chuẩn: Use-case name, Actors, Objective, References, Pre/Post-conditions, Main interactions (2 cột: Actions of actor / Actions of system), Exceptional interactions.",
+          "Quan hệ <<include>>: hành vi bắt buộc luôn được gọi từ Use Case gốc (mũi tên hướng từ gốc → bị gọi).",
+          "Quan hệ <<extend>>: hành vi tùy chọn/ngoại lệ tại Extension Point (mũi tên hướng từ mở rộng → gốc); Actor nối với Use Case gốc mặc nhiên thực hiện được các phần mở rộng.",
+          "Generalization giữa Actor hoặc Use Case: lớp con kế thừa toàn bộ liên kết và hành vi của lớp cha."
         ]
       },
       {
-        "title": "3. Mô hình Động: Interaction, Activity & State (OOAD 6)",
+        "title": "3. Cấu trúc Tĩnh — Class & Object Diagram (Ch.5)",
         "items": [
-          "Sequence Diagram: Lifeline, Activation bar, Sync/Async message, khung alt (if-else), opt (if đơn), loop (vòng lặp).",
-          "Activity Diagram: Swimlane phân vai, Fork/Join (song song), Decision/Merge.",
-          "State Machine Diagram: Trạng thái, sự kiện chuyển trạng thái, Guard condition [điều kiện]."
+          "Analysis Class Diagram (lớp khái niệm miền bài toán) vs Design Class Diagram (bổ sung kiểu dữ liệu, visibility +, -, #, ~, chữ ký phương thức, hướng điều hướng).",
+          "Thuộc tính dẫn xuất (/derivedAttribute) tính từ thuộc tính khác; Visibility: + public, - private, # protected, ~ package.",
+          "Association: bội số (1, 0..1, *, 1..*), Navigability (mũi tên điều hướng), Association Class (lớp trung gian mang thuộc tính của liên kết N-N), Qualified Association, ràng buộc {xor}.",
+          "Aggregation (thoi rỗng — thành phần tồn tại độc lập) vs Composition (thoi đặc — phụ thuộc vòng đời chặt) vs Dependency (mũi tên nét đứt).",
+          "Abstract class (tên nghiêng), Interface (<<interface>>), Generic class (template), và Object Diagram thể hiện thể hiện cụ thể (tênĐốiTượng : TênLớp) tại một thời điểm."
         ]
       },
       {
-        "title": "4. Kiến trúc, Component & Package Diagram (OOAD 7 + Đề Test)",
+        "title": "4. Mô hình Động — Activity & State Diagram (Ch.6a)",
         "items": [
-          "Package Diagram: nhóm các lớp liên quan; <<import>> cho phép truy cập phần tử giữa các package; tránh gom phần tử ổn định và không ổn định chung gói; ServiceLayer không chứa UI.",
-          "Component Diagram: gồm class, interface, artifact; Provided Interface (kẹo mút tròn) vs Required Interface (ổ cắm bán nguyệt).",
-          "Delegation Connector (chuyển tiếp yêu cầu từ Port vào thành phần bên trong) vs Assembly Connector (nối interface giữa 2 component)."
+          "Activity Diagram: Initial node, Final node (activity final / flow final), Action, Decision/Merge (hình thoi), Fork/Join (thanh đồng bộ song song), Swimlanes (phân làn trách nhiệm), Object Flow.",
+          "State Diagram (State Machine): mô tả vòng đời trạng thái của MỘT đối tượng/lớp trước các sự kiện.",
+          "Cấu trúc bên trong State: entry / hành động khi vào, do / hoạt động đang ở trạng thái, exit / hành động khi rời trạng thái.",
+          "Nhãn chuyển trạng thái: event [guard condition] / action; hỗ trợ Composite State (trạng thái lồng) và Orthogonal/Concurrent regions."
         ]
       },
       {
-        "title": "5. 9 Mẫu GRASP (OOAD 8 + Đề GRASP)",
+        "title": "5. Mô hình Tương tác — Sequence & Collaboration (Ch.6b)",
         "items": [
-          "Creator: B tạo A nếu B chứa/tổng hợp A, B ghi nhận A, B dùng sát A hoặc có dữ liệu khởi tạo A.",
-          "Information Expert: giao trách nhiệm cho lớp có đủ thông tin cần thiết.",
-          "Controller: lớp đầu tiên sau tầng UI nhận thông điệp hệ thống (Facade hoặc Use-Case Controller).",
-          "Low Coupling & High Cohesion: khi tăng Cohesion thì Coupling giảm, giúp hệ thống dễ thích ứng thay đổi."
+          "Sequence Diagram nhấn mạnh trình tự thời gian: Lifeline, Activation bar, Sync message (mũi tên đặc), Async message (mũi tên mở), Return (nét đứt), Polymorphic message.",
+          "Khung kết hợp (Combined Fragments): alt (rẽ nhánh if-else), opt (if đơn), loop (vòng lặp *[for each]), ref (tham chiếu tương tác khác).",
+          "Collaboration / Communication Diagram nhấn mạnh liên kết cấu trúc giữa các đối tượng, đánh số thứ tự thông điệp phân cấp (1:, 1.1:, 2: *[for each]).",
+          "Quy tắc: Suy Sequence Diagram trực tiếp từ từng kịch bản Use Case (Main & Exceptional flows)."
         ]
       },
       {
-        "title": "6. SOLID & GoF Design Patterns (OOAD 8–9)",
+        "title": "6. Kiến trúc & Triển khai — Package, Component, Deployment (Ch.7)",
         "items": [
-          "SOLID: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.",
-          "GoF hay ra đề tự luận: Singleton, Factory Method, Strategy (đổi thuật toán lúc chạy), Observer (cập nhật 1-nhiều), MVC."
+          "Package Diagram: gom nhóm phần tử liên quan cao; <<import>> / <<access>> giữa các gói; tránh gom phần tử ổn định chung gói với phần tử hay đổi; ServiceLayer không chứa lớp UI.",
+          "Component Diagram: mô-đun vật lý; Provided Interface (kẹo mút tròn), Required Interface (ổ cắm bán nguyệt); Assembly Connector (nối 2 component) vs Delegation Connector (Port → thành phần trong).",
+          "Deployment Diagram: Node (thiết bị phần cứng hoặc môi trường thực thi), Artifact (.exe, .jar, DB schema, config), Communication path giữa các Node."
+        ]
+      },
+      {
+        "title": "7. Nguyên lý Thiết kế — 5 Mẫu GRASP Trọng tâm (Ch.8)",
+        "items": [
+          "Responsibility-Driven Design: gán trách nhiệm Doing (tự làm, tạo đối tượng, tính toán) và Knowing (biết thuộc tính, biết đối tượng liên kết).",
+          "Low Coupling: giảm phụ thuộc giữa các lớp để giảm tác động lan truyền khi thay đổi và tăng khả năng tái sử dụng.",
+          "High Cohesion: gom các trách nhiệm gắn kết chặt chẽ về mặt chức năng vào một lớp (khi Cohesion tăng, Coupling thường giảm).",
+          "Creator: giao lớp B tạo lớp A nếu B chứa/tổng hợp A, ghi nhận A, dùng sát A hoặc giữ dữ liệu khởi tạo A (VD: Sale tạo SalesLineItem).",
+          "Information Expert & Controller: Expert giao xử lý cho lớp có đủ dữ liệu (Sale.getTotal()); Controller là lớp đầu tiên sau UI tiếp nhận và điều phối sự kiện hệ thống."
+        ]
+      },
+      {
+        "title": "8. Ánh xạ Thiết kế sang Code, CSDL & SOLID/GoF (Ch.9–10)",
+        "items": [
+          "Class Diagram → Code OOP: tên vai trò association (hoặc tên lớp đích nếu ẩn vai trò) thành thuộc tính; bội số 1..* / * ánh xạ thành List/Vector.",
+          "Interaction Diagram → Thân hàm: thứ tự lời gọi thông điệp chuyển thành lời gọi phương thức tuần tự/vòng lặp (VD: ListOfOrders.getTotal() → OneOrder.getSubtotal() → AirPlane.getPrice()).",
+          "Class Diagram → CSDL Quan hệ: tách bảng trung gian cho quan hệ M-N; 3 cách ánh xạ kế thừa (Single Table, Table per Concrete Class, Table per Type).",
+          "SOLID (SRP, OCP, LSP, ISP, DIP) & GoF hay ra đề tự luận: Singleton, Factory Method, Strategy, Observer."
         ]
       }
     ],
@@ -21005,6 +21034,61 @@
         "id": "oo10",
         "q": "Trong Sequence Diagram, khi nào dùng khung alt, opt và loop?",
         "a": "alt (Alternatives) dùng cho rẽ nhánh if-else nhiều điều kiện; opt (Option) dùng cho nhánh if đơn không có else; loop dùng cho đoạn tương tác lặp lại theo điều kiện."
+      },
+      {
+        "id": "oo11",
+        "q": "Phân biệt Analysis (Phân tích) và Design (Thiết kế), và sự khác nhau giữa Analysis Class Diagram với Design Class Diagram?",
+        "a": "Analysis tập trung trả lời 'What' (điều tra bài toán và yêu cầu nghiệp vụ, tìm các khái niệm/lớp trong miền bài toán). Design tập trung trả lời 'How' (đưa ra giải pháp phần mềm để dẫn hướng cài đặt).\nAnalysis Class Diagram chỉ thể hiện tên lớp, thuộc tính khái niệm và liên kết chính. Design Class Diagram bổ sung đầy đủ kiểu dữ liệu, phạm vi truy cập (+, -, #, ~), chữ ký phương thức (tham số + kiểu trả về), hướng điều hướng (navigability) và các lớp kỹ thuật (Controller, Interface)."
+      },
+      {
+        "id": "oo12",
+        "q": "Quy tắc ánh xạ từ Class Diagram và Interaction Diagram sang mã nguồn OOP (ví dụ Java)?",
+        "a": "1. Từ Class Diagram → Khai báo lớp & thuộc tính:\n- Mỗi lớp thành class/interface tương ứng.\n- Mỗi Association có hướng từ A → B tạo ra thuộc tính tham chiếu trong A: nếu bội số 1 tạo biến đơn (private AirPlane airPlane;); nếu bội số * hoặc 1..* tạo tập hợp (private List<OneOrder> orders;).\n- Nếu không ghi tên vai trò (role name) trên association, tên thuộc tính lấy theo tên lớp đích.\n2. Từ Interaction Diagram (Sequence/Collaboration) → Thân hàm:\n- Các thông điệp gửi đi theo thứ tự từ trên xuống (hoặc theo số 1, 2, 3...) trở thành các câu lệnh gọi phương thức trong thân hàm của lớp gửi (VD: vòng lặp *[for each] trong Sequence Diagram trở thành vòng lặp for trong hàm getTotal())."
+      },
+      {
+        "id": "ex1",
+        "q": "[Bài tập 1] Doctor's Office Appointment System — Phân tích & Mô hình hóa UML đầy đủ",
+        "a": "1. Use Case Diagram:\n- Actors: Patient, Receptionist.\n- Use Cases: Schedule New Appointment, Change Appointment, Complete Patient Info Form, Mail Reminder Postcard.\n- Quan hệ: 'Schedule New Appointment' <<extend>> 'Create Incomplete Patient Entry' (khi là bệnh nhân mới chưa có hồ sơ); 'Complete Patient Info Form' được thực hiện khi bệnh nhân mới đến khám.\n- Đặc tả mẫu (Schedule New Appointment): Actor = Patient, Receptionist; Pre = bệnh nhân gọi đặt hẹn; Main = (1) Receptionist kiểm tra lịch trống trong Appointment File → (2) Chọn giờ phù hợp và lưu lịch hẹn → (3) Nếu là bệnh nhân mới, tạo bản ghi tạm (Incomplete) trong Patient File; Post = lịch hẹn được lưu, thông tin đầy đủ sẽ bổ sung khi bệnh nhân đến khám.\n\n2. Class Diagram (lớp, thuộc tính, bội số):\n- Patient(patientId, name, address, phone, medicalHistory, isComplete)\n- Appointment(appointmentId, dateTime, status, reminderSent)\n- Receptionist(staffId, name)\n- Bội số: Patient 1 — 0..* Appointment; Receptionist 1 — 0..* Appointment.\n\n3. Activity Diagram:\n- Gọi điện đặt/đổi hẹn → Kiểm tra Appointment File → [Trùng giờ] Chọn giờ khác → [Trống] Lưu Appointment → Decision [Bệnh nhân mới?] → (Có) Tạo hồ sơ tạm trong Patient File / (Không) Kết thúc; Nhánh định kỳ trước 2 tuần: Gửi bưu thiếp nhắc hẹn.\n\n4. State Diagram (lớp Appointment):\n- Requested → Scheduled (saveAppointment) → Reminded (after 2 weeks before date) → CheckedIn (patientArrived) → Completed; từ Scheduled có thể chuyển sang Rescheduled (changeTime) hoặc Cancelled.\n\n5. Sequence Diagram (Use Case Schedule New Appointment):\n- :Patient → :Receptionist : requestAppointment(date)\n- :Receptionist → :AppointmentFile : checkAvailability(date) → return slot\n- :Receptionist → :Appointment : create(patient, slot)\n- opt [newPatient]: :Receptionist → :PatientFile : createIncompleteEntry(basicInfo)"
+      },
+      {
+        "id": "ex2",
+        "q": "[Bài tập 2] Online University Registration System — Phân tích & Mô hình hóa UML đầy đủ",
+        "a": "1. Use Case Diagram:\n- Actors: Student, Department Staff, Financial Office System (External System — chỉ đọc).\n- Use Cases (Student): View Available Courses, Add Course to Schedule, Drop Course, View Enrolled Courses.\n- Use Cases (Staff): View Dept Courses, Add/Remove Course, Update Course Info (maxStudents), Print Course/Student Reports.\n- Quan hệ: 'Add Course to Schedule' <<include>> 'Verify Tuition Fees' (giao tiếp Financial Office) và 'Check Course Limit & Capacity'.\n- Đặc tả mẫu (Add Course to Schedule): Pre = Student đã đăng nhập; Main = (1) Chọn môn mở → (2) Hệ thống hỏi Financial Office kiểm tra nợ học phí → (3) Kiểm tra tổng số môn đăng ký chưa vượt ngưỡng và lớp còn chỗ → (4) Thêm môn vào thời khóa biểu sinh viên; Exception = Còn nợ học phí hoặc quá số môn tối đa → Từ chối đăng ký.\n\n2. Class Diagram:\n- Department(deptId, name) 1 ◇— 1..* Course(courseId, title, maxStudents, currentEnrolled)\n- DepartmentStaff(staffId, name) thuộc 1 Department\n- Student(studentId, name, maxAllowedCourses) 0..* — 0..* Course (qua Association Class Enrollment(enrollDate, status))\n- FinancialAccount(studentId, unpaidBalance) — truy vấn read-only từ Financial Office.\n\n3. Activity Diagram (Đăng ký môn):\n- Đăng nhập → Chọn môn → Kiểm tra nợ học phí [Nợ > 0] → Báo lỗi & Dừng | [Không nợ] → Kiểm tra [Số môn < Max & Sĩ số < maxStudents] → Lưu Enrollment → Cập nhật lịch học.\n\n4. State Diagram (lớp Course / Offering):\n- Created → OpenForRegistration → [enrolled == maxStudents] Full → [dropCourse] OpenForRegistration → Closed (hết hạn đăng ký) / Cancelled.\n\n5. Sequence Diagram (Add Course):\n- :Student → :RegistrationController : addCourse(studentId, courseId)\n- :RegistrationController → :FinancialOfficeProxy : hasUnpaidFees(studentId) → return false\n- :RegistrationController → :Student : canEnrollMore() → return true\n- :RegistrationController → :Course : hasSeat() → return true\n- :RegistrationController → :Enrollment : create(student, course)"
+      },
+      {
+        "id": "ex3",
+        "q": "[Bài tập 3] A Real Estate Inc. (AREI) — Phân tích & Mô hình hóa UML đầy đủ",
+        "a": "1. Use Case Diagram:\n- Actors: Seller, Buyer (tổng quát hóa thành SpecificHouseBuyer và AdvisoryBuyer), Real Estate Agent, Citywide MLS (External System).\n- Use Cases: Sign Listing Contract & Record House Info (Seller/Agent), Publish Subset to MLS (<<include>>), Print Specific House Info (SpecificHouseBuyer/Agent), Submit Buyer Info Form (AdvisoryBuyer), Search Houses on AREI & MLS & Print Results (Agent).\n- Đặc tả mẫu (Search Houses for Advisory Buyer): Actor = AdvisoryBuyer, Agent; Main = (1) Buyer điền Buyer Info Form lưu vào Buyer DB → (2) Agent nhập tiêu chí tìm kiếm trên AREI DB và Citywide MLS → (3) Hệ thống tổng hợp và in danh sách nhà phù hợp để Agent dẫn đi xem.\n\n2. Class Diagram:\n- Seller(sellerId, name, phone) 1 — 1..* Contract(contractId, signedDate, commissionRate) 1 — 1 House(houseId, address, price, specs, publicSubset)\n- Buyer(buyerId, name, phone, preferences) 0..* — 0..* House (lượt quan tâm/tìm kiếm)\n- RealEstateAgent(agentId, name) 1 — 0..* Buyer; RealEstateAgent 1 — 0..* Contract\n- MLSListingGateway (giao tiếp gửi publicSubset và truy vấn Citywide MLS).\n\n3. Activity Diagram (Quy trình người mua nhờ tư vấn):\n- Buyer điền Buyer Info Form → Lưu Buyer DB → Agent thực hiện tìm kiếm song song (Fork): [Tìm AREI DB] & [Tìm Citywide MLS] → Join kết quả → In danh sách nhà gợi ý → Agent dẫn đi xem nhà (ngoài phạm vi hệ thống).\n\n4. State Diagram (lớp House):\n- Submitted → ContractSigned → ListedOnAREI → SyncedToMLS → UnderShowing → Sold / Withdrawn.\n\n5. Sequence Diagram (Search & Print Houses):\n- :Agent → :SearchController : searchForBuyer(buyerId)\n- :SearchController → :BuyerDB : getPreferences(buyerId) → return criteria\n- :SearchController → :HouseDB : findMatching(criteria) → return listA\n- :SearchController → :MLSGateway : queryMLS(criteria) → return listB\n- :SearchController → :ReportPrinter : printMatchedHouses(listA + listB)"
+      },
+      {
+        "id": "ex4",
+        "q": "[Bài tập 4] A Video Store (AVS) — Phân tích & Mô hình hóa UML đầy đủ",
+        "a": "1. Use Case Diagram:\n- Actors: Customer, Cashier/Staff, Store Manager.\n- Use Cases: Catalog Video, Rent Video (3 days), Return Video, Pay Overdue/Damage Fee, Print Daily Overdue Report (Manager), Call Overdue Customer (>=2 days), Remove Damaged Video.\n- Quan hệ: 'Rent Video' <<include>> 'Verify Customer Card' và 'Check Overdue Videos & Unpaid Fees'; 'Return Video' <<extend>> 'Pay Overdue Fee' (nếu trễ) và 'Handle Damaged Video' (nếu băng hỏng).\n- Đặc tả mẫu (Rent Video): Pre = Customer có AVS Card hợp lệ; Main = (1) Kiểm tra thẻ → (2) Kiểm tra không còn băng quá hạn và không nợ phí quá hạn → (3) Tạo phiếu thuê hạn trả +3 ngày; Exception = Có băng quá hạn (yêu cầu trả + nộp phí trước) hoặc chưa nộp phí cũ (yêu cầu nộp phí trước).\n\n2. Class Diagram:\n- Video(videoId, title, category, status, isDamaged) 1 — 0..* RentalItem\n- Customer(cardId, name, phone, cardValid, unpaidFee) 1 — 0..* Rental(rentalId, rentDate, dueDate=rentDate+3, returnDate, overdueFee)\n- Rental 1 ♦— 1..* RentalItem\n- StoreManager(managerId, name) — sinh DailyOverdueReport.\n\n3. Activity Diagram (Thuê băng):\n- Quét thẻ AVS → [Thẻ không hợp lệ] Từ chối | [Hợp lệ] Kiểm tra băng quá hạn? → [Có] Yêu cầu trả băng & tính phí → Kiểm tra nợ phí chưa trả? → [Còn nợ] Thu phí phạt → Cho phép quét băng & tạo Rental (+3 ngày).\n\n4. State Diagram (lớp Video):\n- Cataloged → Available → Rented (dueDate = +3d) → [quá hạn] Overdue → [trả nguyên vẹn] Available | [trả hỏng] Damaged → RemovedFromDB.\n\n5. Sequence Diagram (Rent Video):\n- :Customer → :RentalController : rentVideos(cardId, videoIds)\n- :RentalController → :Customer : isCardValid() & getUnpaidFee() & hasOverdueItems()\n- alt [hợp lệ & không nợ]: :RentalController → :Rental : create(customer, videoIds, dueDate=+3)\n- else: :RentalController → :UI : requireReturnAndPayFee()"
+      },
+      {
+        "id": "ex5",
+        "q": "[Bài tập 5] Gym Membership System — Phân tích & Mô hình hóa UML đầy đủ",
+        "a": "1. Use Case Diagram:\n- Actors: Member, Staff, Gym Manager.\n- Use Cases: Join Gym / Create Membership (2m–1y, áp dụng Promotion), Check-in Gym Visit, Send Renewal Reminder (1 month before expiry), Override Renewal Price (Manager), Generate Heavy Users Report, Generate Inactive Members Report (>1 month no visit).\n- Quan hệ: 'Join Gym' <<extend>> 'Apply Promotional Discount' (VD: Valentine 2-for-1); 'Send Renewal Reminder' <<extend>> 'Apply Manager Price Override'.\n- Đặc tả mẫu (Process Renewal): Main = (1) Hệ thống lọc các gói còn 1 tháng hết hạn → (2) Kiểm tra lịch sử giá gốc đã đóng và các lượt tập → (3) Manager quyết định giữ giá ưu đãi hoặc giảm giá cho Heavy User → (4) Gửi thư nhắc gia hạn.\n\n2. Class Diagram:\n- Member(memberId, name, address, phone, joinDate) 1 — 1..* Membership(memId, startDate, durationMonths, originalPricePaid, renewalPriceOverride, expiryDate)\n- Promotion(promoId, name, discountRule) 0..* — 0..* Membership\n- GymVisit(visitId, checkInTime) * — 1 Member\n- GymManager — tạo HeavyUserReport & InactiveMemberReport.\n\n3. Activity Diagram (Theo dõi & Báo cáo gia hạn):\n- Định kỳ kiểm tra tất cả Member: (a) [Còn 1 tháng hết hạn] Lấy originalPricePaid → Manager duyệt/ghi đè giá → Gửi thư nhắc gia hạn; (b) [Số lần CheckIn cao] Đưa vào Heavy Users Report → Gợi ý gia hạn sớm giá ưu đãi; (c) [Không CheckIn > 1 tháng] Đưa vào Inactive Report → Manager gọi điện chăm sóc.\n\n4. State Diagram (lớp Membership):\n- Active → ExpiringSoon (1 month before expiry) → RenewalNotified → Renewed (Active chu kỳ mới) hoặc Expired (hết hạn không gia hạn).\n\n5. Sequence Diagram (Generate Heavy/Inactive Reports):\n- :Manager → :ReportController : generateEngagementReports()\n- :ReportController → :MemberRepo : findHeavyUsers(threshold) → loop getVisitCount()\n- :ReportController → :MemberRepo : findInactiveMembers(days > 30)\n- :ReportController → :ManagerUI : displayReports(heavyList, inactiveList)"
+      },
+      {
+        "id": "ex6",
+        "q": "[Bài tập 6] Picnics R Us (PRU) — Phân tích & Mô hình hóa UML đầy đủ",
+        "a": "1. Use Case Diagram:\n- Actors: Customer, Receptionist, Owner.\n- Use Cases: Browse Standard Menus (10 menus), Book Picnic & Sign Contract, Request Custom Item Quote (<<extend>>), Pay Deposit (Card), Collect Remaining Balance on Delivery, Order Weekly Supplies (Owner), Track Marketing Source & Unsigned Contracts.\n- Đặc tả mẫu (Book Picnic with Custom Quote): Main = (1) Receptionist nhận thông tin khách, ngày giờ, địa điểm, menu chuẩn → (2) Nếu có yêu cầu đặc biệt, chuyển Owner định giá → Receptionist báo lại Customer (lặp nếu khách sửa đổi đến khi đồng ý) → (3) Fax hợp đồng → (4) Khách ký gửi lại + đóng cọc → Hợp đồng chính thức Booked.\n\n2. Class Diagram:\n- Customer(custId, name, address, phone, referralSource, isRepeat) 1 — 1..* PicnicContract(contractId, place, date, time, totalPrice, depositPaid, balanceDue, isSigned, status)\n- StandardMenu(menuId, name, basePrice) 1 — 0..* PicnicContract\n- CustomRequest(reqId, description, estimatedCost) * —♦ 1 PicnicContract\n- SupplyOrder(orderId, weekDate, itemsList) — do Owner lập từ các PicnicContract đã Booked cuối tuần.\n\n3. Activity Diagram (Đặt tiệc dã ngoại):\n- Khách gọi hỏi menu → Chọn menu chuẩn → Decision [Có món đặc biệt?] → (Có) Gửi Owner báo giá → Báo lại khách → Loop [Khách yêu cầu sửa] → Lập & Fax hợp đồng → Chờ ký + Đóng cọc → [Chưa ký] Lưu vết Unsigned Contract (Marketing) | [Đã ký + Cọc] Đánh dấu Booked → Thu phần còn lại khi giao.\n\n4. State Diagram (lớp PicnicContract):\n- Draft → PendingCustomQuote (nếu có món riêng) → ContractSent (đã fax, chờ ký) → [Không ký] UnclosedLead | [Đã ký + Cọc] OfficiallyBooked → DeliveredAndPaid.\n\n5. Sequence Diagram (Custom Quote & Booking):\n- :Customer → :Receptionist : requestPicnic(info, customItems)\n- :Receptionist → :Owner : estimateCustomCost(customItems) → return cost\n- :Receptionist → :Customer : quotePriceAndFaxContract(totalPrice)\n- :Customer → :Receptionist : returnSignedContractAndDeposit(cardInfo)\n- :Receptionist → :PicnicContract : confirmBooking()"
+      },
+      {
+        "id": "ex7",
+        "q": "[Bài tập 7] Of-the-Month Club (OTMC) — Phân tích & Mô hình hóa UML đầy đủ",
+        "a": "1. Use Case Diagram:\n- Actors: Customer, Telephone Operator, Billing/Shipping System.\n- Use Cases: Join OTMC / Subscribe Membership (1-year, sắp mở rộng 3m/6m), Select Game Preferences (<<extend>> khi chọn Computer Games), Manage Product Catalog (mở rộng loại Club mới), Process Monthly Shipment.\n- Đặc tả mẫu (Subscribe Membership): Actor = Customer, Telephone Operator; Main = (1) Operator nhập tên, địa chỉ gửi thư, SĐT, email, thẻ tín dụng, ngày bắt đầu → (2) Chọn một hoặc nhiều Club (coffee, wine, beer, cigars, flowers, computer games...) và số lượng gói (single/double/triple) + kỳ hạn (3/6/12 tháng) → (3) Nếu là Computer Games, chọn thêm gameType (action, arcade, sci-fi, educational...) và ageLevel → (4) Lưu Subscription.\n\n2. Class Diagram (Thiết kế mở rộng):\n- Customer(custId, name, mailAddress, phone, email, creditCardInfo) 1 — 1..* Subscription(subId, startDate, durationMonths, quantityMultiplier)\n- Subscription * — 1 ClubProduct(productId, name, baseMonthlyFee, description)\n- ComputerGameClub kế thừa ClubProduct, bổ sung thuộc tính (gameType, ageLevel) — giúp mở rộng thêm VideoGames, Movies, Toys, Cheese, Fruit dễ dàng theo OCP.\n- MonthlyShipment(shipId, shipDate, quantity) * — 1 Subscription.\n\n3. Activity Diagram (Đăng ký thành viên):\n- Nhập thông tin Customer & Credit Card → Chọn kỳ hạn (3/6/12 tháng) → Chọn ClubProduct & hệ số nhân (1x/2x/3x) → [Nếu là ComputerGameClub] Chọn gameType & ageLevel → Tính tổng phí → Xác nhận Subscription → Lên lịch giao hàng hàng tháng.\n\n4. State Diagram (lớp Subscription):\n- PendingPayment → Active (giao hàng mỗi tháng) → ExpiringSoon → Renewed / Expired / Cancelled.\n\n5. Sequence Diagram (Subscribe Computer Game Club):\n- :Operator → :SubscriptionController : createSubscription(custData, productId, qty=2, duration=6)\n- :SubscriptionController → :Customer : saveOrUpdate(custData)\n- opt [product is ComputerGameClub]: :SubscriptionController → :GamePreference : setOptions(gameType, ageLevel)\n- :SubscriptionController → :Subscription : create(customer, product, qty, duration)"
+      },
+      {
+        "id": "ex8",
+        "q": "[Bài tập 8] Holiday Travel Vehicles — Phân tích & Mô hình hóa UML (Chú ý 5 ràng buộc bội số)",
+        "a": "1. Use Case Diagram:\n- Actors: Customer, Salesperson, Inventory Clerk.\n- Use Cases: Record New Vehicle Arrival, Negotiate & Create Sales Invoice, Add Dealer-Installed Options (<<extend>>), Record Trade-in Vehicle (<<extend>>), Sign Sales Invoice.\n- Đặc tả mẫu (Create Sales Invoice): Pre = Xe mới đã có trong kho; Main = (1) Salesperson thương lượng giá và lập Sales Invoice → (2) Nếu khách mới, cấp Customer ID lần đầu → (3) Ghi thông tin xe mới, các Dealer-Installed Options (nếu có), xe Trade-in + khoản trừ (nếu có) → (4) Tính giá cuối + thuế + phí biển số → (5) Khách ký xác nhận trên hóa đơn.\n\n2. Class Diagram (CÁC BỘI SỐ BẮT BUỘC CHÍNH XÁC):\n- Customer(customerId, name, address, phone) [1] ————— [1..*] SalesInvoice (chỉ thành Customer khi mua xe đầu tiên, có thể mua nhiều xe).\n- Salesperson(empId, name) [1] ————— [0..*] SalesInvoice (nhân viên mới có thể chưa bán xe nào = 0).\n- NewVehicle(serialNo, name, model, year, manufacturer, baseCost) [1] ————— [0..1] SalesInvoice (xe chưa bán = 0 hóa đơn; đã bán = đúng 1 hóa đơn).\n- SalesInvoice [0..*] ————— [0..*] DealerOption(optionCode, description, price) (một hóa đơn chọn 0..* option; một option nằm trên 0..* hóa đơn).\n- SalesInvoice [0..*] ————— [0..1] TradeInVehicle(serialNo, make, model, year) (mỗi giao dịch đổi tối đa 1 xe cũ; cùng xe cũ đó có thể bán cho người khác rồi lại được trade-in lần sau nên phía SalesInvoice là 0..*).\n\n3. Activity Diagram (Quy trình bán xe):\n- Xe mới nhập kho (tạo NewVehicle record) → Khách & Salesperson thương lượng → Thỏa thuận thành công → [Khách mua lần đầu?] Cấp Customer ID → Lập SalesInvoice → [Thêm Option?] Chọn DealerOption → [Đổi xe cũ?] Nhập TradeInVehicle & allowance → Tính tổng giá + thuế + phí → Khách ký SalesInvoice.\n\n4. State Diagram (lớp NewVehicle):\n- InInventory (0 invoice) → UnderNegotiation → Sold (1 invoice, không bán lại dưới dạng xe mới) / Delivered.\n\n5. Sequence Diagram (Complete Sales Invoice):\n- :Salesperson → :SaleController : createInvoice(custInfo, newSerial, optionCodes, tradeInInfo)\n- :SaleController → :NewVehicle : markSold(newSerial)\n- opt [firstPurchase]: :SaleController → :Customer : assignCustomerId()\n- loop [each optionCode]: :SaleController → :SalesInvoice : addOption(option)\n- :SaleController → :SalesInvoice : calculateFinalTotal() & recordCustomerSignature()"
+      },
+      {
+        "id": "ex9",
+        "q": "[Bài tập 9] Travel Authorization Form — Vẽ & Giải thích State Diagram quy trình duyệt",
+        "a": "Đề bài tập 9 yêu cầu mô tả State Diagram cho đối tượng TravelAuthorizationForm qua toàn bộ quy trình phê duyệt:\n\n1. Các trạng thái (States) chính:\n- BlankForm: Nhân viên lấy mẫu trắng.\n- Filled / Submitted: Nhân viên điền đầy đủ thông tin và gửi sếp (Boss).\n- PendingBossApproval: Chờ sếp xem xét.\n- PendingCFOApproval: Chờ CFO xem xét (khi chi phí > $300).\n- Rejected: Bị Boss hoặc CFO từ chối vì chi phí chưa hợp lý.\n- AccountsPayableProcessing: Đã duyệt, chuyển sang bộ phận Kế toán phải trả (Accounts Payable) nhập hệ thống.\n- CheckIssued: Hệ thống đã xuất séc (check) gửi cho nhân viên, bắt đầu đếm thời hạn 90 ngày.\n- Filed (Final): Nhân viên đã đổi tiền séc (cashed), hồ sơ được lưu trữ cùng séc đã thanh toán.\n- Expired (Final): Quá 90 ngày chưa đổi tiền séc → biểu mẫu hết hiệu lực.\n- SelfPaid / Cancelled (Final): Sau khi bị Rejected, nhân viên chọn tự trả chi phí thay vì sửa lại biểu mẫu.\n\n2. Các chuyển trạng thái (Transitions) & Guard Conditions:\n- [*] → BlankForm\n- BlankForm → PendingBossApproval : employeeSubmit(form)\n- PendingBossApproval → AccountsPayableProcessing : bossSign [amount <= $300]\n- PendingBossApproval → PendingCFOApproval : bossSign [amount > $300] / attachPurposeParagraph\n- PendingBossApproval → Rejected : bossReject [unreasonableExpenses]\n- PendingCFOApproval → AccountsPayableProcessing : cfoSign\n- PendingCFOApproval → Rejected : cfoReject [unreasonableExpenses]\n- Rejected → PendingBossApproval : employeeReviseAndResubmit / addExplanation\n- Rejected → SelfPaid / Cancelled : employeeDecideSelfPay → [*]\n- AccountsPayableProcessing → CheckIssued : inputToAccountingSystem / issueCheck\n- CheckIssued → Filed : checkCashed [within 90 days] / fileWithCanceledCheck → [*]\n- CheckIssued → Expired : after(90 days) [!checkCashed] → [*]"
       }
     ]
   },
