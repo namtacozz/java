@@ -4636,8 +4636,11 @@
 
     .poke-mini-hud {
       position: fixed;
-      right: 14px;
-      bottom: 14px;
+      left: 50%;
+      bottom: 12px;
+      top: auto;
+      right: auto;
+      transform: translateX(-50%);
       z-index: 879;
       background: var(--bg-card);
       border: 1.5px solid var(--border);
@@ -4994,10 +4997,12 @@
       background: var(--bg-main);
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 980px) {
       .poke-mini-hud {
+        left: auto;
         right: 10px;
-        bottom: 68px;
+        bottom: 76px;
+        transform: none;
       }
       .poke-speech-bubble {
         width: 205px;
