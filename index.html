@@ -4014,6 +4014,39 @@
       display: block;
     }
 
+    .uml-zoom-question-bar {
+      display: none;
+      padding: 12px 18px;
+      background: var(--bg-card);
+      border-bottom: 1.5px solid var(--border);
+      max-height: 28vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .uml-zoom-q-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .uml-zoom-q-opts {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 4px 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .uml-zoom-q-opt strong {
+      color: var(--accent-text);
+      margin-right: 4px;
+    }
+
     /* UML 2.5 Interactive Cheat Sheet */
     .uml25-tabs {
       display: flex;
@@ -4951,6 +4984,7 @@
           </button>
         </div>
       </div>
+      <div class="uml-zoom-question-bar" id="uml-zoom-question-bar"></div>
       <div class="explanation-modal-body" id="uml-zoom-body"></div>
     </div>
   </div>
@@ -24106,9 +24140,8 @@
       }
 
       if (q.image) {
-        const imgTitle = escapeHtml((q.title || 'Phóng to hình ảnh câu hỏi').slice(0, 80)).replace(/'/g, "\\'");
         leftHtml += `
-          <div class="question-image-wrapper" onclick="openImageZoomModal('${q.image}', '${imgTitle}')" title="Nhấn để phóng to & cuộn chuột zoom">
+          <div class="question-image-wrapper" onclick="openCurrentQuestionImageZoom()" title="Nhấn để phóng to & cuộn chuột zoom">
             <img src="${q.image}" alt="Hình minh họa câu hỏi" class="question-image" />
           </div>
         `;
@@ -31175,9 +31208,14 @@
     function openUmlZoomModal(title) {
       const canvas = document.getElementById('ooad-diagram-canvas');
       const titleEl = document.getElementById('uml-zoom-title');
+      const qBarEl = document.getElementById('uml-zoom-question-bar');
       const bodyEl = document.getElementById('uml-zoom-body');
       if (!canvas || !titleEl || !bodyEl) return;
       SoundFX.click();
+      if (qBarEl) {
+        qBarEl.style.display = 'none';
+        qBarEl.innerHTML = '';
+      }
       const innerSrc = canvas.querySelector('.ooad-diagram-stage-inner');
       titleEl.textContent = title;
       bodyEl.innerHTML = `<div class="ooad-diagram-stage-inner">${innerSrc ? innerSrc.innerHTML : canvas.innerHTML}</div>`;
@@ -31186,18 +31224,39 @@
     }
     window.openUmlZoomModal = openUmlZoomModal;
 
-    function openImageZoomModal(imgSrc, title) {
+    function openImageZoomModal(imgSrc, title, fullQuestion, options) {
       const titleEl = document.getElementById('uml-zoom-title');
+      const qBarEl = document.getElementById('uml-zoom-question-bar');
       const bodyEl = document.getElementById('uml-zoom-body');
       if (!imgSrc || !titleEl || !bodyEl) return;
       SoundFX.click();
       titleEl.textContent = title || 'Phóng to hình ảnh câu hỏi';
-      bodyEl.innerHTML = `<div class="ooad-diagram-stage-inner"><img src="${escapeHtml(imgSrc)}" alt="Ảnh phóng to" draggable="false" style="max-width:86vw;max-height:78vh;object-fit:contain;border-radius:8px;background:#fff;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,0.16);display:block;" /></div>`;
+      if (qBarEl) {
+        if (fullQuestion) {
+          const optsHtml = Array.isArray(options) && options.length
+            ? `<div class="uml-zoom-q-opts">${options.map(o => `<div class="uml-zoom-q-opt"><strong>${escapeHtml(o.label)}.</strong>${escapeHtml(o.text)}</div>`).join('')}</div>`
+            : '';
+          qBarEl.innerHTML = `<div class="uml-zoom-q-text">${escapeHtml(fullQuestion)}</div>${optsHtml}`;
+          qBarEl.style.display = 'block';
+        } else {
+          qBarEl.style.display = 'none';
+          qBarEl.innerHTML = '';
+        }
+      }
+      bodyEl.innerHTML = `<div class="ooad-diagram-stage-inner"><img src="${escapeHtml(imgSrc)}" alt="Ảnh phóng to" draggable="false" style="max-width:86vw;max-height:66vh;object-fit:contain;border-radius:8px;background:#fff;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,0.16);display:block;" /></div>`;
       openOverlayModal('uml-zoom-modal');
       bindModalPanZoom();
     }
     window.openImageZoomModal = openImageZoomModal;
-    window.openLightbox = openImageZoomModal;
+
+    function openCurrentQuestionImageZoom() {
+      const q = BENCHMARK_QUESTIONS[currentQuestionIndex];
+      if (!q || !q.image) return;
+      const modalTitle = `Câu ${currentQuestionIndex + 1} / ${BENCHMARK_QUESTIONS.length}${q.chapterTag ? ' · ' + q.chapterTag : ''}`;
+      openImageZoomModal(q.image, modalTitle, q.title, getDisplayOptions(q));
+    }
+    window.openCurrentQuestionImageZoom = openCurrentQuestionImageZoom;
+    window.openLightbox = openCurrentQuestionImageZoom;
     window.closeLightbox = () => closeOverlayModal('uml-zoom-modal');
 
     function selectOoadExercise(exId) {
