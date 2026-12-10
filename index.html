@@ -17870,508 +17870,15 @@
 ];
 
     /* ==========================================================================
-       OOAD (PT&TKHDT) 182-Question Exam Suite
+       OOAD (PT&TKHDT) 123-Question Exam Suite
        ========================================================================== */
     const OOAD_BENCHMARK_QUESTIONS = [
   {
     "id": 1,
     "originalId": 1,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 1: Các lớp phân tích là gì?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Các dự đoán ban đầu về cấu trúc của hệ thống, chúng thường thay đổi theo thời gian và hiếm khi tồn tại nguyên vẹn cho đến khi được cài đặt."
-      },
-      {
-        "label": "B",
-        "text": "Các lớp không hoàn thiện mà lập trình viên cần xác lập tên của các thao tác và kiểu của các thuộc tính trước khi chúng có thể cài đặt được."
-      },
-      {
-        "label": "C",
-        "text": "Các lớp bên trong một hệ thống đối tượng nghiệp vụ (Business Object) hoặc mô hình miền (Domain Model) trong sơ đồ UML."
-      },
-      {
-        "label": "D",
-        "text": "Một nguyên mẫu (prototype) của giao diện người dùng của một hệ thống, được phát triển trong pha Phân tích, cho phép người dùng xác định giao diện và tương tác với hệ thống."
-      }
-    ],
-    "correctAnswers": [
-      "A"
-    ],
-    "explanation": "Trong RUP, Analysis Classes là những phác thảo ban đầu về cấu trúc hệ thống (Boundary, Control, Entity); chúng tiếp tục tiến hóa, tách/gộp hoặc tinh chỉnh trong pha Thiết kế chứ hiếm khi giữ nguyên vẹn tới lúc code.",
-    "proofImage": null
-  },
-  {
-    "id": 2,
-    "originalId": 2,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 2: Đâu là ba mục đích của thiết kế ca sử dụng? (Chọn 3)",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": null,
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "Để làm mịn các hiện thực hóa ca sử dụng về mặt tương tác"
-      },
-      {
-        "label": "B",
-        "text": "Để đảm bảo tính đầy đủ của các lớp tham gia (View of Participating Classes) cho mỗi hiện thực hóa ca sử dụng"
-      },
-      {
-        "label": "C",
-        "text": "Để làm mịn các yêu cầu về các thao tác (operation) của lớp thiết kế"
-      },
-      {
-        "label": "D",
-        "text": "Để làm mịn các yêu cầu về các thao tác (operation) của các hệ thống con thiết kế và/hoặc các giao diện (interface)"
-      }
-    ],
-    "correctAnswers": [
-      "A",
-      "C",
-      "D"
-    ],
-    "explanation": "Ba mục đích chuẩn của Use-Case Design trong RUP gồm: (1) làm mịn Use-Case Realization về mặt tương tác (Sequence/Communication), (2) làm mịn yêu cầu về operations của lớp thiết kế, và (3) làm mịn yêu cầu về operations của hệ thống con/giao diện thiết kế.",
-    "proofImage": null
-  },
-  {
-    "id": 3,
-    "originalId": 3,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 3: Trong phân tích ca sử dụng, các lớp biên có chức năng gì?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Ngăn cách giữa các tương tác từ bên ngoài với các cơ chế bên trong của hệ thống và ngược lại"
-      },
-      {
-        "label": "B",
-        "text": "Đại diện cho các màn hình trong giao diện người dùng"
-      },
-      {
-        "label": "C",
-        "text": "Xác định các giao diện dịch vụ mà tầng nghiệp vụ cung cấp"
-      },
-      {
-        "label": "D",
-        "text": "Xác định các điểm truy nhập tới mô hình dữ liệu đối tượng của hệ thống"
-      }
-    ],
-    "correctAnswers": [
-      "A"
-    ],
-    "explanation": "Boundary Class đóng vai trò lớp đệm cách ly (insulate) giữa thế giới bên ngoài (Actor/hệ thống ngoài) với các cơ chế xử lý bên trong hệ thống và ngược lại, giúp thay đổi giao diện không làm vỡ logic lõi.",
-    "proofImage": null
-  },
-  {
-    "id": 4,
-    "originalId": 4,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 4: Ba nguồn đầu vào để xác định các trừu tượng chính (Key Abstractions) là gì? (Chọn 3)",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": null,
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "Tri thức miền (domain knowledge)"
-      },
-      {
-        "label": "B",
-        "text": "Đặc tả yêu cầu (requirements)"
-      },
-      {
-        "label": "C",
-        "text": "Lớp thiết kế"
-      },
-      {
-        "label": "D",
-        "text": "Bảng chú giải (glossary)"
-      }
-    ],
-    "correctAnswers": [
-      "A",
-      "B",
-      "D"
-    ],
-    "explanation": "Để tìm Key Abstractions trong pha Phân tích kiến trúc, ta dựa vào: (1) Domain knowledge (tri thức miền), (2) Requirements (đặc tả yêu cầu), và (3) Glossary (bảng chú giải thuật ngữ). Lớp thiết kế là sản phẩm của pha sau.",
-    "proofImage": null
-  },
-  {
-    "id": 5,
-    "originalId": 5,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 5: Phát biểu nào là đúng về hiện thực hóa ca sử dụng? (Chọn 2)",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": null,
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "Liệt kê các bước khác nhau được thực hiện bởi ca sử dụng"
-      },
-      {
-        "label": "B",
-        "text": "Cung cấp sự lần vết từ phân tích và thiết kế sang các yêu cầu (requirements)"
-      },
-      {
-        "label": "C",
-        "text": "Được tạo bởi các nhà Phân tích hệ thống"
-      },
-      {
-        "label": "D",
-        "text": "Mô tả ca sử dụng thông qua sự cộng tác giữa các đối tượng"
-      }
-    ],
-    "correctAnswers": [
-      "B",
-      "D"
-    ],
-    "explanation": "Use-Case Realization mô tả cách một Use Case được thực thi bởi sự cộng tác giữa các đối tượng/lớp (D) và cung cấp khả năng lần vết (traceability) từ mô hình phân tích/thiết kế ngược về yêu cầu (B).",
-    "proofImage": null
-  },
-  {
-    "id": 6,
-    "originalId": 6,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 6: Trách nhiệm của các hệ thống con được xác định dựa vào đâu?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Hành vi của các lớp trong hệ thống con."
-      },
-      {
-        "label": "B",
-        "text": "Các thao tác của các giao diện hệ thống con."
-      },
-      {
-        "label": "C",
-        "text": "Các hiện thực hóa ca sử dụng trong đó có các hệ thống con."
-      },
-      {
-        "label": "D",
-        "text": "Các thao tác của lớp được chứa trong hệ thống con."
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Trong Subsystem Design (RUP), trách nhiệm của một hệ thống con (subsystem) được xác định từ các Use-Case Realization có sự tham gia của hệ thống con đó.",
-    "proofImage": null
-  },
-  {
-    "id": 7,
-    "originalId": 7,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 7: Mục đích của việc xác định các cơ chế thiết kế là gì?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Làm mịn cơ chế phân tích và quy định chính xác cơ chế cài đặt"
-      },
-      {
-        "label": "B",
-        "text": "Cung cấp một tập hợp các khái niệm về dịch vụ được sử dụng bởi các lớp phân tích"
-      },
-      {
-        "label": "C",
-        "text": "Làm mịn từ các cơ chế phân tích đến cơ chế thiết kế dựa trên các ràng buộc quy định việc cài đặt"
-      },
-      {
-        "label": "D",
-        "text": "Xác định các vị trí thiết kế trong việc xây dựng kiến trúc"
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Xác định Design Mechanisms nhằm làm mịn (refine) các Analysis Mechanisms (như Persistence, Security, Distribution...) thành Design Mechanisms cụ thể dựa trên các ràng buộc môi trường cài đặt.",
-    "proofImage": null
-  },
-  {
-    "id": 8,
-    "originalId": 8,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 8: Khi nào một lớp phân tích được ánh xạ trực tiếp sang một lớp thiết kế?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Khi lớp phân tích sử dụng stereotype là <entity>"
-      },
-      {
-        "label": "B",
-        "text": "Khi một lớp phân tích đại diện cho một trừu tượng lôgic đơn (single logical abstraction)."
-      },
-      {
-        "label": "C",
-        "text": "Khi mà công cụ mô hình hỗ trợ chuyển đổi từ mô hình phân tích sang thiết kế"
-      },
-      {
-        "label": "D",
-        "text": "Khi một phân tích viên có kỹ năng thiết kế tốt"
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Một Analysis Class chỉ ánh xạ trực tiếp 1-1 sang Design Class khi nó biểu diễn một trừu tượng logic đơn nhất (single logical abstraction), không cần tách thành nhiều lớp cài đặt phức tạp.",
-    "proofImage": null
-  },
-  {
-    "id": 9,
-    "originalId": 9,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 9: Cho thiết kế sau: Gói A chứa lớp aClass và là tầng trình diễn. Gói B chứa lớp bClass, giao diện bInterface và là tầng nghiệp vụ. Gói C chứa lớp cClass và là tầng dữ liệu. Thiết kế nào sau đây là không nên?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Lớp aClass gọi một phương thức trong lớp bClass."
-      },
-      {
-        "label": "B",
-        "text": "Lớp aClass có một thuộc tính thuộc kiểu cClass."
-      },
-      {
-        "label": "C",
-        "text": "Lớp aClass cài đặt giao diện bInterface."
-      },
-      {
-        "label": "D",
-        "text": "Lớp bClass cài đặt giao diện bInterface."
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Theo kiến trúc phân tầng chặt (Layered Architecture), tầng Trình diễn (Gói A) chỉ nên giao tiếp với tầng Nghiệp vụ (Gói B), KHÔNG được phụ thuộc trực tiếp xuống tầng Dữ liệu (Gói C) bằng cách giữ thuộc tính kiểu cClass.",
-    "proofImage": null
-  },
-  {
-    "id": 10,
-    "originalId": 10,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 10: Thành phần nào được dùng để mô tả hiện thực hóa ca sử dụng?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Các đặc tả ca sử dụng"
-      },
-      {
-        "label": "B",
-        "text": "Các biểu đồ giao tiếp"
-      },
-      {
-        "label": "C",
-        "text": "Các biểu đồ trạng thái"
-      },
-      {
-        "label": "D",
-        "text": "Các biểu đồ hoạt động"
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Use-Case Realization mô tả sự cộng tác giữa các đối tượng bằng các Interaction Diagrams (Biểu đồ tuần tự / Biểu đồ giao tiếp - Communication/Collaboration Diagrams) và View of Participating Classes.",
-    "proofImage": null
-  },
-  {
-    "id": 11,
-    "originalId": 11,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 11: Câu nào là đúng về gói và hệ thống con?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Một gói không thể chứa đựng một hệ thống con?"
-      },
-      {
-        "label": "B",
-        "text": "Một gói cung cấp hành vi."
-      },
-      {
-        "label": "C",
-        "text": "Một hệ thống con cung cấp hành vi."
-      },
-      {
-        "label": "D",
-        "text": "Sử dụng gói khi cần đóng gói hành vi."
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Package chỉ là cơ chế gom nhóm các phần tử mô hình (không có hành vi riêng lúc chạy), còn Subsystem là một thành phần kiến trúc đóng gói và cung cấp hành vi thông qua các giao diện (interfaces).",
-    "proofImage": null
-  },
-  {
-    "id": 12,
-    "originalId": 12,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 12: Chức năng của mô hình hóa trực quan là gì? (Chọn hai đáp án)",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": null,
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "Tạo ra một mô hình đơn biểu diễn mọi khía cạnh của hệ thống"
-      },
-      {
-        "label": "B",
-        "text": "Nâng cao sự giao tiếp và khả năng hiểu được hệ thống trong các thành viên đội dự án phần mềm"
-      },
-      {
-        "label": "C",
-        "text": "Làm tài liệu cho những quyết định thiết kế quan trọng trong khi viết chương trình"
-      },
-      {
-        "label": "D",
-        "text": "Làm tài liệu về hành vi và cấu trúc của hệ thống trước khi viết mã cho chương trình"
-      }
-    ],
-    "correctAnswers": [
-      "B",
-      "D"
-    ],
-    "explanation": "Mô hình hóa trực quan (Visual Modeling - UML) giúp tăng cường giao tiếp/hiểu biết chung giữa các thành viên (B) và lập tài liệu cấu trúc + hành vi hệ thống trước khi cài đặt mã nguồn (D).",
-    "proofImage": null
-  },
-  {
-    "id": 13,
-    "originalId": 13,
-    "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
-    "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 13: Phân tích thiết kế hướng đến ba mục đích nào? (Chọn 3)",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": null,
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "Cung cấp một khung cảnh tổ chức cho hệ thống"
-      },
-      {
-        "label": "B",
-        "text": "Chuyển các yêu cầu phần mềm thành bản thiết kế hệ thống phần mềm cần xây dựng"
-      },
-      {
-        "label": "C",
-        "text": "Tiến hóa một kiến trúc vững chắc cho hệ thống"
-      },
-      {
-        "label": "D",
-        "text": "Xác định phạm vi của hệ thống và mô tả những gì hệ thống phải làm"
-      },
-      {
-        "label": "E",
-        "text": "Thích ứng bản thiết kế với môi trường cài đặt"
-      }
-    ],
-    "correctAnswers": [
-      "B",
-      "C",
-      "E"
-    ],
-    "explanation": "Ba mục đích cốt lõi của Analysis & Design (RUP): (B) chuyển yêu cầu thành bản thiết kế hệ thống, (C) tiến hóa một kiến trúc vững chắc (robust architecture), và (E) thích ứng thiết kế với môi trường cài đặt.",
-    "proofImage": null
-  },
-  {
-    "id": 14,
-    "originalId": 14,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 14: Các lớp phân tích tiến hóa thành _______. (Chọn 2)",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": null,
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "Các lớp thiết kế"
-      },
-      {
-        "label": "B",
-        "text": "Các hệ thống con"
-      },
-      {
-        "label": "C",
-        "text": "Các hiện thực hóa ca sử dụng"
-      },
-      {
-        "label": "D",
-        "text": "Các gói thiết kế"
-      },
-      {
-        "label": "E",
-        "text": "Kiến trúc"
-      }
-    ],
-    "correctAnswers": [
-      "A",
-      "B"
-    ],
-    "explanation": "Trong RUP, từ pha Analysis sang pha Design, các Analysis Classes được tinh chỉnh và tiến hóa thành Design Classes (A) và/hoặc Design Subsystems (B).",
-    "proofImage": null
-  },
-  {
-    "id": 15,
-    "originalId": 1,
-    "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
-    "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 15: A Class consists of which of these abstractions",
+    "title": "Câu 1: A Class consists of which of these abstractions",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -18401,11 +17908,11 @@
     "proofImage": null
   },
   {
-    "id": 16,
+    "id": 2,
     "originalId": 2,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 16: What happens when a super-class is changed?",
+    "title": "Câu 2: What happens when a super-class is changed?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -18435,48 +17942,14 @@
     "proofImage": null
   },
   {
-    "id": 17,
-    "originalId": 3,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 17: The following <<extend>>-relationship means, that _____?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_17.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Always has to invoke A"
-      },
-      {
-        "label": "B",
-        "text": "A cannot be executed without B"
-      },
-      {
-        "label": "C",
-        "text": "A might or might not invoke B"
-      },
-      {
-        "label": "D",
-        "text": "A can extend B"
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Trong biểu đồ Use Case UML 2.5, mũi tên nét đứt <<extend>> hướng từ ca sử dụng mở rộng (A) về ca sử dụng cơ sở (B), nghĩa là A có thể mở rộng hành vi của B một cách tùy chọn (A can extend B).",
-    "proofImage": null
-  },
-  {
-    "id": 18,
+    "id": 3,
     "originalId": 4,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 18: What does this diagram show?",
+    "title": "Câu 3: What does this diagram show?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_18.png",
+    "image": "images/ooad/q_3.png",
     "isMultiple": false,
     "options": [
       {
@@ -18503,11 +17976,11 @@
     "proofImage": null
   },
   {
-    "id": 19,
+    "id": 4,
     "originalId": 5,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 19: What is encapsulation?",
+    "title": "Câu 4: What is encapsulation?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -18537,14 +18010,14 @@
     "proofImage": null
   },
   {
-    "id": 20,
+    "id": 5,
     "originalId": 6,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 20: The following <<include>>-relationship means, that _____?",
+    "title": "Câu 5: The following <<include>>-relationship means, that _____?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_20.png",
+    "image": "images/ooad/q_5.png",
     "isMultiple": false,
     "options": [
       {
@@ -18575,45 +18048,11 @@
     "proofImage": null
   },
   {
-    "id": 21,
-    "originalId": 7,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 21: How do you model the following situation with a UML class diagram: Every restaurant has at least one kitchen, one kitchen is part of exactly one restaurant.",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_21.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Hình A"
-      },
-      {
-        "label": "B",
-        "text": "Hình B"
-      },
-      {
-        "label": "C",
-        "text": "Hình C"
-      },
-      {
-        "label": "D",
-        "text": "Hình D"
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Hình thoi đặc (Composition) đặt ở phía toàn thể là Restaurant với bội số 1 (một bếp thuộc đúng 1 nhà hàng), và phía Kitchen có bội số 1..* (mỗi nhà hàng có ít nhất 1 bếp). Do đó Hình B là mô hình UML 2.5 chính xác (trên LMS lựa chọn C tương ứng với Hình B).",
-    "proofImage": null
-  },
-  {
-    "id": 22,
+    "id": 6,
     "originalId": 8,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 22: Which of the following questions are relevant when identifying actors?\na) Where in the organization is the system used?\nb) Which hardware devices will interact with the system?\nc) How will the hardware devices interact with the system?\nd) Which other systems will interact with the system?",
+    "title": "Câu 6: Which of the following questions are relevant when identifying actors?\na) Where in the organization is the system used?\nb) Which hardware devices will interact with the system?\nc) How will the hardware devices interact with the system?\nd) Which other systems will interact with the system?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -18643,14 +18082,14 @@
     "proofImage": null
   },
   {
-    "id": 23,
+    "id": 7,
     "originalId": 9,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 23: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
+    "title": "Câu 7: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_23.png",
+    "image": "images/ooad/q_7.png",
     "isMultiple": false,
     "options": [
       {
@@ -18677,45 +18116,11 @@
     "proofImage": null
   },
   {
-    "id": 24,
-    "originalId": 10,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 24: Which of the following statements about the given diagram are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_24.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "A is part of B."
-      },
-      {
-        "label": "B",
-        "text": "If an instance of A is deleted, all contained instances of B are also deleted."
-      },
-      {
-        "label": "C",
-        "text": "If an instance of B is deleted, all contained instances of A are also deleted."
-      },
-      {
-        "label": "D",
-        "text": "B is part of A."
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Hình thoi rỗng (Aggregation) đặt ở phía A cho biết A là toàn thể và B là bộ phận của A (B is part of A). Vì là tụ hợp chia sẻ chứ không phải Composition nên xóa A không tự động xóa B.",
-    "proofImage": null
-  },
-  {
-    "id": 25,
+    "id": 8,
     "originalId": 11,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 25: The distinction between a class and an object is ...",
+    "title": "Câu 8: The distinction between a class and an object is ...",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -18745,14 +18150,14 @@
     "proofImage": null
   },
   {
-    "id": 26,
+    "id": 9,
     "originalId": 12,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 26: You are given the following clipping of a UML 2 class diagram. Which of the following statements are FALSE?",
+    "title": "Câu 9: You are given the following clipping of a UML 2 class diagram. Which of the following statements are FALSE?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_26.png",
+    "image": "images/ooad/q_9.png",
     "isMultiple": false,
     "options": [
       {
@@ -18779,11 +18184,11 @@
     "proofImage": null
   },
   {
-    "id": 27,
+    "id": 10,
     "originalId": 13,
     "chapter": "Chương 5: Biểu đồ Trạng thái & Hoạt động (State & Activity)",
     "chapterTag": "Ch.5 — State & Activity",
-    "title": "Câu 27: Which of the following statements is true for activity diagrams?",
+    "title": "Câu 10: Which of the following statements is true for activity diagrams?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -18813,11 +18218,11 @@
     "proofImage": null
   },
   {
-    "id": 28,
+    "id": 11,
     "originalId": 14,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 28: Which statement is true for an Actor?",
+    "title": "Câu 11: Which statement is true for an Actor?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -18847,11 +18252,11 @@
     "proofImage": null
   },
   {
-    "id": 29,
+    "id": 12,
     "originalId": 15,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 29: Which statements are true for an Actor?",
+    "title": "Câu 12: Which statements are true for an Actor?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
     "image": null,
@@ -18882,14 +18287,14 @@
     "proofImage": null
   },
   {
-    "id": 30,
+    "id": 13,
     "originalId": 16,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 30: The following <<extend>>-relationship means, that ...",
+    "title": "Câu 13: The following <<extend>>-relationship means, that ...",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_30.png",
+    "image": "images/ooad/q_13.png",
     "isMultiple": false,
     "options": [
       {
@@ -18916,48 +18321,14 @@
     "proofImage": null
   },
   {
-    "id": 31,
-    "originalId": 17,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 31: A repair can be made by a master, a trainee or any other repair shop employee.",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_31.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Hình A"
-      },
-      {
-        "label": "B",
-        "text": "Hình B"
-      },
-      {
-        "label": "C",
-        "text": "Hình C"
-      },
-      {
-        "label": "D",
-        "text": "Hình D"
-      }
-    ],
-    "correctAnswers": [
-      "A"
-    ],
-    "explanation": "Vì việc sửa chữa (make repair) có thể do master, trainee hoặc bất kỳ nhân viên tiệm sửa chữa nào khác thực hiện, nên ta dùng actor tổng quát cụ thể (concrete) là staff kết nối với 'make repair', và cho master, trainee kế thừa từ staff (Hình A). Lưu ý: trên ảnh LMS nút chọn bị xáo trộn và khoanh nhầm vào radio A (Hình D), nhưng theo đáp án chuẩn UML 2.5 tương ứng Hình A.",
-    "proofImage": null
-  },
-  {
-    "id": 32,
+    "id": 14,
     "originalId": 18,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 32: How do you model the following situation with a UML use case diagram: A repair can be made by a master, a trainee or any other repair shop employee.",
+    "title": "Câu 14: How do you model the following situation with a UML use case diagram: A repair can be made by a master, a trainee or any other repair shop employee.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_32.png",
+    "image": "images/ooad/q_14.png",
     "isMultiple": false,
     "options": [
       {
@@ -18984,11 +18355,11 @@
     "proofImage": null
   },
   {
-    "id": 33,
+    "id": 15,
     "originalId": 19,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 33: What do you think an attribute is?",
+    "title": "Câu 15: What do you think an attribute is?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19018,14 +18389,14 @@
     "proofImage": null
   },
   {
-    "id": 34,
+    "id": 16,
     "originalId": 20,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 34: What does this diagram show?",
+    "title": "Câu 16: What does this diagram show?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_34.png",
+    "image": "images/ooad/q_16.png",
     "isMultiple": false,
     "options": [
       {
@@ -19052,11 +18423,11 @@
     "proofImage": null
   },
   {
-    "id": 35,
+    "id": 17,
     "originalId": 21,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 35: Identify each of the distinct ways in which an actor can interact with the system.\na) An actor can input information into the system\nb) An actor can receive information from the system\nc) An actor can both input and receive information to and from the system\nd) An actor can be a part of the system",
+    "title": "Câu 17: Identify each of the distinct ways in which an actor can interact with the system.\na) An actor can input information into the system\nb) An actor can receive information from the system\nc) An actor can both input and receive information to and from the system\nd) An actor can be a part of the system",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19086,45 +18457,11 @@
     "proofImage": null
   },
   {
-    "id": 36,
-    "originalId": 22,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 36: Which statement is true for an Actor?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "An actor is a person plays a role in a use case."
-      },
-      {
-        "label": "B",
-        "text": "An actor is a person interacts with the system."
-      },
-      {
-        "label": "C",
-        "text": "An actor cannot be inherited."
-      },
-      {
-        "label": "D",
-        "text": "An actor is a role a user plays with respect to the system."
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Actor là một vai trò (role) mà người dùng đảm nhận đối với hệ thống, không nhất thiết chỉ là một người cụ thể và vẫn có thể kế thừa.",
-    "proofImage": null
-  },
-  {
-    "id": 37,
+    "id": 18,
     "originalId": 23,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 37: Association class ... ?",
+    "title": "Câu 18: Association class ... ?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19154,52 +18491,14 @@
     "proofImage": null
   },
   {
-    "id": 38,
-    "originalId": 24,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 38: The following <<include>>-relationship means, that _____ ?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_38.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "A might or might not invoke use case B"
-      },
-      {
-        "label": "B",
-        "text": "Another Answer"
-      },
-      {
-        "label": "C",
-        "text": "B cannot be executed without A"
-      },
-      {
-        "label": "D",
-        "text": "A cannot be executed without B."
-      },
-      {
-        "label": "E",
-        "text": "B can be executed instead of A"
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Quan hệ <<include>> hướng từ A đến B nghĩa là A luôn bao gồm B; ca sử dụng A không thể hoàn thành/thực thi nếu thiếu B.",
-    "proofImage": null
-  },
-  {
-    "id": 39,
+    "id": 19,
     "originalId": 25,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 39: What does this diagram show?",
+    "title": "Câu 19: What does this diagram show?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_39.png",
+    "image": "images/ooad/q_19.png",
     "isMultiple": false,
     "options": [
       {
@@ -19226,11 +18525,11 @@
     "proofImage": null
   },
   {
-    "id": 40,
+    "id": 20,
     "originalId": 26,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 40: When do you think a class is sufficient?",
+    "title": "Câu 20: When do you think a class is sufficient?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19260,45 +18559,11 @@
     "proofImage": null
   },
   {
-    "id": 41,
-    "originalId": 27,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 41: Which of the following statements about the given diagram are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_41.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "If an instance of A is deleted, all contained instances of B are also deleted."
-      },
-      {
-        "label": "B",
-        "text": "If an instance of B is deleted, all contained instances of A are also deleted."
-      },
-      {
-        "label": "C",
-        "text": "If an instance of A is deleted, the contained instances of B are not affected."
-      },
-      {
-        "label": "D",
-        "text": "The composite objects form a tree structure."
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Hình thoi rỗng biểu diễn quan hệ tụ hợp chia sẻ (Aggregation), vòng đời của bộ phận B độc lập với toàn thể A; do đó khi xóa một thể hiện của A thì các thể hiện B không bị ảnh hưởng (C).",
-    "proofImage": null
-  },
-  {
-    "id": 42,
+    "id": 21,
     "originalId": 28,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 42: Which are valid relationships in Use Case Diagrams?",
+    "title": "Câu 21: Which are valid relationships in Use Case Diagrams?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
     "image": null,
@@ -19338,11 +18603,11 @@
     "proofImage": null
   },
   {
-    "id": 43,
+    "id": 22,
     "originalId": 29,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 43: What is the primary purpose of the first stage of software analysis and design?",
+    "title": "Câu 22: What is the primary purpose of the first stage of software analysis and design?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19372,11 +18637,11 @@
     "proofImage": null
   },
   {
-    "id": 44,
+    "id": 23,
     "originalId": 30,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 44: An interface is:",
+    "title": "Câu 23: An interface is:",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19406,48 +18671,14 @@
     "proofImage": null
   },
   {
-    "id": 45,
-    "originalId": 31,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 45: Which of the following statements about the given diagram are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_45.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "If an instance of A is deleted, the contained instances of B are not affected."
-      },
-      {
-        "label": "B",
-        "text": "A is part of B."
-      },
-      {
-        "label": "C",
-        "text": "The composite objects form a tree structure."
-      },
-      {
-        "label": "D",
-        "text": "If an instance of B is deleted, all contained instances of A are also deleted."
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Hình thoi đặc (Composition) đặt ở A nghĩa là B là bộ phận sở hữu độc quyền của A (xóa A sẽ xóa B). Vì một bộ phận không thể thuộc nhiều toàn thể cùng lúc và không có chu trình sở hữu, các đối tượng tổng hợp tạo thành cấu trúc cây (C).",
-    "proofImage": null
-  },
-  {
-    "id": 46,
+    "id": 24,
     "originalId": 32,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 46: How do you model the following situation with a UML class diagram: There are exactly two kinds of participants, namely members and guests. Guests are invited by members.",
+    "title": "Câu 24: How do you model the following situation with a UML class diagram: There are exactly two kinds of participants, namely members and guests. Guests are invited by members.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_46.png",
+    "image": "images/ooad/q_24.png",
     "isMultiple": false,
     "options": [
       {
@@ -19474,48 +18705,14 @@
     "proofImage": null
   },
   {
-    "id": 47,
-    "originalId": 33,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 47: You are given the following clipping of a UML 2 class diagram. Which of the following statements are FALSE?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_47.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "One object of D may be associated with multiple objects of C."
-      },
-      {
-        "label": "B",
-        "text": "There are no direct instances of A."
-      },
-      {
-        "label": "C",
-        "text": "One object of B must be associated with exactly two objects of D."
-      },
-      {
-        "label": "D",
-        "text": "Two objects of D are associated with * objects of A."
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Bội số * trên liên kết với D áp dụng cho từng một đối tượng D riêng lẻ (một đối tượng D liên kết với * đối tượng A), nên phát biểu 'Two objects of D are associated with * objects of A' là sai (D).",
-    "proofImage": null
-  },
-  {
-    "id": 48,
+    "id": 25,
     "originalId": 34,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 48: How do you model the following situation with a UML class diagram: An order is made with exactly one waiter, one waiter handles multiple orders.",
+    "title": "Câu 25: How do you model the following situation with a UML class diagram: An order is made with exactly one waiter, one waiter handles multiple orders.",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_48.png",
+    "image": "images/ooad/q_25.png",
     "isMultiple": true,
     "options": [
       {
@@ -19543,14 +18740,14 @@
     "proofImage": null
   },
   {
-    "id": 49,
+    "id": 26,
     "originalId": 35,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 49: How do you model the following situation with a UML class diagram: A fitness center consists of several sectors. One sector may be divided into several sectors which might as well be divided into sectors and so on.",
+    "title": "Câu 26: How do you model the following situation with a UML class diagram: A fitness center consists of several sectors. One sector may be divided into several sectors which might as well be divided into sectors and so on.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_49.png",
+    "image": "images/ooad/q_26.png",
     "isMultiple": false,
     "options": [
       {
@@ -19577,14 +18774,14 @@
     "proofImage": null
   },
   {
-    "id": 50,
+    "id": 27,
     "originalId": 36,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 50: How do you model the following situation with a UML use case diagram: Mother and daughter cook dinner together. Sometimes it is necessary that one of them gets chives from the garden.",
+    "title": "Câu 27: How do you model the following situation with a UML use case diagram: Mother and daughter cook dinner together. Sometimes it is necessary that one of them gets chives from the garden.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_50.png",
+    "image": "images/ooad/q_27.png",
     "isMultiple": false,
     "options": [
       {
@@ -19611,79 +18808,11 @@
     "proofImage": null
   },
   {
-    "id": 51,
-    "originalId": 37,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 51: Which of the following statements about the given diagram are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_51.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "If an instance of B is deleted, all contained instances of A are also deleted."
-      },
-      {
-        "label": "B",
-        "text": "If an instance of A is deleted, the contained instances of B are not affected."
-      },
-      {
-        "label": "C",
-        "text": "A is part of B."
-      },
-      {
-        "label": "D",
-        "text": "B is part of A."
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Hình thoi đen đặc (composition) nằm ở phía lớp A, tức A là toàn thể (whole) và B là thành phần (part) — 'B is part of A'. Khi A bị xóa thì B cũng bị xóa theo, nên đáp án đúng là D.",
-    "proofImage": null
-  },
-  {
-    "id": 52,
-    "originalId": 38,
-    "chapter": "Chương 5: Biểu đồ Trạng thái & Hoạt động (State & Activity)",
-    "chapterTag": "Ch.5 — State & Activity",
-    "title": "Câu 52: Which of the following statements is true for activity diagrams?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "can be used to depict workflow for a particular business activity."
-      },
-      {
-        "label": "B",
-        "text": "all are true."
-      },
-      {
-        "label": "C",
-        "text": "can be used to explore/discover parallel activities."
-      },
-      {
-        "label": "D",
-        "text": "can be used to describe the internal behavior of the system."
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Biểu đồ hoạt động (Activity Diagram) trong UML dùng để mô tả luồng công việc nghiệp vụ, khám phá các hoạt động song song (fork/join) và mô tả hành vi bên trong hệ thống. Vì cả A, C, D đều đúng nên chọn B (all are true).",
-    "proofImage": null
-  },
-  {
-    "id": 53,
+    "id": 28,
     "originalId": 39,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 53: What do you think attributes describe?\na) The state of the object\nb) The properties of the object\nc) The function of the object\nd) The characteristics of the object",
+    "title": "Câu 28: What do you think attributes describe?\na) The state of the object\nb) The properties of the object\nc) The function of the object\nd) The characteristics of the object",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19713,11 +18842,11 @@
     "proofImage": null
   },
   {
-    "id": 54,
+    "id": 29,
     "originalId": 40,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 54: Which of the following steps are involved in creating a use-case model?\na) Defining the system\nb) Identifying the actors and the use cases\nc) Defining the relationships between the actors and the use cases\nd) Defining the relationships between the use cases",
+    "title": "Câu 29: Which of the following steps are involved in creating a use-case model?\na) Defining the system\nb) Identifying the actors and the use cases\nc) Defining the relationships between the actors and the use cases\nd) Defining the relationships between the use cases",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19747,14 +18876,14 @@
     "proofImage": null
   },
   {
-    "id": 55,
+    "id": 30,
     "originalId": 41,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 55: How do you model the following situation with a UML class diagram: A season worker may be employed in one or several seasons, the beginning and the end of each employment period is saved.",
+    "title": "Câu 30: How do you model the following situation with a UML class diagram: A season worker may be employed in one or several seasons, the beginning and the end of each employment period is saved.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_55.png",
+    "image": "images/ooad/q_30.png",
     "isMultiple": false,
     "options": [
       {
@@ -19781,14 +18910,14 @@
     "proofImage": null
   },
   {
-    "id": 56,
+    "id": 31,
     "originalId": 42,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 56: How do you model the following situation with a UML use case diagram: A person goes for lunch. In the course of that it might be necessary that the person withdraws cash from an ATM.",
+    "title": "Câu 31: How do you model the following situation with a UML use case diagram: A person goes for lunch. In the course of that it might be necessary that the person withdraws cash from an ATM.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_56.png",
+    "image": "images/ooad/q_31.png",
     "isMultiple": false,
     "options": [
       {
@@ -19815,11 +18944,11 @@
     "proofImage": null
   },
   {
-    "id": 57,
+    "id": 32,
     "originalId": 43,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 57: Which statements are true for a use case ?",
+    "title": "Câu 32: Which statements are true for a use case ?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
     "image": null,
@@ -19850,11 +18979,11 @@
     "proofImage": null
   },
   {
-    "id": 58,
+    "id": 33,
     "originalId": 44,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 58: Actors in a use case diagram _____?",
+    "title": "Câu 33: Actors in a use case diagram _____?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19888,11 +19017,11 @@
     "proofImage": null
   },
   {
-    "id": 59,
+    "id": 34,
     "originalId": 45,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 59: In a use-case diagram, what is the system illustrated by?",
+    "title": "Câu 34: In a use-case diagram, what is the system illustrated by?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -19922,48 +19051,14 @@
     "proofImage": null
   },
   {
-    "id": 60,
-    "originalId": 47,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 60: The following <<extend>>-relationship means, that _____?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_60.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Always has to invoke A"
-      },
-      {
-        "label": "B",
-        "text": "A cannot be executed without B"
-      },
-      {
-        "label": "C",
-        "text": "A might or might not invoke B"
-      },
-      {
-        "label": "D",
-        "text": "A can extend B"
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Mũi tên nét đứt <<extend>> hướng từ A sang B mang nghĩa A là use case mở rộng cho use case cơ sở B ('A can extend B'). Vì actor X cũng nối trực tiếp với A nên A vẫn có thể chạy độc lập (sai B), và B là bên có thể kích hoạt A chứ không phải ngược lại (sai C).",
-    "proofImage": null
-  },
-  {
-    "id": 61,
+    "id": 35,
     "originalId": 49,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 61: Which of the following statements about the given diagram clipping are true?",
+    "title": "Câu 35: Which of the following statements about the given diagram clipping are true?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_61.png",
+    "image": "images/ooad/q_35.png",
     "isMultiple": true,
     "options": [
       {
@@ -19991,14 +19086,14 @@
     "proofImage": null
   },
   {
-    "id": 62,
+    "id": 36,
     "originalId": 51,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 62: Which of the following statements about the given diagram are true?",
+    "title": "Câu 36: Which of the following statements about the given diagram are true?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_62.png",
+    "image": "images/ooad/q_36.png",
     "isMultiple": false,
     "options": [
       {
@@ -20025,14 +19120,14 @@
     "proofImage": null
   },
   {
-    "id": 63,
+    "id": 37,
     "originalId": 52,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 63: The following <<include>>-relationship means, that _____?",
+    "title": "Câu 37: The following <<include>>-relationship means, that _____?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_63.png",
+    "image": "images/ooad/q_37.png",
     "isMultiple": false,
     "options": [
       {
@@ -20059,14 +19154,14 @@
     "proofImage": null
   },
   {
-    "id": 64,
+    "id": 38,
     "originalId": 53,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 64: What is relationship between Order and SpecialOrder in the diagram?",
+    "title": "Câu 38: What is relationship between Order and SpecialOrder in the diagram?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_64.png",
+    "image": "images/ooad/q_38.png",
     "isMultiple": true,
     "options": [
       {
@@ -20095,14 +19190,14 @@
     "proofImage": null
   },
   {
-    "id": 65,
+    "id": 39,
     "originalId": 54,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 65: How do you model the following situation with a UML class diagram: An event may be part of another event.",
+    "title": "Câu 39: How do you model the following situation with a UML class diagram: An event may be part of another event.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_65.png",
+    "image": "images/ooad/q_39.png",
     "isMultiple": false,
     "options": [
       {
@@ -20129,11 +19224,11 @@
     "proofImage": null
   },
   {
-    "id": 66,
+    "id": 40,
     "originalId": 55,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 66: In a class diagram, you must always show either the attributes or the operations of a class.",
+    "title": "Câu 40: In a class diagram, you must always show either the attributes or the operations of a class.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20155,45 +19250,11 @@
     "proofImage": null
   },
   {
-    "id": 67,
-    "originalId": 56,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 67: Which of the following statements about the given diagram are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_67.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "If an instance of B is deleted, all contained instances of A are also deleted."
-      },
-      {
-        "label": "B",
-        "text": "If an instance of A is deleted, the contained instances of B are not affected."
-      },
-      {
-        "label": "C",
-        "text": "If an instance of A is deleted, all contained instances of B are also deleted."
-      },
-      {
-        "label": "D",
-        "text": "The composite objects form a tree structure."
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Hình thoi rỗng ở đầu A biểu thị quan hệ aggregation (tụ hợp chia sẻ), trong đó B có thể tồn tại độc lập với A. Khi xóa một thể hiện của A, các thể hiện B liên quan không bị xóa theo (B).",
-    "proofImage": null
-  },
-  {
-    "id": 68,
+    "id": 41,
     "originalId": 57,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 68: A class diagram describes _____?",
+    "title": "Câu 41: A class diagram describes _____?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20223,48 +19284,14 @@
     "proofImage": null
   },
   {
-    "id": 69,
-    "originalId": 58,
-    "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
-    "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 69: What is the primary purpose of the first stage of software analysis and design?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Determining system deployment"
-      },
-      {
-        "label": "B",
-        "text": "Writing code"
-      },
-      {
-        "label": "C",
-        "text": "Building GUIs"
-      },
-      {
-        "label": "D",
-        "text": "Capturing requirements"
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Giai đoạn đầu tiên của quy trình phân tích và thiết kế phần mềm tập trung vào việc thu thập và nắm bắt yêu cầu (Capturing requirements — D) trước khi thiết kế, lập trình hay triển khai.",
-    "proofImage": null
-  },
-  {
-    "id": 70,
+    "id": 42,
     "originalId": 59,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 70: Which of the following statements about the given diagram are true?",
+    "title": "Câu 42: Which of the following statements about the given diagram are true?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_70.png",
+    "image": "images/ooad/q_42.png",
     "isMultiple": true,
     "options": [
       {
@@ -20296,14 +19323,14 @@
     "proofImage": null
   },
   {
-    "id": 71,
+    "id": 43,
     "originalId": 60,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 71: How do you model the following situation with a UML class diagram: A vehicle comprises of multiple parts. Each part can be built in a maximum of one super-part. One super-part comprises of multiple sub-parts.",
+    "title": "Câu 43: How do you model the following situation with a UML class diagram: A vehicle comprises of multiple parts. Each part can be built in a maximum of one super-part. One super-part comprises of multiple sub-parts.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_71.png",
+    "image": "images/ooad/q_43.png",
     "isMultiple": false,
     "options": [
       {
@@ -20330,14 +19357,14 @@
     "proofImage": null
   },
   {
-    "id": 72,
+    "id": 44,
     "originalId": 61,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 72: For an exam, a student and a teacher need to be present. If it is an oral exam, a professor has to act as second examiner.",
+    "title": "Câu 44: For an exam, a student and a teacher need to be present. If it is an oral exam, a professor has to act as second examiner.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_72.png",
+    "image": "images/ooad/q_44.png",
     "isMultiple": false,
     "options": [
       {
@@ -20364,14 +19391,14 @@
     "proofImage": null
   },
   {
-    "id": 73,
+    "id": 45,
     "originalId": 62,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 73: How do you model the following situation with a UML class diagram: During one soccer season, multiple players participate in multiple games. Each player scores in each game a certain number of goals.",
+    "title": "Câu 45: How do you model the following situation with a UML class diagram: During one soccer season, multiple players participate in multiple games. Each player scores in each game a certain number of goals.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_73.png",
+    "image": "images/ooad/q_45.png",
     "isMultiple": false,
     "options": [
       {
@@ -20398,14 +19425,14 @@
     "proofImage": null
   },
   {
-    "id": 74,
+    "id": 46,
     "originalId": 63,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 74: How do you model the following situation with a UML use case diagram: Student data is requested by either institute staff or administration staff.",
+    "title": "Câu 46: How do you model the following situation with a UML use case diagram: Student data is requested by either institute staff or administration staff.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_74.png",
+    "image": "images/ooad/q_46.png",
     "isMultiple": false,
     "options": [
       {
@@ -20432,11 +19459,11 @@
     "proofImage": null
   },
   {
-    "id": 75,
+    "id": 47,
     "originalId": 64,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 75: Class diagrams at conceptual level should include?",
+    "title": "Câu 47: Class diagrams at conceptual level should include?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20466,11 +19493,11 @@
     "proofImage": null
   },
   {
-    "id": 76,
+    "id": 48,
     "originalId": 65,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 76: The association between an actor and a use case ____?",
+    "title": "Câu 48: The association between an actor and a use case ____?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20504,11 +19531,11 @@
     "proofImage": null
   },
   {
-    "id": 77,
+    "id": 49,
     "originalId": 66,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 77: The class diagram, component diagram, object diagram and deployment diagram are considered as types of:",
+    "title": "Câu 49: The class diagram, component diagram, object diagram and deployment diagram are considered as types of:",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20538,11 +19565,11 @@
     "proofImage": null
   },
   {
-    "id": 78,
+    "id": 50,
     "originalId": 67,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 78: ____ implement an object's behavior.",
+    "title": "Câu 50: ____ implement an object's behavior.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20576,14 +19603,14 @@
     "proofImage": null
   },
   {
-    "id": 79,
+    "id": 51,
     "originalId": 68,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 79: Which class is the Super Class?",
+    "title": "Câu 51: Which class is the Super Class?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_79.png",
+    "image": "images/ooad/q_51.png",
     "isMultiple": false,
     "options": [
       {
@@ -20610,11 +19637,11 @@
     "proofImage": null
   },
   {
-    "id": 80,
+    "id": 52,
     "originalId": 69,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 80: Which of the following diagram types below is NOT classified as dynamic diagrams?",
+    "title": "Câu 52: Which of the following diagram types below is NOT classified as dynamic diagrams?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20644,14 +19671,14 @@
     "proofImage": null
   },
   {
-    "id": 81,
+    "id": 53,
     "originalId": 70,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 81: How do you model the following situation with a UML class diagram: A trip might comprise of multiple tours, one tour can be included in several trips.",
+    "title": "Câu 53: How do you model the following situation with a UML class diagram: A trip might comprise of multiple tours, one tour can be included in several trips.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_81.png",
+    "image": "images/ooad/q_53.png",
     "isMultiple": false,
     "options": [
       {
@@ -20678,79 +19705,11 @@
     "proofImage": null
   },
   {
-    "id": 82,
-    "originalId": 72,
-    "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
-    "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 82: Which is an example of a Structural diagram?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Activity diagram"
-      },
-      {
-        "label": "B",
-        "text": "Sequence diagram"
-      },
-      {
-        "label": "C",
-        "text": "Class diagram"
-      },
-      {
-        "label": "D",
-        "text": "Usecase diagram"
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Class diagram thuộc nhóm biểu đồ cấu trúc (Structural diagram) trong UML 2.5; các biểu đồ Activity, Sequence và Use Case đều thuộc nhóm biểu đồ hành vi (Behavioral diagram).",
-    "proofImage": null
-  },
-  {
-    "id": 83,
-    "originalId": 73,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 83: How do you model the following situation with a UML class diagram: An event may be part of another event.",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_83.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Hình A"
-      },
-      {
-        "label": "B",
-        "text": "Hình B"
-      },
-      {
-        "label": "C",
-        "text": "Hình C"
-      },
-      {
-        "label": "D",
-        "text": "Hình D"
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Một sự kiện (Event) có thể là một phần của sự kiện khác được mô hình hóa bằng kết hợp phản thân kết hợp tụ hợp (reflexive association and aggregation - hình thoi rỗng ở đầu 0..1 và * ở đầu +eventpart) như Hình D.",
-    "proofImage": null
-  },
-  {
-    "id": 84,
+    "id": 54,
     "originalId": 74,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 84: A ___ models the interaction of the information system with its end-users and other external systems.",
+    "title": "Câu 54: A ___ models the interaction of the information system with its end-users and other external systems.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20784,14 +19743,14 @@
     "proofImage": null
   },
   {
-    "id": 85,
+    "id": 55,
     "originalId": 75,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 85: How do you model the following situation with a UML2 use case diagram: A student edits his user profile. In the course of that he can also change his password if he likes.",
+    "title": "Câu 55: How do you model the following situation with a UML2 use case diagram: A student edits his user profile. In the course of that he can also change his password if he likes.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_85.png",
+    "image": "images/ooad/q_55.png",
     "isMultiple": false,
     "options": [
       {
@@ -20818,14 +19777,14 @@
     "proofImage": null
   },
   {
-    "id": 86,
+    "id": 56,
     "originalId": 76,
     "chapter": "Chương 5: Biểu đồ Trạng thái & Hoạt động (State & Activity)",
     "chapterTag": "Ch.5 — State & Activity",
-    "title": "Câu 86: You are given the following state machine diagram. What is the value of x after the occurrence of the event chain e2 e2 e1 e3 e5 ?",
+    "title": "Câu 56: You are given the following state machine diagram. What is the value of x after the occurrence of the event chain e2 e2 e1 e3 e5 ?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_86.png",
+    "image": "images/ooad/q_56.png",
     "isMultiple": false,
     "options": [
       {
@@ -20852,14 +19811,14 @@
     "proofImage": null
   },
   {
-    "id": 87,
+    "id": 57,
     "originalId": 77,
     "chapter": "Chương 5: Biểu đồ Trạng thái & Hoạt động (State & Activity)",
     "chapterTag": "Ch.5 — State & Activity",
-    "title": "Câu 87: You are given the following state machine diagram. What is the value of x after the occurrence of the event chain e1 e2 e4 e2 e1?",
+    "title": "Câu 57: You are given the following state machine diagram. What is the value of x after the occurrence of the event chain e1 e2 e4 e2 e1?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_87.png",
+    "image": "images/ooad/q_57.png",
     "isMultiple": false,
     "options": [
       {
@@ -20886,11 +19845,11 @@
     "proofImage": null
   },
   {
-    "id": 88,
+    "id": 58,
     "originalId": 78,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 88: Which of the following combine to form an OOAD method?\na) Notation/Formal specification\nb) Diagram\nc) Process\nd) View",
+    "title": "Câu 58: Which of the following combine to form an OOAD method?\na) Notation/Formal specification\nb) Diagram\nc) Process\nd) View",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20920,45 +19879,11 @@
     "proofImage": null
   },
   {
-    "id": 89,
-    "originalId": 79,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 89: Which of the following statements are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "None of the above."
-      },
-      {
-        "label": "B",
-        "text": "Maintaining different models for different perspectives will run into a risk of inconsistency among models."
-      },
-      {
-        "label": "C",
-        "text": "As models are refined, it is acceptable to use the same set of class diagrams for different perspectives: conceptual, specification and implementation."
-      },
-      {
-        "label": "D",
-        "text": "All of the above."
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Việc duy trì các mô hình riêng biệt cho các góc nhìn khác nhau (khái niệm, đặc tả, cài đặt) sẽ dẫn đến nguy cơ mất nhất quán giữa các mô hình khi hệ thống thay đổi.",
-    "proofImage": null
-  },
-  {
-    "id": 90,
+    "id": 59,
     "originalId": 80,
     "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
     "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 90: A sequence diagram is a two-dimensional chart. The two dimensions are ...",
+    "title": "Câu 59: A sequence diagram is a two-dimensional chart. The two dimensions are ...",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -20984,14 +19909,14 @@
     "proofImage": null
   },
   {
-    "id": 91,
+    "id": 60,
     "originalId": 81,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 91: You are given the following clipping of a UML class diagram. Which of the following statements are FALSE?",
+    "title": "Câu 60: You are given the following clipping of a UML class diagram. Which of the following statements are FALSE?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_91.png",
+    "image": "images/ooad/q_60.png",
     "isMultiple": false,
     "options": [
       {
@@ -21018,14 +19943,14 @@
     "proofImage": null
   },
   {
-    "id": 92,
+    "id": 61,
     "originalId": 82,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 92: You are given the following clipping of a UML class diagram. Which of the following statements are FALSE?",
+    "title": "Câu 61: You are given the following clipping of a UML class diagram. Which of the following statements are FALSE?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_92.png",
+    "image": "images/ooad/q_61.png",
     "isMultiple": false,
     "options": [
       {
@@ -21052,14 +19977,14 @@
     "proofImage": null
   },
   {
-    "id": 93,
+    "id": 62,
     "originalId": 83,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 93: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
+    "title": "Câu 62: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_93.png",
+    "image": "images/ooad/q_62.png",
     "isMultiple": true,
     "options": [
       {
@@ -21087,14 +20012,14 @@
     "proofImage": null
   },
   {
-    "id": 94,
+    "id": 63,
     "originalId": 84,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 94: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
+    "title": "Câu 63: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_94.png",
+    "image": "images/ooad/q_63.png",
     "isMultiple": false,
     "options": [
       {
@@ -21121,151 +20046,11 @@
     "proofImage": null
   },
   {
-    "id": 95,
-    "originalId": 85,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 95: How do you model the following situation with a UML class diagram: One team may consist of several other teams.",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_95.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Hình A"
-      },
-      {
-        "label": "B",
-        "text": "Hình B"
-      },
-      {
-        "label": "C",
-        "text": "Hình C"
-      },
-      {
-        "label": "D",
-        "text": "Hình D"
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Một nhóm (Team) có thể bao gồm nhiều nhóm khác được mô hình hóa bằng kết hợp tụ hợp phản thân (reflexive aggregation, hình thoi rỗng ở đầu Team với bội số * — *) như Hình B.",
-    "proofImage": null
-  },
-  {
-    "id": 96,
-    "originalId": 86,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 96: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_96.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "A participant that has been assigned to an appointment can be group and person at the same time."
-      },
-      {
-        "label": "B",
-        "text": "If an appointment is deleted all references linked with it are deleted as well."
-      },
-      {
-        "label": "C",
-        "text": "If a group is deleted all persons that are in that group are deleted as well."
-      },
-      {
-        "label": "D",
-        "text": "It is possible to navigate from a person to the appointments that he is in charge of."
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Giữa Appointment và Reference là quan hệ hợp thành (composition - hình thoi đặc ở phía Appointment), nên khi xóa Appointment thì toàn bộ Reference liên kết với nó cũng bị xóa theo (B đúng).",
-    "proofImage": null
-  },
-  {
-    "id": 97,
-    "originalId": 87,
-    "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
-    "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 97: You are given the following sequence diagram. Which traces are impossible?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_97.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "d → a → b → c"
-      },
-      {
-        "label": "B",
-        "text": "a → b → c → d"
-      },
-      {
-        "label": "C",
-        "text": "b → c → a → a → b → c → d"
-      },
-      {
-        "label": "D",
-        "text": "b → a → c → d"
-      }
-    ],
-    "correctAnswers": [
-      "A"
-    ],
-    "explanation": "Thông điệp d nằm hoàn toàn bên dưới khung lặp loop(*) chứa a, b, c; do đó d không thể xảy ra trước khi vòng lặp kết thúc. Vết thực thi d → a → b → c là bất khả thi.",
-    "proofImage": null
-  },
-  {
-    "id": 98,
-    "originalId": 88,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 98: How do you model the following situation with a UML2 use case diagram: A mechanic does a car service. During that service, it might be necessary to change break unit.",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_98.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "OPTION 1",
-        "text": "Option 1"
-      },
-      {
-        "label": "OPTION 2",
-        "text": "Option 2"
-      },
-      {
-        "label": "OPTION 3",
-        "text": "Option 3"
-      },
-      {
-        "label": "OPTION 4",
-        "text": "Option 4"
-      },
-      {
-        "label": "OPTION 5",
-        "text": "Option 5"
-      }
-    ],
-    "correctAnswers": [
-      "OPTION 4"
-    ],
-    "explanation": "Trong quá trình bảo dưỡng xe (do car service), việc thay bộ phanh (change break unit) chỉ có thể cần thiết trong một số trường hợp (tùy chọn), nên quan hệ là «extend» với mũi tên nét đứt xuất phát từ ca sử dụng mở rộng (change break unit) trỏ vào ca sử dụng nền (do car service) như Option 4.",
-    "proofImage": null
-  },
-  {
-    "id": 99,
+    "id": 64,
     "originalId": 89,
     "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
     "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 99: Messages in interaction diagrams correspond to ... ?",
+    "title": "Câu 64: Messages in interaction diagrams correspond to ... ?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -21295,14 +20080,14 @@
     "proofImage": null
   },
   {
-    "id": 100,
+    "id": 65,
     "originalId": 90,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 100: The following <<extend>>-relationship means, that ...",
+    "title": "Câu 65: The following <<extend>>-relationship means, that ...",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_100.png",
+    "image": "images/ooad/q_65.png",
     "isMultiple": false,
     "options": [
       {
@@ -21329,82 +20114,14 @@
     "proofImage": null
   },
   {
-    "id": 101,
-    "originalId": 91,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 101: How do you model the following situation with a UML class diagram: A vehicle comprises of multiple parts. Each part can be built in a maximum of one super-part. One super-part comprises of multiple sub-parts.",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_101.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Hình A"
-      },
-      {
-        "label": "B",
-        "text": "Hình B"
-      },
-      {
-        "label": "C",
-        "text": "Hình C"
-      },
-      {
-        "label": "D",
-        "text": "Hình D"
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Vehicle hợp thành từ nhiều Part (1 ◆ — * Part). Trên quan hệ phản thân part of của Part: hình thoi đặc nằm ở đầu tổng thể (super) với bội số 0..1 (mỗi bộ phận thuộc tối đa 1 super-part), và đầu đối diện ghi * sub (một super-part gồm nhiều sub-part) như Hình B.",
-    "proofImage": null
-  },
-  {
-    "id": 102,
-    "originalId": 92,
-    "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
-    "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 102: You are given the following sequence diagram. Which operations does class B have according to the diagram?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_102.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "z():void"
-      },
-      {
-        "label": "B",
-        "text": "y():int"
-      },
-      {
-        "label": "C",
-        "text": "x(void)"
-      },
-      {
-        "label": "D",
-        "text": "x():void"
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Trong biểu đồ tuần tự, các thông điệp gọi đến đường đời của lớp B (b1:B và b2:B) là x không có tham số, nên lớp B có thao tác x():void (còn y thuộc về A và z thuộc về C).",
-    "proofImage": null
-  },
-  {
-    "id": 103,
+    "id": 66,
     "originalId": 93,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 103: How do you model the following situation with a UML class diagram: FurnitureFritz charges custom-made furniture which is assembled from prefabricated components.",
+    "title": "Câu 66: How do you model the following situation with a UML class diagram: FurnitureFritz charges custom-made furniture which is assembled from prefabricated components.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_103.png",
+    "image": "images/ooad/q_66.png",
     "isMultiple": false,
     "options": [
       {
@@ -21431,48 +20148,14 @@
     "proofImage": null
   },
   {
-    "id": 104,
-    "originalId": 94,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 104: Identify each of the distinct ways in which an actor can interact with the system.\na) An actor can input information into the system\nb) An actor can receive information from the system\nc) An actor can both input and receive information to and from the system\nd) An actor can be a part of the system",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "a, b and c"
-      },
-      {
-        "label": "B",
-        "text": "a, b and d"
-      },
-      {
-        "label": "C",
-        "text": "a and c"
-      },
-      {
-        "label": "D",
-        "text": "a, b, c and d"
-      }
-    ],
-    "correctAnswers": [
-      "A"
-    ],
-    "explanation": "Trong UML 2.5, tác nhân (Actor) luôn nằm bên ngoài hệ thống, không bao giờ là một phần bên trong hệ thống (nên d sai). Actor có thể nhập thông tin vào hệ thống (a), nhận thông tin từ hệ thống (b), hoặc tương tác hai chiều (c).",
-    "proofImage": null
-  },
-  {
-    "id": 105,
+    "id": 67,
     "originalId": 95,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 105: How do you model the following situation with a UML class diagram: A talk is given by a professor or by an assistant.",
+    "title": "Câu 67: How do you model the following situation with a UML class diagram: A talk is given by a professor or by an assistant.",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_105.png",
+    "image": "images/ooad/q_67.png",
     "isMultiple": true,
     "options": [
       {
@@ -21500,14 +20183,14 @@
     "proofImage": null
   },
   {
-    "id": 106,
+    "id": 68,
     "originalId": 96,
     "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
     "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 106: You are given the following sequence diagram. Which operations does class C have according to the diagram?",
+    "title": "Câu 68: You are given the following sequence diagram. Which operations does class C have according to the diagram?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_106.png",
+    "image": "images/ooad/q_68.png",
     "isMultiple": false,
     "options": [
       {
@@ -21534,14 +20217,14 @@
     "proofImage": null
   },
   {
-    "id": 107,
+    "id": 69,
     "originalId": 97,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 107: How do you model the following situation with a UML 2 use case diagram:\nAn exam supervision is done by one professor and three tutors.",
+    "title": "Câu 69: How do you model the following situation with a UML 2 use case diagram:\nAn exam supervision is done by one professor and three tutors.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_107.png",
+    "image": "images/ooad/q_69.png",
     "isMultiple": false,
     "options": [
       {
@@ -21568,147 +20251,11 @@
     "proofImage": null
   },
   {
-    "id": 108,
-    "originalId": 99,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 108: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_108.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "The diamond near A is called composition."
-      },
-      {
-        "label": "B",
-        "text": "One object of A is associated with exactly one object of C and two objects of B."
-      },
-      {
-        "label": "C",
-        "text": "One object of A may contain two objects of B... or has an association to one object of C."
-      },
-      {
-        "label": "D",
-        "text": "If an instance of A is deleted, all contained instances of B are deleted as well."
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Hình thoi rỗng ở phía A là quan hệ kết tụ (Aggregation), không phải Composition (A sai) nên xóa A không tự động xóa B (D sai). Ràng buộc {xor} yêu cầu một đối tượng A chỉ liên kết với 2 đối tượng B HOẶC 1 đối tượng C, không thể đồng thời cả hai (B sai, C đúng).",
-    "proofImage": null
-  },
-  {
-    "id": 109,
-    "originalId": 100,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 109: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_109.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "An appointment can be made for multiple participants."
-      },
-      {
-        "label": "B",
-        "text": "It is possible to navigate from a person to the appointments that he is in charge of."
-      },
-      {
-        "label": "C",
-        "text": "A participant that has been assigned to an appointment can be group and person at the same time."
-      },
-      {
-        "label": "D",
-        "text": "A reference can be assigned to multiple appointments."
-      }
-    ],
-    "correctAnswers": [
-      "A"
-    ],
-    "explanation": "Liên kết điều hướng từ Appointment sang Participants có bội số 1..* ở đầu Participants, nghĩa là một cuộc hẹn (Appointment) có thể tạo cho nhiều đối tượng tham gia (A đúng). B sai vì mũi tên điều hướng chỉ đi từ Appointment đến Person; C sai vì có ràng buộc {XOR}; D sai vì Reference gắn với Appointment bằng Composition (tối đa 1 Appointment).",
-    "proofImage": null
-  },
-  {
-    "id": 110,
-    "originalId": 101,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 110: You are given the following clipping of a UML 2 class diagram. Which of the following statements are FALSE?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_110.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Two objects of D are associated with * objects of A."
-      },
-      {
-        "label": "B",
-        "text": "One object of B must be associated with exactly two objects of D."
-      },
-      {
-        "label": "C",
-        "text": "There are no direct instances of A."
-      },
-      {
-        "label": "D",
-        "text": "One object of D may be associated with multiple objects of C."
-      }
-    ],
-    "correctAnswers": [
-      "A"
-    ],
-    "explanation": "Trong biểu đồ lớp UML 2, bội số ở một đầu liên kết cho biết số lượng đối tượng liên kết với MỘT đối tượng ở đầu đối diện. Do đó bội số 2 phía D có nghĩa là mỗi 1 đối tượng A (và lớp con B, C) liên kết với đúng 2 đối tượng D, chứ không phải 'hai đối tượng D liên kết với * đối tượng A' (A sai, khớp đáp án tô vàng A).",
-    "proofImage": null
-  },
-  {
-    "id": 111,
-    "originalId": 102,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 111: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_111.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Groups can only consist of persons, they cannot comprise of other groups."
-      },
-      {
-        "label": "B",
-        "text": "A participant that has been assigned to an appointment can be group and person at the same time."
-      },
-      {
-        "label": "C",
-        "text": "One group can consist of several persons."
-      },
-      {
-        "label": "D",
-        "text": "It is possible to navigate from a person to the appointments that he is in charge of."
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Quan hệ kết tụ từ Group đến Person (-persons) có bội số 0..* ở phía Person, nên một Group có thể gồm nhiều Person (C đúng). A sai vì Group có tự kết tụ -groups 0..*; B sai do ràng buộc {XOR}; D sai vì không có mũi tên điều hướng từ Person về Appointment.",
-    "proofImage": null
-  },
-  {
-    "id": 112,
+    "id": 70,
     "originalId": 103,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 112: In order to model the relationship \"a hotel has rooms\", between Hotel and Room, you could use:",
+    "title": "Câu 70: In order to model the relationship \"a hotel has rooms\", between Hotel and Room, you could use:",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -21738,11 +20285,11 @@
     "proofImage": null
   },
   {
-    "id": 113,
+    "id": 71,
     "originalId": 104,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 113: In order to model the relationship \"a course is composed of 5 to 20 students and one or more instructors\", you could use:",
+    "title": "Câu 71: In order to model the relationship \"a course is composed of 5 to 20 students and one or more instructors\", you could use:",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -21772,11 +20319,11 @@
     "proofImage": null
   },
   {
-    "id": 114,
+    "id": 72,
     "originalId": 105,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 114: ... represent the things, concepts or ideas that are contained in an application.",
+    "title": "Câu 72: ... represent the things, concepts or ideas that are contained in an application.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -21810,14 +20357,14 @@
     "proofImage": null
   },
   {
-    "id": 115,
+    "id": 73,
     "originalId": 106,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 115: You are given the following clipping of a UML class diagram. Which of the following object diagrams are consistent with the class diagram?",
+    "title": "Câu 73: You are given the following clipping of a UML class diagram. Which of the following object diagrams are consistent with the class diagram?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_115.png",
+    "image": "images/ooad/q_73.png",
     "isMultiple": false,
     "options": [
       {
@@ -21844,11 +20391,11 @@
     "proofImage": null
   },
   {
-    "id": 116,
+    "id": 74,
     "originalId": 107,
     "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
     "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 116: When to use Interaction Diagrams?",
+    "title": "Câu 74: When to use Interaction Diagrams?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -21878,11 +20425,11 @@
     "proofImage": null
   },
   {
-    "id": 117,
+    "id": 75,
     "originalId": 108,
     "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
     "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 117: Within sequence diagrams ...",
+    "title": "Câu 75: Within sequence diagrams ...",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -21912,11 +20459,11 @@
     "proofImage": null
   },
   {
-    "id": 118,
+    "id": 76,
     "originalId": 109,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 118: Which statements are false for a use case?",
+    "title": "Câu 76: Which statements are false for a use case?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -21946,45 +20493,11 @@
     "proofImage": null
   },
   {
-    "id": 119,
-    "originalId": 110,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 119: Most designs patterns help designers build ... ?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "class diagrams, use case diagrams and interactions diagrams."
-      },
-      {
-        "label": "B",
-        "text": "class diagrams and state diagrams."
-      },
-      {
-        "label": "C",
-        "text": "class diagrams and interactions diagrams."
-      },
-      {
-        "label": "D",
-        "text": "class diagrams and use case diagrams."
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Các mẫu thiết kế (Design Patterns) chủ yếu mô tả cấu trúc quan hệ giữa các lớp/giao diện (Class diagrams) và cách các đối tượng phối hợp gửi thông điệp lúc chạy (Interaction diagrams).",
-    "proofImage": null
-  },
-  {
-    "id": 120,
+    "id": 77,
     "originalId": 111,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 120: Which of the following are the OOAD methods that form the basis of the UML?\na) OOSE\nb) OMT\nc) RUP\nd) OOD",
+    "title": "Câu 77: Which of the following are the OOAD methods that form the basis of the UML?\na) OOSE\nb) OMT\nc) RUP\nd) OOD",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22014,11 +20527,11 @@
     "proofImage": null
   },
   {
-    "id": 121,
+    "id": 78,
     "originalId": 112,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 121: If you want to plan project activities such as developing new functionalities or test cases,",
+    "title": "Câu 78: If you want to plan project activities such as developing new functionalities or test cases,",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22048,11 +20561,11 @@
     "proofImage": null
   },
   {
-    "id": 122,
+    "id": 79,
     "originalId": 113,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 122: Polymorphic operations may ... ?",
+    "title": "Câu 79: Polymorphic operations may ... ?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22082,11 +20595,11 @@
     "proofImage": null
   },
   {
-    "id": 123,
+    "id": 80,
     "originalId": 114,
     "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
     "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 123: In a sequence diagram, each interaction on the diagram maps to ?",
+    "title": "Câu 80: In a sequence diagram, each interaction on the diagram maps to ?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22116,11 +20629,11 @@
     "proofImage": null
   },
   {
-    "id": 124,
+    "id": 81,
     "originalId": 115,
     "chapter": "Chương 1: Khái niệm OOP & Quy trình OOAD",
     "chapterTag": "Ch.1 — OOP & OOAD",
-    "title": "Câu 124: An abstract class ... ?",
+    "title": "Câu 81: An abstract class ... ?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22150,11 +20663,11 @@
     "proofImage": null
   },
   {
-    "id": 125,
+    "id": 82,
     "originalId": 116,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 125: What do you think you can show in a class diagram?\na) Groups of classes\nb) The relationships between classes\nc) The dynamic behavior of classes\nd) The sequence of steps needed to complete a use case",
+    "title": "Câu 82: What do you think you can show in a class diagram?\na) Groups of classes\nb) The relationships between classes\nc) The dynamic behavior of classes\nd) The sequence of steps needed to complete a use case",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22184,49 +20697,14 @@
     "proofImage": null
   },
   {
-    "id": 126,
-    "originalId": 117,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 126: Which of the following statements about the given diagram clipping are true?",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": "images/ooad/q_126.png",
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "A inherits all of B's associations."
-      },
-      {
-        "label": "B",
-        "text": "A can execute the same use cases as B."
-      },
-      {
-        "label": "C",
-        "text": "B can execute the same use cases as A."
-      },
-      {
-        "label": "D",
-        "text": "B inherits all of A's associations."
-      }
-    ],
-    "correctAnswers": [
-      "C",
-      "D"
-    ],
-    "explanation": "Mũi tên tổng quát hóa (đầu tam giác rỗng) đi từ B đến A nghĩa là B là tác nhân con kế thừa từ A. Do đó B kế thừa toàn bộ các liên kết của A (D đúng) và có thể thực hiện mọi ca sử dụng mà A thực hiện được (C đúng).",
-    "proofImage": null
-  },
-  {
-    "id": 127,
+    "id": 83,
     "originalId": 118,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 127: Which of the following statements about the given diagram clipping are false?",
+    "title": "Câu 83: Which of the following statements about the given diagram clipping are false?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_127.png",
+    "image": "images/ooad/q_83.png",
     "isMultiple": false,
     "options": [
       {
@@ -22253,14 +20731,14 @@
     "proofImage": null
   },
   {
-    "id": 128,
+    "id": 84,
     "originalId": 119,
     "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
     "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 128: You are given the following sequence diagram. Which operations does class B have according to the diagram?",
+    "title": "Câu 84: You are given the following sequence diagram. Which operations does class B have according to the diagram?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_128.png",
+    "image": "images/ooad/q_84.png",
     "isMultiple": false,
     "options": [
       {
@@ -22287,79 +20765,11 @@
     "proofImage": null
   },
   {
-    "id": 129,
-    "originalId": 120,
-    "chapter": "Chương 6: Phân tích, Thiết kế & Kiến trúc (RUP / GRASP)",
-    "chapterTag": "Ch.6 — Analysis & Design",
-    "title": "Câu 129: If you need to show the physical relationship between software components and the hardware in the delivered system, which diagram can you use?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "deployment diagram"
-      },
-      {
-        "label": "B",
-        "text": "component diagram"
-      },
-      {
-        "label": "C",
-        "text": "network diagram"
-      },
-      {
-        "label": "D",
-        "text": "class diagram"
-      }
-    ],
-    "correctAnswers": [
-      "A"
-    ],
-    "explanation": "Biểu đồ triển khai (Deployment Diagram) mô hình hóa kiến trúc vật lý của hệ thống lúc bàn giao, thể hiện cách các thành phần phần mềm (artifacts/components) được triển khai lên các nút phần cứng (nodes).",
-    "proofImage": null
-  },
-  {
-    "id": 130,
-    "originalId": 121,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 130: How do you model the following situation with a UML class diagram:\nOne team may consist of several other teams.",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_130.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Hình A"
-      },
-      {
-        "label": "B",
-        "text": "Hình B"
-      },
-      {
-        "label": "C",
-        "text": "Hình C"
-      },
-      {
-        "label": "D",
-        "text": "Hình D"
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Một nhóm (Team) có thể bao gồm nhiều nhóm khác được mô hình hóa bằng quan hệ tự kết tụ (self-aggregation) trên chính lớp Team với bội số * ở hai đầu và hình thoi rỗng ◇ (Hình D). Hình A là kế thừa sai nghĩa; Hình B dùng enum; Hình C chỉ lưu mảng chuỗi.",
-    "proofImage": null
-  },
-  {
-    "id": 131,
+    "id": 85,
     "originalId": 122,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 131: Which of the following statements are true ?",
+    "title": "Câu 85: Which of the following statements are true ?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
     "image": null,
@@ -22390,14 +20800,14 @@
     "proofImage": null
   },
   {
-    "id": 132,
+    "id": 86,
     "originalId": 123,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 132: How do you model the following situation with a UML use case diagram:\nFather and son cook dinner. In the course of that, one of them always has to load the dishwasher. In this approach, only the son does the cooking.",
+    "title": "Câu 86: How do you model the following situation with a UML use case diagram:\nFather and son cook dinner. In the course of that, one of them always has to load the dishwasher. In this approach, only the son does the cooking.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_132.png",
+    "image": "images/ooad/q_86.png",
     "isMultiple": false,
     "options": [
       {
@@ -22424,48 +20834,14 @@
     "proofImage": null
   },
   {
-    "id": 133,
-    "originalId": 124,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 133: Chọn đáp án sai",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_133.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "One flat can be rented by multiple tenants with different leasing contracts."
-      },
-      {
-        "label": "B",
-        "text": "One tenant rents exactly one flat."
-      },
-      {
-        "label": "C",
-        "text": "One tenant can rent multiple flats with different leasing contracts."
-      },
-      {
-        "label": "D",
-        "text": "One tenant can rent the same flat several times with different leasing contracts."
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Quan hệ giữa Flat và Tenant có bội số * — * kèm lớp kết hợp Leasing Contract. Vì đầu phía Flat có bội số * (0 hoặc nhiều căn hộ), nên một người thuê (Tenant) có thể thuê 0, 1 hoặc nhiều căn hộ, không phải 'chỉ đúng một căn hộ' (B sai).",
-    "proofImage": null
-  },
-  {
-    "id": 134,
+    "id": 87,
     "originalId": 125,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 134: A travel booking is cancelled by a staff member or by the department head (who also is a staff member).",
+    "title": "Câu 87: A travel booking is cancelled by a staff member or by the department head (who also is a staff member).",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_134.png",
+    "image": "images/ooad/q_87.png",
     "isMultiple": false,
     "options": [
       {
@@ -22492,11 +20868,11 @@
     "proofImage": null
   },
   {
-    "id": 135,
+    "id": 88,
     "originalId": 126,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 135: Which of the following statements are FALSE about Use Cases?",
+    "title": "Câu 88: Which of the following statements are FALSE about Use Cases?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22526,11 +20902,11 @@
     "proofImage": null
   },
   {
-    "id": 136,
+    "id": 89,
     "originalId": 127,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 136: Which statements are false for a use case?",
+    "title": "Câu 89: Which statements are false for a use case?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22560,14 +20936,14 @@
     "proofImage": null
   },
   {
-    "id": 137,
+    "id": 90,
     "originalId": 128,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 137: How do you model the following situation with a UML class diagram: The car fleet of a car rental contains multiple cars, one car belongs to exactly one car fleet.",
+    "title": "Câu 90: How do you model the following situation with a UML class diagram: The car fleet of a car rental contains multiple cars, one car belongs to exactly one car fleet.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_137.png",
+    "image": "images/ooad/q_90.png",
     "isMultiple": false,
     "options": [
       {
@@ -22594,86 +20970,11 @@
     "proofImage": null
   },
   {
-    "id": 138,
-    "originalId": 129,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 138: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": "images/ooad/q_138.png",
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "It is possible to navigate from a person to the appointments that he is in charge of."
-      },
-      {
-        "label": "B",
-        "text": "A participant that has been assigned to an appointment can be group and person at the same time."
-      },
-      {
-        "label": "C",
-        "text": "If an appointment is deleted all references linked with it are deleted as well."
-      },
-      {
-        "label": "D",
-        "text": "If a group is deleted all persons that are in that group are deleted as well."
-      },
-      {
-        "label": "E",
-        "text": "An appointment can be made for multiple participants."
-      },
-      {
-        "label": "F",
-        "text": "One person can be included in several groups."
-      },
-      {
-        "label": "G",
-        "text": "There are groups that do not have any persons assigned"
-      },
-      {
-        "label": "H",
-        "text": "One group can consist of several persons."
-      },
-      {
-        "label": "J",
-        "text": "It is possible to navigate from an appointment to the person who is in charge of it."
-      },
-      {
-        "label": "K",
-        "text": "There are appointments that do not have any participants assigned yet"
-      },
-      {
-        "label": "L",
-        "text": "Groups can only consist of persons, they cannot comprise of other groups."
-      },
-      {
-        "label": "M",
-        "text": "A reference can be assigned to multiple appointments"
-      },
-      {
-        "label": "N",
-        "text": "Several persons are in charge of one appointment"
-      }
-    ],
-    "correctAnswers": [
-      "C",
-      "E",
-      "F",
-      "G",
-      "H",
-      "J"
-    ],
-    "explanation": "C đúng vì quan hệ hợp thành (hình thoi đặc) từ Appointment tới Reference xóa kéo theo Reference khi Appointment bị xóa. E đúng vì +participants có bội số 1..*. F, G, H đúng vì quan hệ -persons giữa Group và Person là 0..* ở cả hai đầu. J đúng (và A sai) vì mũi tên điều hướng inChargeOf chỉ hướng từ Appointment tới Person (1). B sai do ràng buộc {xor}, D sai vì là kết tập rỗng, K sai do 1..*, L sai vì Group có tự kết tập -groups 0..*, M sai do hợp thành độc quyền, N sai do bội số 1.",
-    "proofImage": null
-  },
-  {
-    "id": 139,
+    "id": 91,
     "originalId": 130,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 139: Which of the following are the conventions most commonly used for class names in the UML?",
+    "title": "Câu 91: Which of the following are the conventions most commonly used for class names in the UML?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22703,49 +21004,14 @@
     "proofImage": null
   },
   {
-    "id": 140,
-    "originalId": 131,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 140: Which of the following statements are true ?",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": null,
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "You can specify the names of the roles the classes play in the relationship on the association ends"
-      },
-      {
-        "label": "B",
-        "text": "A role name is noted in the upper left corner of a class symbol"
-      },
-      {
-        "label": "C",
-        "text": "If an object can only have one out of several associations, this may be modeled with a {xor} relationship"
-      },
-      {
-        "label": "D",
-        "text": "A class must never have a relationship with itself"
-      }
-    ],
-    "correctAnswers": [
-      "A",
-      "C"
-    ],
-    "explanation": "A đúng vì tên vai trò (role name) được ghi ở hai đầu của đường liên kết (association ends). C đúng vì ràng buộc {xor} biểu diễn việc một đối tượng chỉ tham gia đúng một trong các liên kết tại một thời điểm. B sai (không đặt ở góc trên trái của ký hiệu lớp) và D sai (một lớp hoàn toàn có thể có tự liên kết với chính nó).",
-    "proofImage": null
-  },
-  {
-    "id": 141,
+    "id": 92,
     "originalId": 132,
     "chapter": "Chương 5: Biểu đồ Trạng thái & Hoạt động (State & Activity)",
     "chapterTag": "Ch.5 — State & Activity",
-    "title": "Câu 141: You are given the following state machine diagram. What is the value of x after the occurrence of the event chain e1 e3 e5 e2 ?",
+    "title": "Câu 92: You are given the following state machine diagram. What is the value of x after the occurrence of the event chain e1 e3 e5 e2 ?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_141.png",
+    "image": "images/ooad/q_92.png",
     "isMultiple": false,
     "options": [
       {
@@ -22772,11 +21038,11 @@
     "proofImage": null
   },
   {
-    "id": 142,
+    "id": 93,
     "originalId": 133,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 142: Which of the following statements about compositions (composite aggregations) are FALSE?",
+    "title": "Câu 93: Which of the following statements about compositions (composite aggregations) are FALSE?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22806,11 +21072,11 @@
     "proofImage": null
   },
   {
-    "id": 143,
+    "id": 94,
     "originalId": 134,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 143: A package can contain other packages.",
+    "title": "Câu 94: A package can contain other packages.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22832,14 +21098,14 @@
     "proofImage": null
   },
   {
-    "id": 144,
+    "id": 95,
     "originalId": 136,
     "chapter": "Chương 5: Biểu đồ Trạng thái & Hoạt động (State & Activity)",
     "chapterTag": "Ch.5 — State & Activity",
-    "title": "Câu 144: You are given the following state machine diagram. What is the value of x after the occurrence of the event chain e1 e3 e4 e4 e3 e5 ?",
+    "title": "Câu 95: You are given the following state machine diagram. What is the value of x after the occurrence of the event chain e1 e3 e4 e4 e3 e5 ?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_144.png",
+    "image": "images/ooad/q_95.png",
     "isMultiple": false,
     "options": [
       {
@@ -22866,11 +21132,11 @@
     "proofImage": null
   },
   {
-    "id": 145,
+    "id": 96,
     "originalId": 137,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 145: Which are invalid relationships in Use Case Diagrams?",
+    "title": "Câu 96: Which are invalid relationships in Use Case Diagrams?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22900,11 +21166,11 @@
     "proofImage": null
   },
   {
-    "id": 146,
+    "id": 97,
     "originalId": 138,
     "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
     "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 146: During design phrase, how many interaction diagrams should be created?",
+    "title": "Câu 97: During design phrase, how many interaction diagrams should be created?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -22934,14 +21200,14 @@
     "proofImage": null
   },
   {
-    "id": 147,
+    "id": 98,
     "originalId": 139,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 147: Which of the following statements about the given diagram clipping are true?",
+    "title": "Câu 98: Which of the following statements about the given diagram clipping are true?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_147.png",
+    "image": "images/ooad/q_98.png",
     "isMultiple": true,
     "options": [
       {
@@ -22969,14 +21235,14 @@
     "proofImage": null
   },
   {
-    "id": 148,
+    "id": 99,
     "originalId": 140,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 148: Which of the following statements about the given diagram clipping are true?",
+    "title": "Câu 99: Which of the following statements about the given diagram clipping are true?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_148.png",
+    "image": "images/ooad/q_99.png",
     "isMultiple": true,
     "options": [
       {
@@ -23018,11 +21284,11 @@
     "proofImage": null
   },
   {
-    "id": 149,
+    "id": 100,
     "originalId": 141,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 149: Which of the following statements characterise use cases?",
+    "title": "Câu 100: Which of the following statements characterise use cases?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
     "image": null,
@@ -23053,14 +21319,14 @@
     "proofImage": null
   },
   {
-    "id": 150,
+    "id": 101,
     "originalId": 142,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 150: How do you model the following situation with a UML2 use case diagram: There are 3 different types of staff members namely A, B and C. For a valid ... the client, one staff member of Type A and two other staff members of either type (B or C) have to sign the contract.",
+    "title": "Câu 101: How do you model the following situation with a UML2 use case diagram: There are 3 different types of staff members namely A, B and C. For a valid ... the client, one staff member of Type A and two other staff members of either type (B or C) have to sign the contract.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_150.png",
+    "image": "images/ooad/q_101.png",
     "isMultiple": false,
     "options": [
       {
@@ -23091,14 +21357,14 @@
     "proofImage": null
   },
   {
-    "id": 151,
+    "id": 102,
     "originalId": 143,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 151: How do you model the following situation with a UML2 use case diagram: directors or his secretary are allowed to make an appointment, but nobody else.",
+    "title": "Câu 102: How do you model the following situation with a UML2 use case diagram: directors or his secretary are allowed to make an appointment, but nobody else.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_151.png",
+    "image": "images/ooad/q_102.png",
     "isMultiple": false,
     "options": [
       {
@@ -23125,14 +21391,14 @@
     "proofImage": null
   },
   {
-    "id": 152,
+    "id": 103,
     "originalId": 144,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 152: How do you model the following situation with a UML2 use case diagram: A teacher is conducting an interview with a student. In the course of that, the [teacher] always has to grade the student.",
+    "title": "Câu 103: How do you model the following situation with a UML2 use case diagram: A teacher is conducting an interview with a student. In the course of that, the [teacher] always has to grade the student.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_152.png",
+    "image": "images/ooad/q_103.png",
     "isMultiple": false,
     "options": [
       {
@@ -23159,14 +21425,14 @@
     "proofImage": null
   },
   {
-    "id": 153,
+    "id": 104,
     "originalId": 145,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 153: How do you model the following situation with a UML2 use case diagram: The lab director does a lab test together with his assistant. The assistant always write a protocol during the lab test.",
+    "title": "Câu 104: How do you model the following situation with a UML2 use case diagram: The lab director does a lab test together with his assistant. The assistant always write a protocol during the lab test.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_153.png",
+    "image": "images/ooad/q_104.png",
     "isMultiple": false,
     "options": [
       {
@@ -23193,73 +21459,14 @@
     "proofImage": null
   },
   {
-    "id": 154,
-    "originalId": 146,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 154: Actors in a use case diagram ...",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": null,
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "... are always located within the described system."
-      },
-      {
-        "label": "B",
-        "text": "... interact with the system in the form of <<include>>-relationships."
-      },
-      {
-        "label": "C",
-        "text": "... represent roles of the users of the described system."
-      },
-      {
-        "label": "D",
-        "text": "... might use the described system."
-      },
-      {
-        "label": "E",
-        "text": "... interact with the described system."
-      },
-      {
-        "label": "F",
-        "text": "... can be linked to abstract and non-abstract use cases via associations."
-      },
-      {
-        "label": "G",
-        "text": "... can be linked to each other by inheritance."
-      },
-      {
-        "label": "H",
-        "text": "... might be used by the described system."
-      },
-      {
-        "label": "I",
-        "text": "... communicate with use cases and other actors."
-      }
-    ],
-    "correctAnswers": [
-      "C",
-      "D",
-      "E",
-      "F",
-      "G",
-      "H"
-    ],
-    "explanation": "Actor nằm ngoài hệ thống (A sai), đại diện cho vai trò người dùng/hệ thống ngoài (C), tương tác với hệ thống qua association tới cả use case trừu tượng lẫn cụ thể (E, F đúng; B sai), có thể sử dụng hệ thống (actor chính, D) hoặc được hệ thống sử dụng (actor phụ, H), và có thể kế thừa lẫn nhau (G). Actor không giao tiếp trực tiếp với actor khác trong biểu đồ Use Case (I sai).",
-    "proofImage": null
-  },
-  {
-    "id": 155,
+    "id": 105,
     "originalId": 147,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 155: How do you model the following situation with a UML2 use case diagram: A mother cooks dinner together with her daughter. In the course of that, the mother also always has to mix the cocktails.",
+    "title": "Câu 105: How do you model the following situation with a UML2 use case diagram: A mother cooks dinner together with her daughter. In the course of that, the mother also always has to mix the cocktails.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_155.png",
+    "image": "images/ooad/q_105.png",
     "isMultiple": false,
     "options": [
       {
@@ -23286,14 +21493,14 @@
     "proofImage": null
   },
   {
-    "id": 156,
+    "id": 106,
     "originalId": 148,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 156: How do you model the following situation with a UML2 class diagram: A doctor treats multiple patients, a patient can be treated by multiple doctors. To document which doctor has when treated which patient, the date and time of each treatment are stored. It has to be possible that a doctor treats the same patient multiple times.",
+    "title": "Câu 106: How do you model the following situation with a UML2 class diagram: A doctor treats multiple patients, a patient can be treated by multiple doctors. To document which doctor has when treated which patient, the date and time of each treatment are stored. It has to be possible that a doctor treats the same patient multiple times.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_156.png",
+    "image": "images/ooad/q_106.png",
     "isMultiple": false,
     "options": [
       {
@@ -23320,14 +21527,14 @@
     "proofImage": null
   },
   {
-    "id": 157,
+    "id": 107,
     "originalId": 149,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 157: You are given the following clipping of a UML2 class diagram. Which of the following statements are true?",
+    "title": "Câu 107: You are given the following clipping of a UML2 class diagram. Which of the following statements are true?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_157.png",
+    "image": "images/ooad/q_107.png",
     "isMultiple": true,
     "options": [
       {
@@ -23355,14 +21562,14 @@
     "proofImage": null
   },
   {
-    "id": 158,
+    "id": 108,
     "originalId": 150,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 158: How do you model the following situation with a UML2 class diagram: There are multiple different bird species, e.g. blackbird, thrush and starling.",
+    "title": "Câu 108: How do you model the following situation with a UML2 class diagram: There are multiple different bird species, e.g. blackbird, thrush and starling.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_158.png",
+    "image": "images/ooad/q_108.png",
     "isMultiple": false,
     "options": [
       {
@@ -23389,48 +21596,14 @@
     "proofImage": null
   },
   {
-    "id": 159,
-    "originalId": 151,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 159: How do you model the following situation with a UML2 class diagram: On a blind date exactly two people take part. A person can take part in multiple dates. It is not sufficient to know a person to derive all his/her dates.",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_159.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Option 1: Date (*) x-----> (2) Person (không điều hướng từ Person sang Date, điều hướng từ Date sang Person)."
-      },
-      {
-        "label": "B",
-        "text": "Option 2: Date (2) <-----x (*) Person (đảo ngược bội số và chiều điều hướng)."
-      },
-      {
-        "label": "C",
-        "text": "Option 3: Date (*) x-----> (2..*) Person (sai bội số 2..* thay vì đúng 2)."
-      },
-      {
-        "label": "D",
-        "text": "Option 4: Date (*) ------- (2) Person (thiếu ký hiệu không điều hướng x và mũi tên)."
-      }
-    ],
-    "correctAnswers": [
-      "A"
-    ],
-    "explanation": "Một buổi hẹn (Date) có đúng 2 Person (đầu Person mang bội số 2), một Person tham gia nhiều Date (đầu Date mang bội số *). Không thể suy ra các buổi hẹn từ Person nghĩa là không điều hướng từ Person sang Date (dấu x ở đầu Date và mũi tên > hướng về Person) — khớp hoàn toàn với Option 1.",
-    "proofImage": null
-  },
-  {
-    "id": 160,
+    "id": 109,
     "originalId": 152,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 160: You are given the following clipping of a UML2 class diagram. Which of the following statements are true?",
+    "title": "Câu 109: You are given the following clipping of a UML2 class diagram. Which of the following statements are true?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_160.png",
+    "image": "images/ooad/q_109.png",
     "isMultiple": true,
     "options": [
       {
@@ -23464,14 +21637,14 @@
     "proofImage": null
   },
   {
-    "id": 161,
+    "id": 110,
     "originalId": 153,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 161: You are given the following clipping of a UML2 class diagram. Which of the following statements are true?",
+    "title": "Câu 110: You are given the following clipping of a UML2 class diagram. Which of the following statements are true?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_161.png",
+    "image": "images/ooad/q_110.png",
     "isMultiple": true,
     "options": [
       {
@@ -23499,14 +21672,14 @@
     "proofImage": null
   },
   {
-    "id": 162,
+    "id": 111,
     "originalId": 154,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 162: You are given the following clipping of a UML2 class diagram. Which of the following statements are true?",
+    "title": "Câu 111: You are given the following clipping of a UML2 class diagram. Which of the following statements are true?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_162.png",
+    "image": "images/ooad/q_111.png",
     "isMultiple": false,
     "options": [
       {
@@ -23537,14 +21710,14 @@
     "proofImage": null
   },
   {
-    "id": 163,
+    "id": 112,
     "originalId": 155,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 163: You are given the following clipping of a UML2 class diagram. Which of the following object diagrams are consistent with the class diagram?",
+    "title": "Câu 112: You are given the following clipping of a UML2 class diagram. Which of the following object diagrams are consistent with the class diagram?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_163.png",
+    "image": "images/ooad/q_112.png",
     "isMultiple": true,
     "options": [
       {
@@ -23576,14 +21749,14 @@
     "proofImage": null
   },
   {
-    "id": 164,
+    "id": 113,
     "originalId": 156,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 164: You are given the following clipping of a UML2 class diagram. Which of the following object diagrams are consistent with the class diagram?",
+    "title": "Câu 113: You are given the following clipping of a UML2 class diagram. Which of the following object diagrams are consistent with the class diagram?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_164.png",
+    "image": "images/ooad/q_113.png",
     "isMultiple": true,
     "options": [
       {
@@ -23615,14 +21788,14 @@
     "proofImage": null
   },
   {
-    "id": 165,
+    "id": 114,
     "originalId": 157,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 165: You are given the following clipping of a UML2 class diagram. Which of the following object diagrams are consistent with the class diagram?",
+    "title": "Câu 114: You are given the following clipping of a UML2 class diagram. Which of the following object diagrams are consistent with the class diagram?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_165.png",
+    "image": "images/ooad/q_114.png",
     "isMultiple": true,
     "options": [
       {
@@ -23656,14 +21829,14 @@
     "proofImage": null
   },
   {
-    "id": 166,
+    "id": 115,
     "originalId": 158,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 166: You are given the following clipping of a UML2 class diagram. Which of the following object diagrams are consistent with the class diagram?",
+    "title": "Câu 115: You are given the following clipping of a UML2 class diagram. Which of the following object diagrams are consistent with the class diagram?",
     "prompt": "Chọn nhiều phương án đúng:",
     "code": null,
-    "image": "images/ooad/q_166.png",
+    "image": "images/ooad/q_115.png",
     "isMultiple": true,
     "options": [
       {
@@ -23701,14 +21874,14 @@
     "proofImage": null
   },
   {
-    "id": 167,
+    "id": 116,
     "originalId": 159,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 167: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
+    "title": "Câu 116: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_167.png",
+    "image": "images/ooad/q_116.png",
     "isMultiple": false,
     "options": [
       {
@@ -23735,14 +21908,14 @@
     "proofImage": null
   },
   {
-    "id": 168,
+    "id": 117,
     "originalId": 160,
     "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
     "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 168: You are given the following sequence diagram. Which operations does class B have according to the diagram?",
+    "title": "Câu 117: You are given the following sequence diagram. Which operations does class B have according to the diagram?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_168.png",
+    "image": "images/ooad/q_117.png",
     "isMultiple": false,
     "options": [
       {
@@ -23769,83 +21942,14 @@
     "proofImage": null
   },
   {
-    "id": 169,
-    "originalId": 161,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 169: Which of the following statements are true ?",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": null,
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "If an object can only have one out of several associations, this may be modeled with a {xor} relationship"
-      },
-      {
-        "label": "B",
-        "text": "You can specify the names of the roles the classes play in the relationship on the association ends"
-      },
-      {
-        "label": "C",
-        "text": "A class must never have a relationship with itself"
-      },
-      {
-        "label": "D",
-        "text": "A role name is noted in the upper left corner of a class symbol"
-      }
-    ],
-    "correctAnswers": [
-      "A",
-      "B"
-    ],
-    "explanation": "A đúng theo định nghĩa ràng buộc {xor} trong UML. B đúng vì tên vai trò (role name) được đặt ở các đầu của đường association. C sai vì một lớp hoàn toàn có thể tự liên kết (self-association). D sai vì tên vai trò ghi ở đầu đường nối, không phải góc trên bên trái khung lớp.",
-    "proofImage": null
-  },
-  {
-    "id": 170,
-    "originalId": 163,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 170: Which of the following statements about the given diagram clipping are false?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_170.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "Z inherits from Y, it is a specialized Y and can be executed by sub actors (descendants) of X. A and B inherit the behavior of X, they are specialized X and can execute Y."
-      },
-      {
-        "label": "B",
-        "text": "A and B can execute Y separately."
-      },
-      {
-        "label": "C",
-        "text": "A or B can execute Z."
-      },
-      {
-        "label": "D",
-        "text": "A and B execute Y together."
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Câu hỏi yêu cầu tìm phát biểu SAI. A, B và C đều đúng vì A và B kế thừa từ {abstract} X nên từng tác nhân có thể thực hiện riêng rẽ Y lẫn ca sử dụng con Z. D sai vì biểu đồ không hề ràng buộc A và B phải thực hiện Y cùng nhau.",
-    "proofImage": null
-  },
-  {
-    "id": 171,
+    "id": 118,
     "originalId": 164,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 171: How do you model the following situation with a UML class diagram: One team may consist of several other teams.",
+    "title": "Câu 118: How do you model the following situation with a UML class diagram: One team may consist of several other teams.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_171.png",
+    "image": "images/ooad/q_118.png",
     "isMultiple": false,
     "options": [
       {
@@ -23872,155 +21976,14 @@
     "proofImage": null
   },
   {
-    "id": 172,
-    "originalId": 165,
-    "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
-    "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 172: Which of the following statements about the given diagram clipping are true?",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_172.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "B is called \"base use case\"."
-      },
-      {
-        "label": "B",
-        "text": "A must not be abstract."
-      },
-      {
-        "label": "C",
-        "text": "A inherits all relationships from B."
-      },
-      {
-        "label": "D",
-        "text": "B inherits all relationships from A."
-      }
-    ],
-    "correctAnswers": [
-      "D"
-    ],
-    "explanation": "Mũi tên kế thừa đi từ B sang A nên B là ca sử dụng con (specialized use case) và kế thừa mọi mối quan hệ từ ca sử dụng cha A (base use case). A hoàn toàn có thể là trừu tượng.",
-    "proofImage": null
-  },
-  {
-    "id": 173,
-    "originalId": 166,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 173: How do you model the following situation with a UML class diagram: The car fleet of a car rental contains multiple cars, one car belongs to exactly one car fleet.",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": "images/ooad/q_173.png",
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "D (Fleet ◇ * --- 1 Car)"
-      },
-      {
-        "label": "B",
-        "text": "A (Fleet ◇ 1 --- * Car)"
-      },
-      {
-        "label": "C",
-        "text": "B (Fleet <|--- Car)"
-      },
-      {
-        "label": "D",
-        "text": "C (Fleet với thuộc tính cars: int[])"
-      }
-    ],
-    "correctAnswers": [
-      "B"
-    ],
-    "explanation": "Fleet là tổng thể (hình thoi rỗng đặt ở Fleet), một Car thuộc đúng 1 Fleet (bội số 1 ở đầu Fleet) và một Fleet chứa nhiều Car (bội số * ở đầu Car) — khớp với hình A (lựa chọn B).",
-    "proofImage": null
-  },
-  {
-    "id": 174,
-    "originalId": 167,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 174: What do you think you can show in a class diagram?\na) Groups of classes\nb) The relationships between classes\nc) The dynamic behavior of classes\nd) The sequence of steps needed to complete a use case",
-    "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
-    "image": null,
-    "isMultiple": false,
-    "options": [
-      {
-        "label": "A",
-        "text": "a, c and d"
-      },
-      {
-        "label": "B",
-        "text": "a, b, c and d"
-      },
-      {
-        "label": "C",
-        "text": "a and b"
-      },
-      {
-        "label": "D",
-        "text": "a, b and c"
-      }
-    ],
-    "correctAnswers": [
-      "C"
-    ],
-    "explanation": "Biểu đồ lớp là biểu đồ cấu trúc tĩnh nên thể hiện các nhóm lớp (a) và mối quan hệ giữa các lớp (b); không dùng để mô tả hành vi động (c) hay trình tự các bước của ca sử dụng (d).",
-    "proofImage": null
-  },
-  {
-    "id": 175,
-    "originalId": 168,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 175: Which of the following statements about the given diagram are true?",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": "images/ooad/q_175.png",
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "If an instance of B is deleted, all contained instances of A are also deleted."
-      },
-      {
-        "label": "B",
-        "text": "If an instance of A is deleted, all contained instances of B are also deleted."
-      },
-      {
-        "label": "C",
-        "text": "B is part of A."
-      },
-      {
-        "label": "D",
-        "text": "If an instance of A is deleted, the contained instances of B are not affected."
-      },
-      {
-        "label": "E",
-        "text": "A is part of B."
-      }
-    ],
-    "correctAnswers": [
-      "C",
-      "D"
-    ],
-    "explanation": "Hình thoi rỗng (shared aggregation) nằm phía A nghĩa là B là một phần của A (C đúng). Khác với composition (thoi đen), khi xóa A trong aggregation thì các đối tượng B không bị xóa theo (D đúng).",
-    "proofImage": null
-  },
-  {
-    "id": 176,
+    "id": 119,
     "originalId": 169,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 176: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
+    "title": "Câu 119: You are given the following clipping of a UML class diagram. Which of the following statements are true?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_176.png",
+    "image": "images/ooad/q_119.png",
     "isMultiple": false,
     "options": [
       {
@@ -24047,49 +22010,14 @@
     "proofImage": null
   },
   {
-    "id": 177,
-    "originalId": 170,
-    "chapter": "Chương 4: Biểu đồ Tương tác (Sequence & Communication)",
-    "chapterTag": "Ch.4 — Interaction",
-    "title": "Câu 177: You are given the following sequence diagram. Which traces are impossible?",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": "images/ooad/q_177.png",
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "b -> c -> a -> a -> b -> c -> d"
-      },
-      {
-        "label": "B",
-        "text": "a -> b -> c -> d"
-      },
-      {
-        "label": "C",
-        "text": "d -> a -> b -> c"
-      },
-      {
-        "label": "D",
-        "text": "b -> a -> c -> d"
-      }
-    ],
-    "correctAnswers": [
-      "A",
-      "C"
-    ],
-    "explanation": "Theo UML 2.5, trên các lifeline :C, :D, :E thứ tự bắt buộc là b -> c -> d (không có vòng lặp), nên C (d trước b và c) bất khả thi và A (lặp lại b -> c hai lần ngoài loop) cũng bất khả thi. B và D đều hợp lệ vì khung loop(*) chỉ bao phủ :A và :B nên a chạy song song/xen kẽ được với b, c, d.",
-    "proofImage": null
-  },
-  {
-    "id": 178,
+    "id": 120,
     "originalId": 171,
     "chapter": "Chương 2: Biểu đồ Ca sử dụng (Use Case Diagram)",
     "chapterTag": "Ch.2 — Use Case",
-    "title": "Câu 178: How do you model the following situation with a UML use case diagram: A mechanic does a car service. During that service, it might be necessary to change the break unit.",
+    "title": "Câu 120: How do you model the following situation with a UML use case diagram: A mechanic does a car service. During that service, it might be necessary to change the break unit.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_178.png",
+    "image": "images/ooad/q_120.png",
     "isMultiple": false,
     "options": [
       {
@@ -24116,11 +22044,11 @@
     "proofImage": null
   },
   {
-    "id": 179,
+    "id": 121,
     "originalId": 173,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 179: Associations between classes are implemented by ... ?",
+    "title": "Câu 121: Associations between classes are implemented by ... ?",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
     "image": null,
@@ -24150,14 +22078,14 @@
     "proofImage": null
   },
   {
-    "id": 180,
+    "id": 122,
     "originalId": 174,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 180: How do you model the following situation with a UML class diagram:\nEvery restaurant has at least one kitchen, one kitchen is part of exactly one restaurant.",
+    "title": "Câu 122: How do you model the following situation with a UML class diagram:\nEvery restaurant has at least one kitchen, one kitchen is part of exactly one restaurant.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_180.png",
+    "image": "images/ooad/q_122.png",
     "isMultiple": false,
     "options": [
       {
@@ -24184,49 +22112,14 @@
     "proofImage": null
   },
   {
-    "id": 181,
-    "originalId": 176,
-    "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
-    "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 181: You are given the following clipping of a UML 2 class diagram. Which of the following statements are FALSE?",
-    "prompt": "Chọn nhiều phương án đúng:",
-    "code": null,
-    "image": "images/ooad/q_181.png",
-    "isMultiple": true,
-    "options": [
-      {
-        "label": "A",
-        "text": "One object of D may be associated with multiple objects of C."
-      },
-      {
-        "label": "B",
-        "text": "There are no direct instances of A."
-      },
-      {
-        "label": "C",
-        "text": "Two objects of D are associated with * objects of A."
-      },
-      {
-        "label": "D",
-        "text": "One object of B must be associated with exactly two objects of D."
-      }
-    ],
-    "correctAnswers": [
-      "B",
-      "C"
-    ],
-    "explanation": "Trên hình vẽ, lớp A không được đánh dấu {abstract} hay in nghiêng nên vẫn có thể có thể hiện trực tiếp của A (B sai theo UML 2.5). Đồng thời C sai vì bội số luôn đọc theo 1 đối tượng ở đầu đối diện (1 đối tượng D liên kết với * đối tượng A, và 1 đối tượng A liên kết với 2 đối tượng D). A và D đều đúng.",
-    "proofImage": null
-  },
-  {
-    "id": 182,
+    "id": 123,
     "originalId": 178,
     "chapter": "Chương 3: Biểu đồ Lớp & Đối tượng (Class & Object)",
     "chapterTag": "Ch.3 — Class & Object",
-    "title": "Câu 182: How do you model the following situation with a UML class diagram:\nA fair is visited by at least one visitor. One visitor visits at least one fair.",
+    "title": "Câu 123: How do you model the following situation with a UML class diagram:\nA fair is visited by at least one visitor. One visitor visits at least one fair.",
     "prompt": "Chọn một phương án đúng nhất:",
     "code": null,
-    "image": "images/ooad/q_182.png",
+    "image": "images/ooad/q_123.png",
     "isMultiple": false,
     "options": [
       {
@@ -24282,7 +22175,7 @@
       ooad: {
         id: 'ooad',
         name: 'PT&TKHDT (OOAD)',
-        storageKey: 'vit_ooad_exam_state_v1',
+        storageKey: 'vit_ooad_exam_state_v2',
         questions: OOAD_BENCHMARK_QUESTIONS
       }
     };
