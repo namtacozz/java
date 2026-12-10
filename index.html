@@ -3886,6 +3886,142 @@
       height: auto;
     }
 
+    /* UML 2.5 Interactive Cheat Sheet */
+    .uml25-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .uml25-tab {
+      padding: 7px 13px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .uml25-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .uml25-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .uml25-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      margin-bottom: 12px;
+    }
+
+    .uml25-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 600px;
+    }
+
+    .uml25-table th,
+    .uml25-table td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .uml25-table th:last-child,
+    .uml25-table td:last-child {
+      border-right: none;
+    }
+
+    .uml25-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .uml25-table th {
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .uml25-sym {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      white-space: nowrap;
+    }
+
+    .uml25-callout {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-main);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .uml25-callout h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin: 0 0 6px 0;
+    }
+
+    .uml25-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .uml25-card {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .uml25-card h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin: 0 0 6px 0;
+    }
+
+    .uml25-card ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
     @media (max-width: 768px) {
       .guide-shell {
         padding: 14px 12px 40px;
@@ -21200,50 +21336,50 @@
       {
         "title": "Chương 5: Cấu trúc Tĩnh — Class & Object (Slide 114–163)",
         "items": [
-          "Analysis Class Diagram (Domain Model — khái niệm miền, chưa có chi tiết cài đặt) vs Design Class Diagram (đủ kiểu dữ liệu, visibility, chữ ký hàm, hướng điều hướng).",
-          "Attributes (kiểu đơn giản/phức hợp, giá trị mặc định, miền giá trị {red, blue}, thuộc tính dẫn xuất /age tính từ dateOfBirth) & Visibility (+ Public, # Protected, - Private).",
-          "5 loại quan hệ: Association (hai chiều mặc định hoặc đơn hướng Navigability, Role name, Association Class như Employment(salary, position)); Inheritance; Aggregation (thoi rỗng — whole/part độc lập); Composition (thoi đặc — hủy cha thì con hủy theo); Dependency (nét đứt).",
-          "Abstract class (không có instance), Interface (<<interface>> hoặc ký hiệu tròn, chỉ khai báo hàm), Generic class (template/List<Integer>).",
-          "Tìm lớp từ danh từ trong đặc tả Use Case; Object Diagram vẽ thể hiện cụ thể với tên đối tượng gạch chân (objCircle : Circle, ghi rõ giá trị thuộc tính)."
+          "Analysis Class Diagram (Domain Model — khái niệm miền) vs Design Class Diagram (đủ kiểu dữ liệu, visibility, chữ ký hàm, hướng điều hướng).",
+          "Attributes (kiểu đơn/phức, giá trị mặc định, miền {red, blue}, dẫn xuất /age tính từ dateOfBirth) & 4 Visibility (+ Public, # Protected, - Private, ~ Package).",
+          "6 quan hệ cấu trúc cốt lõi: Association (─── hoặc ───>, Self-Association, Association Class, chặn điều hướng ───x), Aggregation (◇─── độc lập), Composition (◆─── hủy theo cha), Generalization (───▷), Realization (╌╌╌▷), Dependency (╌╌╌>).",
+          "Abstract class (in nghiêng / «abstract»), Interface («interface»), Generic class (List<Integer>), thành viên static (gạch chân) & ràng buộc {ordered}, {unique}, {readOnly}, {xor}.",
+          "Tìm lớp từ danh từ trong đặc tả Use Case; Object Diagram vẽ thể hiện cụ thể với tên đối tượng gạch chân (objCircle : Circle)."
         ]
       },
       {
         "title": "Chương 6a: Hành vi Động — Activity & State (Slide 164–197)",
         "items": [
-          "Activity Diagram: mô hình hóa luồng xử lý và luồng dữ liệu từ một hoặc nhiều Use Case; gồm Begin/End, Action, Synchronization bar (Fork/Join — nhánh sau chỉ chạy khi mọi nhánh vào hoàn tất) và Decision (các guard rẽ nhánh phải loại trừ lẫn nhau).",
-          "State Diagram (Finite State Automata): mô tả vòng đời trạng thái của hệ thống/lớp trước các sự kiện (đặc biệt cho hệ phản ứng — reactive systems).",
-          "Transitions: phân biệt Internal transition (phản ứng sự kiện không đổi trạng thái) và External transition (event [guard] / action).",
-          "3 sự kiện đặc biệt trong State: entry / (khi vừa vào), do / (trong lúc ở trạng thái), exit / (khi rời trạng thái).",
-          "Composite state (trạng thái lồng có initial riêng) & Parallelism (trạng thái đồng thời, VD xử lý Payment và Delivery song song trong Order)."
+          "Activity Diagram: Initial (●), Activity Final (◉ kết thúc toàn bộ) vs Flow Final (⊗ chỉ kết thúc nhánh cục bộ), Action (bo góc), Fork/Join (thanh đen đồng bộ), Decision/Merge (◇ với guard loại trừ lẫn nhau), Swimlane & Object Flow.",
+          "State Machine Diagram (Finite State Automata): mô tả vòng đời trạng thái của đối tượng trước các sự kiện (đặc biệt cho reactive systems).",
+          "Transitions: Internal transition (không đổi trạng thái) vs External transition (Su_kien [Dieu_kien_bao_ve] / Hanh_dong_he_qua).",
+          "3 hành vi nội tại trong State: entry / (khi vào), do / (đang ở trạng thái), exit / (khi rời đi).",
+          "Composite state (trạng thái lồng) & Parallelism (trạng thái đồng thời), cùng Pseudostates: Junction (●), Choice (◇), History (H)/(H*) và Entry/Exit Point."
         ]
       },
       {
         "title": "Chương 6b: Tương tác — Sequence & Collaboration (Slide 198–238)",
         "items": [
-          "Interaction Diagram gắn với một tác vụ/kịch bản Use Case. Sequence Diagram nhấn mạnh trình tự thời gian theo trục dọc (Actor ngoài cùng bên trái).",
-          "Thông điệp trong Sequence: dạng tổng quát [guard] message(params); 5 loại: call, return (nét đứt), send, <<create>>, <<destroy>>; hỗ trợ lặp *[1..10], rẽ nhánh [C] / [not C] và polymorphic message.",
-          "Collaboration (Communication) Diagram: là đồ thị gồm các đối tượng (node) và link (thể hiện của association), đánh số thứ tự phân cấp (1:, 1.1:, 2: *[for each]) để biểu diễn trình tự thời gian.",
-          "So sánh: Sequence Diagram dễ đọc trình tự thời gian & vòng đời activation; Collaboration Diagram thấy rõ cấu trúc liên kết giữa các đối tượng để phát hiện coupling."
+          "Interaction Diagram gắn với 1 kịch bản Use Case. Sequence Diagram nhấn mạnh trình tự thời gian (Lifeline + Activation Bar chữ nhật dọc).",
+          "Thông điệp chuẩn UML 2.5: Synchronous (───▶ nét liền tam giác đặc — chờ trả về), Asynchronous (───> nét liền mũi tên mở), Return (╌╌╌> nét đứt), Self-Message, Found (● ───>), Lost (───> ●), «create» & dấu hủy X.",
+          "11 Combined Fragments: alt (if-else), opt (if đơn), loop (vòng lặp *[1..n]), par (song song), break (thoát ngang), ref (nhúng), critical (atomic), neg (cấm), strict, seq, ignore/consider.",
+          "Collaboration (Communication) Diagram: đồ thị đối tượng–link, đánh số phân cấp (1:, 1.1:, 2: *[for each]). Sequence dễ đọc thời gian; Collaboration dễ soi coupling."
         ]
       },
       {
         "title": "Chương 7: Kiến trúc & Triển khai (Slide 239–258)",
         "items": [
-          "Package Diagram: gom nhóm các lớp/interface có liên quan chặt (Functional Cohesion, VD gói Payments), giảm phức tạp, hỗ trợ chia nhóm phát triển song song và biểu diễn Dependency giữa các gói.",
-          "Component Diagram: mô tả góc nhìn kiến trúc — các mô-đun phần mềm vật lý và Realization (cài đặt cụ thể bên trong).",
-          "Port (hình vuông nhỏ trên viền Component) ánh xạ Interface với Realization. Delegation Connector nối từ Port vào cài đặt bên trong; Assembly Connector nối trực tiếp 2 Component.",
-          "Deployment Diagram: biểu diễn việc phân phối Artifacts (.exe, thư viện, DB schema, config) lên các Deployment Target / Nodes (phần cứng hoặc môi trường chạy).",
-          "Hai mức Deployment Diagram: Specification level (tổng quan loại node/artifact) và Instance level (chỉ rõ máy/môi trường dev, staging, production cụ thể)."
+          "Package Diagram: khung thư mục có tai nhỏ; gom nhóm theo Functional Cohesion (VD gói Payments); quan hệ nét đứt «import» (công khai), «access» (riêng tư), «merge» (hợp nhất).",
+          "Component Diagram: mô-đun vật lý & Realization; Ball-and-Socket: Provided Interface dùng Lollipop (───○), Required Interface dùng Socket (───().",
+          "Port (hình vuông nhỏ trên viền Component): Delegation Connector nối Port vào cài đặt bên trong; Assembly Connector nối trực tiếp 2 Component.",
+          "Deployment Diagram: Node hình hộp 3D («device», «executionEnvironment» như Docker/JVM), Artifact (tờ giấy gập góc như backend.jar) và Communication Path («HTTPS», «TCP/IP»).",
+          "Hai mức Deployment Diagram: Specification level (tổng quan loại node/artifact) và Instance level (môi trường dev, staging, production cụ thể)."
         ]
       },
       {
         "title": "Chương 8: Nguyên lý Thiết kế — 5 Mẫu GRASP (Slide 259–301)",
         "items": [
-          "Responsibility-Driven Design (RDD): gán trách nhiệm Doing (tự làm, tạo đối tượng, khởi tạo hành động) và Knowing (biết thuộc tính riêng, biết đối tượng liên kết) — khám phá khi vẽ Interaction Diagram.",
-          "Low Coupling: giảm phụ thuộc giữa TypeX và TypeY (thuộc tính, gọi dịch vụ, tham số/biến cục bộ/kiểu trả về, kế thừa) để hạn chế tác động lan truyền khi sửa đổi.",
-          "High Cohesion: gom các trách nhiệm cùng mục đích vào một lớp (tránh nhồi accessDB(), insertDB() vào Student); quy tắc: ít phương thức, code ngắn, mức liên kết nội bộ cao.",
-          "Creator: giao lớp B tạo đối tượng A khi B chứa/tổng hợp A, ghi nhận A, dùng sát sao A hoặc có dữ liệu khởi tạo A (VD: Sale tạo SalesLineItem qua makeLineItem()).",
-          "Information Expert & Controller: Expert giao hàm cho lớp có đủ thông tin (Sale tính tổng qua SalesLineItem); Controller là đối tượng đầu tiên sau tầng UI nhận và điều phối sự kiện hệ thống."
+          "Responsibility-Driven Design (RDD): gán trách nhiệm Doing và Knowing; kiểm soát phổ Coupling: Dependency < Association < Aggregation < Composition < Generalization (ưu tiên hợp thành hơn kế thừa).",
+          "Cross-diagram Consistency (Nhất quán liên biểu đồ): mọi lời gọi hàm trên mũi tên Sequence Diagram bắt buộc phải tồn tại dưới dạng phương thức công khai (+) tương ứng trong Class Diagram.",
+          "Low Coupling & High Cohesion: giảm phụ thuộc giữa TypeX–TypeY, gom trách nhiệm gắn kết vào 1 lớp (tránh nhồi accessDB() vào Student).",
+          "Creator & Information Expert: B tạo A nếu B chứa/tổng hợp/ghi nhận/dùng sát A (Sale tạo SalesLineItem); Expert giao hàm cho lớp giữ đủ thông tin (Sale tính tổng).",
+          "Controller: đối tượng đầu tiên sau tầng UI tiếp nhận và điều phối sự kiện hệ thống (ủy quyền xử lý xuống lớp nghiệp vụ)."
         ]
       },
       {
@@ -21981,10 +22117,10 @@
         ]
       }
     },
-    "classDiagram": "classDiagram\n  class Patient {\n    -String patientId\n    -String name\n    -String address\n    -String phone\n    -String medicalHistory\n    -Boolean isComplete\n    +completeProfile()\n  }\n  class Appointment {\n    -String appointmentId\n    -DateTime dateTime\n    -String status\n    -Boolean reminderSent\n    +reschedule(newTime)\n    +markReminded()\n  }\n  class Receptionist {\n    -String staffId\n    -String name\n    +checkAvailability(date)\n    +mailReminder(appointment)\n  }\n  Patient \"1\" -- \"0..*\" Appointment : books\n  Receptionist \"1\" -- \"0..*\" Appointment : manages",
+    "classDiagram": "classDiagram\n  class Patient {\n    -String patientId\n    -String name\n    -String address\n    -String phone\n    -String medicalHistory\n    -Boolean isComplete\n    +createIncompleteEntry(name, phone)\n    +completeProfile()\n  }\n  class Appointment {\n    -String appointmentId\n    -DateTime dateTime\n    -String status\n    -Boolean reminderSent\n    +checkAvailableSlot(date)\n    +create(patientInfo, slot)\n    +reschedule(newTime)\n    +markReminded()\n  }\n  class Receptionist {\n    -String staffId\n    -String name\n    +requestAppointment(date)\n    +mailReminder(appointment)\n  }\n  Patient \"1\" -- \"0..*\" Appointment : books\n  Receptionist \"1\" -- \"0..*\" Appointment : manages",
     "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Nhận yêu cầu đặt hoặc đổi hẹn\"]\n  A --> B[\"Kiểm tra Appointment File tìm giờ trống\"]\n  B --> D1{\"Giờ phù hợp?\"}\n  D1 -- \"Không\" --> B\n  D1 -- \"Có\" --> C[\"Lưu lịch hẹn mới\"]\n  C --> D2{\"Bệnh nhân mới?\"}\n  D2 -- \"Có\" --> E[\"Tạo hồ sơ tạm Incomplete\"]\n  D2 -- \"Không\" --> F[\"Hoàn tất đặt hẹn\"]\n  E --> F\n  F --> G[\"Trước 2 tuần: Gửi bưu thiếp nhắc hẹn\"]\n  G --> H[\"Khi đến khám: Điền đủ Patient Info Form\"]\n  H --> End((( )))",
     "stateDiagram": "stateDiagram-v2\n  [*] --> Requested\n  Requested --> Scheduled : saveAppointment\n  Scheduled --> Scheduled : changeAppointment\n  Scheduled --> Reminded : twoWeeksBefore\n  Reminded --> CheckedIn : patientArrives\n  Scheduled --> CheckedIn : patientArrives\n  CheckedIn --> Completed : finishVisit\n  Scheduled --> Cancelled : cancel\n  Completed --> [*]\n  Cancelled --> [*]",
-    "sequenceDiagram": "sequenceDiagram\n  actor Patient\n  actor Receptionist\n  participant AppointmentFile\n  participant Appointment\n  participant PatientFile\n  Patient->>Receptionist: requestAppointment(preferredDate)\n  Receptionist->>AppointmentFile: checkAvailableSlot(preferredDate)\n  AppointmentFile-->>Receptionist: availableSlot\n  Receptionist->>Appointment: create(patientInfo, availableSlot)\n  opt newPatient == true\n    Receptionist->>PatientFile: createIncompleteEntry(name, phone)\n  end\n  Receptionist-->>Patient: confirmAppointment(slot)",
+    "sequenceDiagram": "sequenceDiagram\n  actor Patient\n  actor Receptionist\n  participant AppointmentFile\n  participant Appointment\n  participant PatientFile\n  Patient->>+Receptionist: requestAppointment(preferredDate)\n  Receptionist->>+AppointmentFile: checkAvailableSlot(preferredDate)\n  AppointmentFile-->>-Receptionist: availableSlot\n  Receptionist->>+Appointment: create(patientInfo, availableSlot)\n  Appointment-->>-Receptionist: savedAppointment\n  opt newPatient == true\n    Receptionist->>+PatientFile: createIncompleteEntry(name, phone)\n    PatientFile-->>-Receptionist: tempPatientId\n  end\n  Receptionist-->>-Patient: confirmAppointment(slot)",
     "notes": {
       "useCase": "Điểm ăn tiền: tách rõ Use Case 'Create Incomplete Entry' mở rộng (<<extend>>) từ 'Schedule New Appointment' khi là bệnh nhân mới; 'Complete Patient Info Form' diễn ra khi bệnh nhân đến phòng khám.",
       "class": "Bội số chuẩn: Patient (1) — (0..*) Appointment; thuộc tính isComplete phân biệt hồ sơ tạm khi gọi điện với hồ sơ đầy đủ khi đến khám.",
@@ -22107,10 +22243,10 @@
         ]
       }
     },
-    "classDiagram": "classDiagram\n  class Department {\n    -String deptId\n    -String name\n  }\n  class DepartmentStaff {\n    -String staffId\n    -String name\n    +addCourse(c)\n    +removeCourse(c)\n    +printReport()\n  }\n  class Course {\n    -String courseId\n    -String title\n    -Int maxStudents\n    -Int currentEnrolled\n    +hasSeat() Boolean\n  }\n  class Student {\n    -String studentId\n    -String name\n    -Int maxCourses\n    +canEnrollMore() Boolean\n  }\n  class Enrollment {\n    -Date enrollDate\n    -String status\n  }\n  class FinancialRecord {\n    -String studentId\n    -Double unpaidFee\n    +hasUnpaidFee() Boolean\n  }\n  Department \"1\" o-- \"1..*\" Course : offers\n  Department \"1\" -- \"1..*\" DepartmentStaff : employs\n  Student \"1\" -- \"0..*\" Enrollment : registers\n  Course \"1\" -- \"0..*\" Enrollment : includes\n  Student \"1\" ..> \"1\" FinancialRecord : checks",
+    "classDiagram": "classDiagram\n  class Department {\n    -String deptId\n    -String name\n  }\n  class DepartmentStaff {\n    -String staffId\n    -String name\n    +addCourse(c)\n    +removeCourse(c)\n    +printReport()\n  }\n  class Course {\n    -String courseId\n    -String title\n    -Int maxStudents\n    -Int currentEnrolled\n    +hasSeat() Boolean\n  }\n  class Student {\n    -String studentId\n    -String name\n    -Int maxCourses\n    +canEnrollMore() Boolean\n  }\n  class Enrollment {\n    -Date enrollDate\n    -String status\n    +create(studentId, courseId)\n  }\n  class FinancialRecord {\n    -String studentId\n    -Double unpaidFee\n    +hasUnpaidFee(studentId) Boolean\n  }\n  Department \"1\" o-- \"1..*\" Course : offers\n  Department \"1\" -- \"1..*\" DepartmentStaff : employs\n  Student \"1\" -- \"0..*\" Enrollment : registers\n  Course \"1\" -- \"0..*\" Enrollment : includes\n  Student \"1\" ..> \"1\" FinancialRecord : checks",
     "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Sinh viên chọn môn muốn thêm\"]\n  A --> B[\"Truy vấn nợ học phí từ Financial Office\"]\n  B --> D1{\"Còn nợ học phí?\"}\n  D1 -- \"Có\" --> E1[\"Từ chối đăng ký\"] --> End((( )))\n  D1 -- \"Không\" --> D2{\"Chưa quá số môn & lớp còn chỗ?\"}\n  D2 -- \"Không\" --> E2[\"Thông báo vượt giới hạn / đầy lớp\"] --> End\n  D2 -- \"Có\" --> C[\"Tạo Enrollment & cập nhật sĩ số\"] --> End",
     "stateDiagram": "stateDiagram-v2\n  [*] --> Created\n  Created --> OpenForReg : publishCourse\n  OpenForReg --> Full : enroll [current == max]\n  Full --> OpenForReg : drop [current < max]\n  OpenForReg --> Closed : deadlinePassed\n  Full --> Closed : deadlinePassed\n  OpenForReg --> Cancelled : removeCourse\n  Closed --> [*]\n  Cancelled --> [*]",
-    "sequenceDiagram": "sequenceDiagram\n  actor Student\n  participant RegCtrl\n  participant FinancialProxy\n  participant Course\n  participant Enrollment\n  Student->>RegCtrl: addCourse(studentId, courseId)\n  RegCtrl->>FinancialProxy: hasUnpaidFee(studentId)\n  FinancialProxy-->>RegCtrl: false\n  RegCtrl->>Course: hasSeat()\n  Course-->>RegCtrl: true\n  RegCtrl->>Enrollment: create(studentId, courseId)\n  RegCtrl-->>Student: confirmSuccess()",
+    "sequenceDiagram": "sequenceDiagram\n  actor Student\n  participant RegCtrl\n  participant FinancialProxy\n  participant Course\n  participant Enrollment\n  Student->>+RegCtrl: addCourse(studentId, courseId)\n  RegCtrl->>+FinancialProxy: hasUnpaidFee(studentId)\n  FinancialProxy-->>-RegCtrl: false\n  RegCtrl->>+Course: hasSeat()\n  Course-->>-RegCtrl: true\n  RegCtrl->>+Enrollment: create(studentId, courseId)\n  Enrollment-->>-RegCtrl: enrolled\n  RegCtrl-->>-Student: confirmSuccess()",
     "notes": {
       "useCase": "Financial Office là Actor phụ nằm bên phải, chỉ được truy vấn đọc (read-only) qua Use Case <<include>> Verify Tuition Fees.",
       "class": "Tách quan hệ M-N giữa Student và Course qua lớp trung gian Enrollment; đường nét đứt (Dependency) tới FinancialRecord thể hiện chỉ đọc dữ liệu bên ngoài.",
@@ -22250,10 +22386,10 @@
         ]
       }
     },
-    "classDiagram": "classDiagram\n  class Seller {\n    -String sellerId\n    -String name\n    -String phone\n  }\n  class ListingContract {\n    -String contractId\n    -Date signedDate\n    +sendSubsetToMLS()\n  }\n  class House {\n    -String houseId\n    -String address\n    -Double price\n    -String specs\n    -String publicSubset\n  }\n  class Buyer {\n    -String buyerId\n    -String name\n    -String preferences\n  }\n  class RealEstateAgent {\n    -String agentId\n    -String name\n    +searchHouses(criteria)\n  }\n  Seller \"1\" -- \"1..*\" ListingContract : signs\n  ListingContract \"1\" -- \"1\" House : lists\n  RealEstateAgent \"1\" -- \"0..*\" ListingContract : handles\n  RealEstateAgent \"1\" -- \"0..*\" Buyer : advises\n  Buyer \"0..*\" -- \"0..*\" House : views",
+    "classDiagram": "classDiagram\n  class Seller {\n    -String sellerId\n    -String name\n    -String phone\n  }\n  class ListingContract {\n    -String contractId\n    -Date signedDate\n    +sendSubsetToMLS()\n  }\n  class House {\n    -String houseId\n    -String address\n    -Double price\n    -String specs\n    -String publicSubset\n    +findMatching(criteria)\n  }\n  class Buyer {\n    -String buyerId\n    -String name\n    -String preferences\n    +getPreferences(buyerId)\n  }\n  class RealEstateAgent {\n    -String agentId\n    -String name\n    +searchForBuyer(buyerId)\n  }\n  Seller \"1\" -- \"1..*\" ListingContract : signs\n  ListingContract \"1\" -- \"1\" House : lists\n  RealEstateAgent \"1\" -- \"0..*\" ListingContract : handles\n  RealEstateAgent \"1\" -- \"0..*\" Buyer : advises\n  Buyer \"0..*\" -- \"0..*\" House : views",
     "activityDiagram": "flowchart TD\n  Start(( )) --> D1{\"Nhóm khách mua?\"}\n  D1 -- \"Chọn nhà cụ thể\" --> A1[\"Truy vấn nhà trong AREI DB\"]\n  A1 --> P1[\"In thông tin căn nhà\"] --> End((( )))\n  D1 -- \"Nhờ tư vấn tìm nhà\" --> B1[\"Nhập Buyer Info Form vào Buyer DB\"]\n  B1 --> F1[\"--- Fork ---\"]\n  F1 --> Q1[\"Tìm trên AREI DB\"]\n  F1 --> Q2[\"Tìm trên Citywide MLS\"]\n  Q1 --> J1[\"--- Join ---\"]\n  Q2 --> J1\n  J1 --> P2[\"In danh sách nhà gợi ý\"] --> End",
     "stateDiagram": "stateDiagram-v2\n  [*] --> Submitted\n  Submitted --> ContractSigned : signContract\n  ContractSigned --> SyncedToMLS : publishSubset\n  SyncedToMLS --> UnderShowing : printForAgent\n  UnderShowing --> Sold : closeDeal\n  SyncedToMLS --> Withdrawn : cancelContract\n  Sold --> [*]\n  Withdrawn --> [*]",
-    "sequenceDiagram": "sequenceDiagram\n  actor Agent\n  participant SearchCtrl\n  participant BuyerDB\n  participant HouseDB\n  participant MLSGateway\n  participant Printer\n  Agent->>SearchCtrl: searchForBuyer(buyerId)\n  SearchCtrl->>BuyerDB: getPreferences(buyerId)\n  BuyerDB-->>SearchCtrl: criteria\n  SearchCtrl->>HouseDB: findMatching(criteria)\n  HouseDB-->>SearchCtrl: areiHouses\n  SearchCtrl->>MLSGateway: queryMLS(criteria)\n  MLSGateway-->>SearchCtrl: mlsHouses\n  SearchCtrl->>Printer: printResults(areiHouses, mlsHouses)",
+    "sequenceDiagram": "sequenceDiagram\n  actor Agent\n  participant SearchCtrl\n  participant BuyerDB\n  participant HouseDB\n  participant MLSGateway\n  participant Printer\n  Agent->>+SearchCtrl: searchForBuyer(buyerId)\n  SearchCtrl->>+BuyerDB: getPreferences(buyerId)\n  BuyerDB-->>-SearchCtrl: criteria\n  SearchCtrl->>+HouseDB: findMatching(criteria)\n  HouseDB-->>-SearchCtrl: areiHouses\n  SearchCtrl->>+MLSGateway: queryMLS(criteria)\n  MLSGateway-->>-SearchCtrl: mlsHouses\n  SearchCtrl->>+Printer: printResults(areiHouses, mlsHouses)\n  Printer-->>-SearchCtrl: printed\n  deactivate SearchCtrl",
     "notes": {
       "useCase": "Chú ý câu đề: 'show the house to the buyer (beyond the scope of the system)' → KHÔNG vẽ Use Case 'Dẫn khách đi xem nhà' vào trong khung hệ thống.",
       "class": "ListingContract gắn 1-1 với House đang ký gửi và lưu publicSubset để đồng bộ sang hệ thống MLS ngoài.",
@@ -22395,10 +22531,10 @@
         ]
       }
     },
-    "classDiagram": "classDiagram\n  class Customer {\n    -String cardId\n    -String name\n    -String phone\n    -Boolean cardValid\n    -Double unpaidFee\n    +hasOverdue() Boolean\n  }\n  class Rental {\n    -String rentalId\n    -Date rentDate\n    -Date dueDate\n    -Date returnDate\n    -Double overdueFee\n  }\n  class Video {\n    -String videoId\n    -String title\n    -String status\n    -Boolean isDamaged\n    +markRented()\n    +removeFromDB()\n  }\n  class StoreManager {\n    -String managerId\n    -String name\n    +printOverdueReport()\n    +removeDamagedVideo(v)\n  }\n  Customer \"1\" -- \"0..*\" Rental : makes\n  Rental \"1\" -- \"1..*\" Video : contains\n  StoreManager \"1\" -- \"0..*\" Video : catalogs",
+    "classDiagram": "classDiagram\n  class Customer {\n    -String cardId\n    -String name\n    -String phone\n    -Boolean cardValid\n    -Double unpaidFee\n    +checkEligibility(cardId) Boolean\n  }\n  class Rental {\n    -String rentalId\n    -Date rentDate\n    -Date dueDate\n    -Date returnDate\n    -Double overdueFee\n    +create(cardId, videoIds, dueDate)\n  }\n  class Video {\n    -String videoId\n    -String title\n    -String status\n    -Boolean isDamaged\n    +setStatus(status)\n    +removeFromDB()\n  }\n  class StoreManager {\n    -String managerId\n    -String name\n    +printOverdueReport()\n    +removeDamagedVideo(v)\n  }\n  Customer \"1\" -- \"0..*\" Rental : makes\n  Rental \"1\" -- \"1..*\" Video : contains\n  StoreManager \"1\" -- \"0..*\" Video : catalogs",
     "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Quét thẻ AVS Customer Card\"]\n  A --> D1{\"Thẻ hợp lệ?\"}\n  D1 -- \"Không\" --> E1[\"Từ chối giao dịch\"] --> End((( )))\n  D1 -- \"Có\" --> D2{\"Có băng quá hạn?\"}\n  D2 -- \"Có\" --> F1[\"Yêu cầu trả băng & tính phí quá hạn\"] --> D3\n  D2 -- \"Không\" --> D3{\"Còn nợ phí chưa trả?\"}\n  D3 -- \"Có\" --> F2[\"Yêu cầu thanh toán hết nợ phí\"] --> C\n  D3 -- \"Không\" --> C[\"Tạo phiếu thuê mới (hạn 3 ngày)\"] --> End",
     "stateDiagram": "stateDiagram-v2\n  [*] --> Cataloged\n  Cataloged --> Available : putOnShelf\n  Available --> Rented : rentVideo\n  Rented --> Overdue : past3Days\n  Rented --> Available : returnGood\n  Overdue --> Available : returnGoodAndPayFee\n  Rented --> Damaged : returnDamaged\n  Overdue --> Damaged : returnDamaged\n  Damaged --> RemovedFromDB : managerRemoves\n  RemovedFromDB --> [*]",
-    "sequenceDiagram": "sequenceDiagram\n  actor Customer\n  participant RentalCtrl\n  participant CustomerRec\n  participant Rental\n  participant Video\n  Customer->>RentalCtrl: rentVideos(cardId, videoIds)\n  RentalCtrl->>CustomerRec: checkEligibility(cardId)\n  CustomerRec-->>RentalCtrl: valid & noOverdue & noUnpaidFee\n  RentalCtrl->>Rental: create(cardId, videoIds, dueDate=+3d)\n  loop each videoId\n    RentalCtrl->>Video: setStatus(\"Rented\")\n  end\n  RentalCtrl-->>Customer: issueReceipt(dueDate)",
+    "sequenceDiagram": "sequenceDiagram\n  actor Customer\n  participant RentalCtrl\n  participant CustomerRec\n  participant Rental\n  participant Video\n  Customer->>+RentalCtrl: rentVideos(cardId, videoIds)\n  RentalCtrl->>+CustomerRec: checkEligibility(cardId)\n  CustomerRec-->>-RentalCtrl: valid & noOverdue & noUnpaidFee\n  RentalCtrl->>+Rental: create(cardId, videoIds, dueDate=+3d)\n  Rental-->>-RentalCtrl: rentalRecord\n  loop each videoId\n    RentalCtrl->>+Video: setStatus(\"Rented\")\n    Video-->>-RentalCtrl: updated\n  end\n  RentalCtrl-->>-Customer: issueReceipt(dueDate)",
     "notes": {
       "useCase": "Bắt buộc có <<include>> Check Overdue & Fees từ Rent Video. Khi trả băng có thể mở rộng (<<extend>>) sang thu phí phạt hoặc xóa băng hỏng.",
       "class": "Customer lưu unpaidFee để xử lý trường hợp khách đã trả băng trễ nhưng chưa đóng tiền phạt thì vẫn bị chặn thuê tiếp.",
@@ -22535,10 +22671,10 @@
         ]
       }
     },
-    "classDiagram": "classDiagram\n  class Member {\n    -String memberId\n    -String name\n    -String address\n    -String phone\n    +getVisitCount() Int\n  }\n  class Membership {\n    -String memId\n    -Date startDate\n    -Int durationMonths\n    -Double originalPricePaid\n    -Double overrideRenewalPrice\n    -Date expiryDate\n  }\n  class Promotion {\n    -String promoId\n    -String name\n    -String discountRule\n  }\n  class GymVisit {\n    -String visitId\n    -DateTime checkInTime\n  }\n  class GymManager {\n    -String managerId\n    +overridePrice(mem, price)\n    +generateReports()\n  }\n  Member \"1\" -- \"1..*\" Membership : holds\n  Promotion \"0..*\" -- \"0..*\" Membership : appliesTo\n  Member \"1\" -- \"0..*\" GymVisit : logs\n  GymManager \"1\" -- \"0..*\" Membership : overrides",
+    "classDiagram": "classDiagram\n  class Member {\n    -String memberId\n    -String name\n    -String address\n    -String phone\n    +getAllActiveMembers()\n  }\n  class Membership {\n    -String memId\n    -Date startDate\n    -Int durationMonths\n    -Double originalPricePaid\n    -Double overrideRenewalPrice\n    -Date expiryDate\n  }\n  class Promotion {\n    -String promoId\n    -String name\n    -String discountRule\n  }\n  class GymVisit {\n    -String visitId\n    -DateTime checkInTime\n    +countVisitsLast30Days(memberId) Int\n  }\n  class GymManager {\n    -String managerId\n    +overridePrice(mem, price)\n    +generateEngagementReports()\n  }\n  Member \"1\" -- \"1..*\" Membership : holds\n  Promotion \"0..*\" -- \"0..*\" Membership : appliesTo\n  Member \"1\" -- \"0..*\" GymVisit : logs\n  GymManager \"1\" -- \"0..*\" Membership : overrides",
     "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Kiểm tra định kỳ hội viên & lượt GymVisit\"]\n  A --> F1[\"--- Fork ---\"]\n  F1 --> B1[\"Còn 1 tháng hết hạn?\"] --> C1[\"Lấy giá gốc / Manager ghi đè giá -> Gửi thư nhắc\"]\n  F1 --> B2[\"Tập thường xuyên (Heavy User)?\"] --> C2[\"Lập báo cáo mời gia hạn sớm giá giảm\"]\n  F1 --> B3[\"Không tập > 1 tháng?\"] --> C3[\"Lập báo cáo Inactive để Manager gọi điện\"]\n  C1 --> J1[\"--- Join ---\"]\n  C2 --> J1\n  C3 --> J1\n  J1 --> End((( )))",
     "stateDiagram": "stateDiagram-v2\n  [*] --> Active\n  Active --> ExpiringSoon : oneMonthBeforeExpiry\n  ExpiringSoon --> RenewalNotified : sendReminder\n  RenewalNotified --> Active : renewMembership\n  Active --> Active : earlyRenewHeavyUser\n  RenewalNotified --> Expired : pastExpiryDate\n  Expired --> [*]",
-    "sequenceDiagram": "sequenceDiagram\n  actor Manager\n  participant ReportCtrl\n  participant MemberRepo\n  participant GymVisit\n  Manager->>ReportCtrl: generateEngagementReports()\n  ReportCtrl->>MemberRepo: getAllActiveMembers()\n  loop each member\n    ReportCtrl->>GymVisit: countVisitsLast30Days(memberId)\n  end\n  ReportCtrl-->>Manager: return heavyUsers & inactiveMembers",
+    "sequenceDiagram": "sequenceDiagram\n  actor Manager\n  participant ReportCtrl\n  participant MemberRepo\n  participant GymVisit\n  Manager->>+ReportCtrl: generateEngagementReports()\n  ReportCtrl->>+MemberRepo: getAllActiveMembers()\n  MemberRepo-->>-ReportCtrl: memberList\n  loop each member\n    ReportCtrl->>+GymVisit: countVisitsLast30Days(memberId)\n    GymVisit-->>-ReportCtrl: visitCount\n  end\n  ReportCtrl-->>-Manager: return heavyUsers & inactiveMembers",
     "notes": {
       "useCase": "Hai điểm nhấn nghiệp vụ: Manager <<extend>> ghi đè giá gia hạn và tạo 2 báo cáo phân tích hành vi tập (Heavy vs Inactive).",
       "class": "Membership bắt buộc phải có originalPricePaid và overrideRenewalPrice vì đề nhấn mạnh các thành viên trả giá khác nhau cho cùng kỳ hạn.",
@@ -22686,10 +22822,10 @@
         ]
       }
     },
-    "classDiagram": "classDiagram\n  class Customer {\n    -String custId\n    -String name\n    -String phone\n    -String referralSource\n    -Boolean isRepeat\n  }\n  class StandardMenu {\n    -String menuId\n    -String name\n    -Double basePrice\n  }\n  class PicnicContract {\n    -String contractId\n    -String place\n    -DateTime eventTime\n    -Double totalPrice\n    -Double depositPaid\n    -Double balanceDue\n    -Boolean isSigned\n    -String status\n  }\n  class CustomRequest {\n    -String reqId\n    -String description\n    -Double estimatedCost\n  }\n  class SupplyOrder {\n    -String orderId\n    -Date weekDate\n    -String itemsList\n  }\n  Customer \"1\" -- \"1..*\" PicnicContract : places\n  StandardMenu \"1\" -- \"0..*\" PicnicContract : selectedIn\n  PicnicContract \"1\" *-- \"0..*\" CustomRequest : has\n  SupplyOrder \"0..*\" -- \"1..*\" PicnicContract : aggregates",
+    "classDiagram": "classDiagram\n  class Customer {\n    -String custId\n    -String name\n    -String phone\n    -String referralSource\n    -Boolean isRepeat\n  }\n  class StandardMenu {\n    -String menuId\n    -String name\n    -Double basePrice\n  }\n  class PicnicContract {\n    -String contractId\n    -String place\n    -DateTime eventTime\n    -Double totalPrice\n    -Double depositPaid\n    -Double balanceDue\n    -Boolean isSigned\n    -String status\n    +createAndFax(total)\n    +confirmBooked()\n  }\n  class CustomRequest {\n    -String reqId\n    -String description\n    -Double estimatedCost\n    +estimateCost(customItem) Double\n  }\n  class SupplyOrder {\n    -String orderId\n    -Date weekDate\n    -String itemsList\n  }\n  Customer \"1\" -- \"1..*\" PicnicContract : places\n  StandardMenu \"1\" -- \"0..*\" PicnicContract : selectedIn\n  PicnicContract \"1\" *-- \"0..*\" CustomRequest : has\n  SupplyOrder \"0..*\" -- \"1..*\" PicnicContract : aggregates",
     "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Nhận thông tin khách, nguồn marketing & menu chuẩn\"]\n  A --> D1{\"Có yêu cầu món đặc biệt?\"}\n  D1 -- \"Có\" --> B[\"Owner định giá -> Lễ tân báo khách\"]\n  B --> D2{\"Khách đồng ý giá?\"}\n  D2 -- \"Sửa lại\" --> B\n  D2 -- \"Đồng ý\" --> C[\"Lập & Fax hợp đồng cho khách\"]\n  D1 -- \"Không\" --> C\n  C --> D3{\"Đã ký & đóng tiền cọc?\"}\n  D3 -- \"Không\" --> E[\"Lưu vết hợp đồng chưa ký (Marketing)\"] --> End((( )))\n  D3 -- \"Có\" --> F[\"Chính thức Booked -> Đặt nguyên liệu & Thu nốt khi giao\"] --> End",
     "stateDiagram": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> PendingCustomQuote : hasCustomItem\n  PendingCustomQuote --> PendingCustomQuote : reviseQuote\n  PendingCustomQuote --> ContractSent : quoteAccepted\n  Draft --> ContractSent : faxStandardContract\n  ContractSent --> OfficiallyBooked : signedAndDepositPaid\n  ContractSent --> UnclosedLead : expiredUnsigned\n  OfficiallyBooked --> DeliveredAndPaid : collectRemainingBalance\n  DeliveredAndPaid --> [*]\n  UnclosedLead --> [*]",
-    "sequenceDiagram": "sequenceDiagram\n  actor Customer\n  actor Receptionist\n  actor Owner\n  participant PicnicContract\n  Customer->>Receptionist: requestPicnic(info, menu, customItem)\n  opt hasCustomItem\n    Receptionist->>Owner: estimateCost(customItem)\n    Owner-->>Receptionist: customCost\n    Receptionist-->>Customer: quoteTotalPrice(total)\n  end\n  Receptionist->>PicnicContract: createAndFax(total)\n  Customer->>Receptionist: returnSignedAndDeposit(card)\n  Receptionist->>PicnicContract: confirmBooked()",
+    "sequenceDiagram": "sequenceDiagram\n  actor Customer\n  actor Receptionist\n  actor Owner\n  participant PicnicContract\n  Customer->>+Receptionist: requestPicnic(info, menu, customItem)\n  opt hasCustomItem\n    Receptionist->>+Owner: estimateCost(customItem)\n    Owner-->>-Receptionist: customCost\n    Receptionist-->>Customer: quoteTotalPrice(total)\n  end\n  Receptionist->>+PicnicContract: createAndFax(total)\n  PicnicContract-->>-Receptionist: faxSent\n  Customer->>Receptionist: returnSignedAndDeposit(card)\n  Receptionist->>+PicnicContract: confirmBooked()\n  PicnicContract-->>-Receptionist: booked\n  deactivate Receptionist",
     "notes": {
       "useCase": "Lưu ý: Giao dịch chỉ OfficiallyBooked khi đủ CẢ HAI điều kiện (ký hợp đồng + đặt cọc). Hợp đồng gửi đi mà chưa ký vẫn phải lưu lại để Owner thống kê.",
       "class": "PicnicContract *-- CustomRequest dùng Composition (thoi đặc) vì món đặt thêm thuộc về hợp đồng đó.",
@@ -22805,10 +22941,10 @@
         ]
       }
     },
-    "classDiagram": "classDiagram\n  class Customer {\n    -String custId\n    -String name\n    -String mailingAddress\n    -String email\n    -String creditCardInfo\n  }\n  class Subscription {\n    -String subId\n    -Date startDate\n    -Int durationMonths\n    -Int quantityMultiplier\n    +calcTotalFee() Double\n  }\n  class ClubProduct {\n    -String productId\n    -String name\n    -Double monthlyFee\n  }\n  class ComputerGameClub {\n    -String gameType\n    -String ageLevel\n  }\n  class MonthlyShipment {\n    -String shipId\n    -Date shipDate\n    -Int quantity\n  }\n  Customer \"1\" -- \"1..*\" Subscription : owns\n  Subscription \"0..*\" -- \"1\" ClubProduct : subscribesTo\n  ClubProduct <|-- ComputerGameClub\n  Subscription \"1\" -- \"1..*\" MonthlyShipment : schedules",
+    "classDiagram": "classDiagram\n  class Customer {\n    -String custId\n    -String name\n    -String mailingAddress\n    -String email\n    -String creditCardInfo\n    +saveCustomer(custInfo)\n  }\n  class Subscription {\n    -String subId\n    -Date startDate\n    -Int durationMonths\n    -Int quantityMultiplier\n    +create(cust, product, qty, months, fee)\n    +calcTotalFee() Double\n  }\n  class ClubProduct {\n    -String productId\n    -String name\n    -Double monthlyFee\n    +getMonthlyFee(productId) Double\n  }\n  class ComputerGameClub {\n    -String gameType\n    -String ageLevel\n    +setGamePrefs(gameType, ageLevel)\n  }\n  class MonthlyShipment {\n    -String shipId\n    -Date shipDate\n    -Int quantity\n  }\n  Customer \"1\" -- \"1..*\" Subscription : owns\n  Subscription \"0..*\" -- \"1\" ClubProduct : subscribesTo\n  ClubProduct <|-- ComputerGameClub\n  Subscription \"1\" -- \"1..*\" MonthlyShipment : schedules",
     "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Nhập thông tin Customer & Credit Card\"]\n  A --> B[\"Chọn kỳ hạn (3, 6 hoặc 12 tháng)\"]\n  B --> C[\"Chọn ClubProduct & số suất (Single/Double/Triple)\"]\n  C --> D1{\"Là ComputerGameClub?\"}\n  D1 -- \"Có\" --> E[\"Chọn thêm gameType & ageLevel\"] --> F\n  D1 -- \"Không\" --> F[\"Tính tổng phí & Lưu Subscription\"]\n  F --> G[\"Lên lịch MonthlyShipment hàng tháng\"] --> End((( )))",
     "stateDiagram": "stateDiagram-v2\n  [*] --> PendingPayment\n  PendingPayment --> Active : paymentAuthorized\n  Active --> Active : shipMonthlyProduct\n  Active --> ExpiringSoon : lastMonthReached\n  ExpiringSoon --> Active : renew\n  ExpiringSoon --> Expired : endOfDuration\n  Active --> Cancelled : cancelSubscription\n  Expired --> [*]\n  Cancelled --> [*]",
-    "sequenceDiagram": "sequenceDiagram\n  actor Operator\n  participant SubCtrl\n  participant Customer\n  participant ClubProduct\n  participant Subscription\n  Operator->>SubCtrl: createSub(custInfo, productId, qty, months)\n  SubCtrl->>Customer: saveCustomer(custInfo)\n  SubCtrl->>ClubProduct: getMonthlyFee(productId)\n  ClubProduct-->>SubCtrl: fee\n  opt product is ComputerGameClub\n    Operator->>SubCtrl: setGamePrefs(gameType, ageLevel)\n  end\n  SubCtrl->>Subscription: create(cust, product, qty, months, fee)",
+    "sequenceDiagram": "sequenceDiagram\n  actor Operator\n  participant SubCtrl\n  participant Customer\n  participant ClubProduct\n  participant Subscription\n  Operator->>+SubCtrl: createSub(custInfo, productId, qty, months)\n  SubCtrl->>+Customer: saveCustomer(custInfo)\n  Customer-->>-SubCtrl: customerRec\n  SubCtrl->>+ClubProduct: getMonthlyFee(productId)\n  ClubProduct-->>-SubCtrl: fee\n  opt product is ComputerGameClub\n    Operator->>SubCtrl: setGamePrefs(gameType, ageLevel)\n  end\n  SubCtrl->>+Subscription: create(cust, product, qty, months, fee)\n  Subscription-->>-SubCtrl: activeSub\n  SubCtrl-->>-Operator: confirmSubscription()",
     "notes": {
       "useCase": "Tách riêng 'Select Game Type & Age' thành <<extend>> vì chỉ kích hoạt khi khách chọn gói Computer Games.",
       "class": "Điểm ăn tiền mở rộng (OCP): mô hình hóa ClubProduct làm lớp cha (catalog động), ComputerGameClub kế thừa để thêm gameType/ageLevel; durationMonths và quantityMultiplier nằm trên Subscription.",
@@ -22930,10 +23066,10 @@
         ]
       }
     },
-    "classDiagram": "classDiagram\n  class Customer {\n    -String customerId\n    -String name\n    -String address\n    -String phone\n  }\n  class Salesperson {\n    -String empId\n    -String name\n  }\n  class NewVehicle {\n    -String serialNo\n    -String name\n    -String model\n    -Int year\n    -String manufacturer\n    -Double baseCost\n  }\n  class SalesInvoice {\n    -String invoiceId\n    -Double finalPrice\n    -Double taxes\n    -Double licenseFee\n    -Double tradeInAllowance\n    -Boolean customerSigned\n  }\n  class DealerOption {\n    -String optionCode\n    -String description\n    -Double price\n  }\n  class TradeInVehicle {\n    -String serialNo\n    -String make\n    -String model\n    -Int year\n  }\n  Customer \"1\" -- \"1..*\" SalesInvoice : signs\n  Salesperson \"1\" -- \"0..*\" SalesInvoice : fillsOut\n  NewVehicle \"1\" -- \"0..1\" SalesInvoice : soldOn\n  SalesInvoice \"0..*\" -- \"0..*\" DealerOption : includes\n  SalesInvoice \"0..*\" -- \"0..1\" TradeInVehicle : tradesIn",
+    "classDiagram": "classDiagram\n  class Customer {\n    -String customerId\n    -String name\n    -String address\n    -String phone\n  }\n  class Salesperson {\n    -String empId\n    -String name\n  }\n  class NewVehicle {\n    -String serialNo\n    -String name\n    -String model\n    -Int year\n    -String manufacturer\n    -Double baseCost\n    +verifyAvailableAndLock(serialNo)\n  }\n  class SalesInvoice {\n    -String invoiceId\n    -Double finalPrice\n    -Double taxes\n    -Double licenseFee\n    -Double tradeInAllowance\n    -Boolean customerSigned\n    +create(vehicleData, options, tradeIn)\n    +signInvoice()\n  }\n  class DealerOption {\n    -String optionCode\n    -String description\n    -Double price\n  }\n  class TradeInVehicle {\n    -String serialNo\n    -String make\n    -String model\n    -Int year\n  }\n  Customer \"1\" -- \"1..*\" SalesInvoice : signs\n  Salesperson \"1\" -- \"0..*\" SalesInvoice : fillsOut\n  NewVehicle \"1\" -- \"0..1\" SalesInvoice : soldOn\n  SalesInvoice \"0..*\" -- \"0..*\" DealerOption : includes\n  SalesInvoice \"0..*\" -- \"0..1\" TradeInVehicle : tradesIn",
     "activityDiagram": "flowchart TD\n  Start(( )) --> A[\"Nhập kho tạo bản ghi NewVehicle\"]\n  A --> B[\"Thương lượng giá mua xe\"]\n  B --> D1{\"Khách mua lần đầu?\"}\n  D1 -- \"Có\" --> C1[\"Cấp Customer ID mới\"] --> C2\n  D1 -- \"Không\" --> C2[\"Lập SalesInvoice gắn 1 NewVehicle\"]\n  C2 --> D2{\"Thêm Dealer Options?\"}\n  D2 -- \"Có\" --> C3[\"Chọn các DealerOption\"] --> D3\n  D2 -- \"Không\" --> D3{\"Đổi xe cũ Trade-in?\"}\n  D3 -- \"Có\" --> C4[\"Ghi TradeInVehicle & allowance\"] --> F\n  D3 -- \"Không\" --> F[\"Tính tổng giá + thuế + phí biển số\"]\n  F --> G[\"Khách ký xác nhận SalesInvoice\"] --> End((( )))",
     "stateDiagram": "stateDiagram-v2\n  [*] --> InInventory\n  InInventory --> UnderNegotiation : customerInspects\n  UnderNegotiation --> InInventory : dealCancelled\n  UnderNegotiation --> Sold : invoiceSigned\n  Sold --> Delivered : handOverKeys\n  Delivered --> [*]",
-    "sequenceDiagram": "sequenceDiagram\n  actor Salesperson\n  actor Customer\n  participant SaleCtrl\n  participant NewVehicle\n  participant SalesInvoice\n  Salesperson->>SaleCtrl: createInvoice(custInfo, serialNo, options, tradeIn)\n  SaleCtrl->>NewVehicle: verifyAvailableAndLock(serialNo)\n  NewVehicle-->>SaleCtrl: vehicleData\n  opt firstTimeCustomer\n    SaleCtrl->>SaleCtrl: assignNewCustomerId()\n  end\n  SaleCtrl->>SalesInvoice: create(vehicleData, options, tradeIn)\n  SalesInvoice-->>Salesperson: printableInvoice\n  Customer->>SalesInvoice: signInvoice()",
+    "sequenceDiagram": "sequenceDiagram\n  actor Salesperson\n  actor Customer\n  participant SaleCtrl\n  participant NewVehicle\n  participant SalesInvoice\n  Salesperson->>+SaleCtrl: createInvoice(custInfo, serialNo, options, tradeIn)\n  SaleCtrl->>+NewVehicle: verifyAvailableAndLock(serialNo)\n  NewVehicle-->>-SaleCtrl: vehicleData\n  opt firstTimeCustomer\n    SaleCtrl->>SaleCtrl: assignNewCustomerId()\n  end\n  SaleCtrl->>+SalesInvoice: create(vehicleData, options, tradeIn)\n  SalesInvoice-->>-SaleCtrl: printableInvoice\n  SaleCtrl-->>-Salesperson: displayInvoice()\n  Customer->>+SalesInvoice: signInvoice()\n  SalesInvoice-->>-Customer: receipt",
     "notes": {
       "useCase": "Add Dealer Options và Record Trade-in Vehicle đều là tùy chọn nên vẽ <<extend>> trỏ về Create Sales Invoice.",
       "class": "ĐỀ THI RẤT HAY CHẤM KỸ 5 BỘI SỐ NÀY:\n1) Customer 1 — 1..* SalesInvoice (mua xe mới thành khách hàng)\n2) Salesperson 1 — 0..* SalesInvoice (nhân viên mới = 0)\n3) NewVehicle 1 — 0..1 SalesInvoice (xe chưa bán = 0, đã bán = 1)\n4) SalesInvoice 0..* — 0..* DealerOption\n5) SalesInvoice 0..* — 0..1 TradeInVehicle (xe cũ bán lại rồi bị trade-in tiếp!).",
@@ -23066,7 +23202,7 @@
         const e = edgePoint({ x: u1.x, y: u1.y, rx: 86, ry: 23 }, { x: u2.x, y: u2.y, rx: 86, ry: 23 });
         const mx = (e.x1 + e.x2) / 2;
         const my = (e.y1 + e.y2) / 2;
-        const tag = rel.type === 'include' ? '<<include>>' : '<<extend>>';
+        const tag = rel.type === 'include' ? '«include»' : '«extend»';
         return `
           <g>
             <line x1="${e.x1.toFixed(1)}" y1="${e.y1.toFixed(1)}" x2="${e.x2.toFixed(1)}" y2="${e.y2.toFixed(1)}" stroke="var(--accent-text)" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#uc-arrow)"/>
@@ -23174,6 +23310,174 @@
       renderOoadExerciseHub();
     }
     window.toggleOoadExerciseMastered = toggleOoadExerciseMastered;
+
+    let activeUml25Tab = 'relations';
+
+    function selectUml25Tab(tabKey) {
+      SoundFX.click();
+      activeUml25Tab = tabKey;
+      renderUml25CheatSheet();
+    }
+    window.selectUml25Tab = selectUml25Tab;
+
+    function renderUml25CheatSheet() {
+      const root = document.getElementById('uml25-cheat-sheet');
+      if (!root) return;
+      const tabs = [
+        { key: 'relations', label: '1. 6 Quan hệ & 4 Câu hỏi chọn' },
+        { key: 'structural', label: '2. Ký hiệu Cấu trúc & Typography' },
+        { key: 'behavioral', label: '3. Hành vi & 11 Combined Fragments' },
+        { key: 'principles', label: '4. Nguyên tắc Thiết kế & Phản biện' }
+      ];
+      const tabsHtml = tabs.map(t =>
+        `<button type="button" class="uml25-tab ${t.key === activeUml25Tab ? 'is-active' : ''}" onclick="selectUml25Tab('${t.key}')">${escapeHtml(t.label)}</button>`
+      ).join('');
+
+      let bodyHtml = '';
+      if (activeUml25Tab === 'relations') {
+        bodyHtml = `
+          <div class="uml25-table-wrap">
+            <table class="uml25-table">
+              <thead>
+                <tr><th>Quan hệ</th><th>Ký hiệu</th><th>Quy tắc nét &amp; đầu mũi tên</th><th>Bản chất ngữ nghĩa &amp; Ví dụ</th><th>Biểu đồ dùng</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Association</strong><br>(Liên kết)</td><td><span class="uml25-sym">────</span><br><span class="uml25-sym">───&gt;</span></td><td>Nét liền; 2 chiều hoặc mũi tên mở (1 chiều); hỗ trợ Self-Association &amp; Association Class (nét đứt nối vào giữa).</td><td><strong>"knows-a" / "works-with"</strong>: Lưu tham chiếu lâu dài ở mức field. VD: <code>Customer</code> 1 — 0..* <code>Order</code>; <code>SinhViên</code> * — * <code>MônHọc</code> qua <code>BảngĐiểm</code>.</td><td>Chính: Class, Use Case, Deployment. Bổ sung: Object, Communication.</td></tr>
+                <tr><td><strong>Aggregation</strong><br>(Tập hợp lỏng)</td><td><span class="uml25-sym">◇────</span></td><td>Nét liền + hình thoi rỗng đặt ở phía Toàn thể (Whole).</td><td><strong>"has-a" yếu</strong>: Cha chứa con nhưng con tạo độc lập bên ngoài; xóa cha thì con vẫn sống. VD: <code>Team</code> ◇— 1..* <code>Player</code>.</td><td>Chính: Class. Bổ sung: Composite Structure, Object.</td></tr>
+                <tr><td><strong>Composition</strong><br>(Hợp thành chặt)</td><td><span class="uml25-sym">◆────</span></td><td>Nét liền + hình thoi đặc đặt ở phía Toàn thể (Whole).</td><td><strong>"owns-a" sống còn</strong>: Cha sở hữu vòng đời con; xóa cha thì con bị xóa theo (Cascade Delete). VD: <code>Order</code> ◆— 1..* <code>OrderItem</code>.</td><td>Chính: Class, Composite Structure. Bổ sung: Object.</td></tr>
+                <tr><td><strong>Generalization</strong><br>(Kế thừa)</td><td><span class="uml25-sym">───▷</span></td><td>Nét liền + đầu tam giác rỗng chĩa từ Con lên Cha.</td><td><strong>"is-a"</strong>: Con thừa hưởng toàn bộ thuộc tính, phương thức/hành vi từ cha. VD: <code>Customer</code> —▷ <code>User</code>; <code>KháchVIP</code> —▷ <code>KháchThường</code>.</td><td>Chính: Class, Use Case. Bổ sung: Component.</td></tr>
+                <tr><td><strong>Realization</strong><br>(Hiện thực hóa)</td><td><span class="uml25-sym">╌╌╌▷</span></td><td>Nét đứt + đầu tam giác rỗng chĩa từ lớp cài đặt tới đặc tả.</td><td>Cam kết thực thi đầy đủ hợp đồng hành vi của <code>«interface»</code> (không kế thừa dữ liệu). VD: <code>ViMoMo</code> ╌▷ <code>CongThanhToan</code>; Component dùng Lollipop <code>───○</code>.</td><td>Chính: Class, Component. Bổ sung: Use Case kiến trúc.</td></tr>
+                <tr><td><strong>Dependency</strong><br>(Phụ thuộc)</td><td><span class="uml25-sym">╌╌╌&gt;</span></td><td>Nét đứt + đầu mũi tên mở chĩa từ Nguồn sang Đích (<code>«use»</code>, <code>«create»</code>, <code>«import»</code>).</td><td><strong>"uses-a" tạm thời</strong>: Mượn dùng thoáng qua qua tham số/biến cục bộ; đích đổi chữ ký thì nguồn ảnh hưởng. VD: <code>BáoCáo</code> ╌&gt; <code>MáyIn</code>.</td><td>Chính: Class, Package, Component, Deployment. Bổ sung: Use Case.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="uml25-callout">
+            <h4>Bộ 4 câu hỏi loại trừ chọn đúng loại quan hệ (Không đoán mò)</h4>
+            1. <strong>A có phải là phiên bản cụ thể của B ("A is a B")?</strong> Có → <strong>Generalization (───▷)</strong> (hoặc <strong>Realization ╌╌╌▷</strong> nếu B là <code>«interface»</code>). Không → sang câu 2.<br>
+            2. <strong>A chỉ mượn B trong 1 hàm rồi thôi, hay lưu B làm thuộc tính lâu dài?</strong> Chỉ mượn → <strong>Dependency (╌╌╌&gt;)</strong>. Lưu lâu dài → sang câu 3.<br>
+            3. <strong>A có đóng vai trò "cái vỏ / tập hợp" chứa B không?</strong> Không (ngang hàng như Khách–Đơn) → <strong>Association (──── / ───&gt;)</strong>. Có → sang câu 4.<br>
+            4. <strong>Nếu xóa sổ A khỏi hệ thống, B có còn ý nghĩa tồn tại độc lập?</strong> Vẫn sống độc lập → <strong>Aggregation (◇────)</strong>. Chết theo A → <strong>Composition (◆────)</strong>.
+          </div>
+        `;
+      } else if (activeUml25Tab === 'structural') {
+        bodyHtml = `
+          <div class="uml25-grid">
+            <div class="uml25-card">
+              <h4>Class Diagram (Hình chữ nhật 3 ngăn)</h4>
+              <ul>
+                <li><strong>Ngăn 1 (Tên):</strong> Căn giữa, in đậm. Abstract Class phải <em>in nghiêng</em> hoặc gắn <code>«abstract»</code>.</li>
+                <li><strong>Ngăn 2 (Thuộc tính):</strong> <code>[phạm_vi] tên : Kiểu [bội_số] = mặc_định</code>.</li>
+                <li><strong>Ngăn 3 (Phương thức):</strong> <code>[phạm_vi] tên(tham_số : Kiểu) : Kiểu_trả_về</code>.</li>
+                <li><strong>4 Visibility:</strong> <code>+</code> Public, <code>-</code> Private, <code>#</code> Protected, <code>~</code> Package.</li>
+                <li><strong>Multiplicity:</strong> <code>1</code>, <code>0..1</code>, <code>0..*</code> / <code>*</code>, <code>1..*</code>, <code>m..n</code>.</li>
+              </ul>
+            </div>
+            <div class="uml25-card">
+              <h4>Component, Deployment, Package &amp; Composite</h4>
+              <ul>
+                <li><strong>Component:</strong> Khối chữ nhật có biểu tượng góc trên phải hoặc <code>«component»</code>; Ball-and-Socket: Provided dùng Lollipop (<span class="uml25-sym">───○</span>), Required dùng Socket (<span class="uml25-sym">───(</span>).</li>
+                <li><strong>Deployment:</strong> Node lập phương 3D (<code>«device»</code>, <code>«executionEnvironment»</code>), Artifact tờ giấy gập góc (<code>backend.jar</code>), Communication Path nét liền (<code>«HTTPS»</code>).</li>
+                <li><strong>Package:</strong> Khung thư mục có tai nhỏ; nét đứt mũi tên mở kèm <code>«import»</code> (công khai), <code>«access»</code> (riêng tư), <code>«merge»</code> (hợp nhất).</li>
+                <li><strong>Composite Structure:</strong> Port ô vuông trên viền; phần tử viền liền = Composition, viền đứt = Aggregation.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="uml25-callout">
+            <h4>Quy tắc Typography &amp; Ràng buộc chuẩn UML 2.5</h4>
+            <strong>• Gạch chân (underline):</strong> Thành viên <code>static</code> trong Class Diagram; thể hiện cụ thể (<code>tenDoiTuong : TenLop</code>) trong Object &amp; Sequence Diagram.<br>
+            <strong>• In nghiêng (italic):</strong> Lớp trừu tượng (Abstract Class) hoặc phương thức trừu tượng (Abstract Method).<br>
+            <strong>• Gạch chéo trước tên (<code>/tenThuocTinh</code>):</strong> Thuộc tính dẫn xuất (Derived Attribute) tính tự động từ thuộc tính khác.<br>
+            <strong>• Constraints (<code>{...}</code>):</strong> <code>{ordered}</code>, <code>{unique}</code>, <code>{readOnly}</code>, <code>{xor}</code> (đường nét đứt nối 2 quan hệ loại trừ).<br>
+            <strong>• Navigability &amp; Note:</strong> Mũi tên mở (<code>───&gt;</code>) cho phép điều hướng, dấu <code>───x</code> chặn điều hướng ngược; Note là khung gập góc nối bằng nét đứt không mũi tên (<code>╌╌╌</code>).
+          </div>
+        `;
+      } else if (activeUml25Tab === 'behavioral') {
+        bodyHtml = `
+          <div class="uml25-table-wrap">
+            <table class="uml25-table">
+              <thead>
+                <tr><th>Quan hệ / Luồng</th><th>Ký hiệu</th><th>Biểu đồ</th><th>Quy tắc &amp; Ý nghĩa chuẩn UML 2.5</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>«include»</strong></td><td><span class="uml25-sym">╌╌╌&gt;</span></td><td>Use Case</td><td>Bắt buộc: mũi tên chĩa <strong>từ Use Case chính sang Use Case phụ</strong>.</td></tr>
+                <tr><td><strong>«extend»</strong></td><td><span class="uml25-sym">╌╌╌&gt;</span></td><td>Use Case</td><td>Tùy chọn: mũi tên chĩa <strong>từ Use Case mở rộng ngược về Use Case gốc</strong>.</td></tr>
+                <tr><td><strong>Synchronous Msg</strong></td><td><span class="uml25-sym">───▶</span></td><td>Sequence</td><td>Nét liền, đầu tam giác đặc: bên gửi tạm dừng chờ kết quả.</td></tr>
+                <tr><td><strong>Asynchronous Msg</strong></td><td><span class="uml25-sym">───&gt;</span></td><td>Sequence</td><td>Nét liền, đầu mũi tên mở: gửi đi rồi chạy tiếp ngay.</td></tr>
+                <tr><td><strong>Return Message</strong></td><td><span class="uml25-sym">╌╌╌&gt;</span></td><td>Sequence</td><td>Nét đứt, đầu mũi tên mở: trả kết quả về cho bên gọi.</td></tr>
+                <tr><td><strong>Control / Object Flow</strong></td><td><span class="uml25-sym">───&gt;</span></td><td>Activity</td><td>Dẫn thứ tự hành động hoặc luồng dữ liệu qua hộp đối tượng.</td></tr>
+                <tr><td><strong>Transition</strong></td><td><span class="uml25-sym">───&gt;</span></td><td>State Machine</td><td>Nhãn chuẩn: <code>su_kien [dieu_kien_bao_ve] / hanh_dong_he_qua</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="uml25-grid">
+            <div class="uml25-card">
+              <h4>Use Case, Activity, State &amp; Timing</h4>
+              <ul>
+                <li><strong>Use Case:</strong> Boundary bao ngoài, Actor người que bên ngoài, Use Case elip <code>Động từ + Danh từ</code>.</li>
+                <li><strong>Activity:</strong> Initial (<code>●</code>), Activity Final (<code>◉</code> kết thúc toàn quy trình) vs Flow Final (<code>⊗</code> chỉ dừng nhánh cục bộ), Decision/Merge (<code>◇</code>), Fork/Join, Swimlane.</li>
+                <li><strong>State Machine:</strong> <code>entry /</code>, <code>do /</code>, <code>exit /</code>; Pseudostates: Junction (<code>●</code>), Choice (<code>◇</code> rẽ động), History <code>(H)</code> nông / <code>(H*)</code> sâu, Entry (<code>○</code>) &amp; Exit Point (<code>⊗</code>).</li>
+                <li><strong>Timing Diagram:</strong> Sóng vuông/ruy-băng đổi trạng thái theo trục thời gian ngang kèm ràng buộc <code>{t..t+50ms}</code>.</li>
+              </ul>
+            </div>
+            <div class="uml25-card">
+              <h4>Ký hiệu Sequence Diagram nâng cao</h4>
+              <ul>
+                <li><strong>Lifeline &amp; Activation Bar:</strong> <code>ten : Lop</code> với thanh chữ nhật hẹp biểu diễn thời gian xử lý.</li>
+                <li><strong>Self-Message:</strong> Mũi tên vòng lại chính mình tạo thanh kích hoạt chồng đè.</li>
+                <li><strong>Found (<code>● ───&gt;</code>) &amp; Lost (<code>───&gt; ●</code>):</strong> Thông điệp từ ngoài không rõ nguồn / gửi đi không cần đối tượng nhận.</li>
+                <li><strong>Create &amp; Destroy:</strong> <code>«create»</code> trỏ vào hộp đối tượng hạ thấp; hủy bằng dấu <code>X</code> ở đáy Lifeline.</li>
+                <li><strong>State Invariant:</strong> Hình viên thuốc đè lên Lifeline khẳng định điều kiện phải đúng.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="uml25-table-wrap">
+            <table class="uml25-table">
+              <thead>
+                <tr><th>Operator</th><th>Ý nghĩa nghiệp vụ (11 Combined Fragments)</th><th>Quy tắc vẽ bên trong khung</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>alt</code></td><td>Rẽ nhánh <code>if - else if - else</code></td><td>Chia nhiều vùng bằng nét đứt ngang (<code>---</code>), mỗi vùng có <code>[điều kiện]</code>.</td></tr>
+                <tr><td><code>opt</code></td><td>Rẽ nhánh tùy chọn <code>if</code> (không <code>else</code>)</td><td>1 vùng duy nhất kèm <code>[điều kiện]</code>; sai thì bỏ qua cả khung.</td></tr>
+                <tr><td><code>loop</code></td><td>Vòng lặp <code>for</code> / <code>while</code></td><td>Ghi điều kiện lặp ở góc trên trái (VD: <code>loop [1..n]</code>).</td></tr>
+                <tr><td><code>par</code></td><td>Xử lý song song đồng thời</td><td>Chia nhiều vùng bằng nét đứt ngang, các vùng chạy cùng lúc.</td></tr>
+                <tr><td><code>break</code></td><td>Thoát ngang khỏi luồng hiện tại</td><td>Khi <code>[điều kiện]</code> đúng, chạy bên trong rồi thoát thẳng khung bao.</td></tr>
+                <tr><td><code>ref</code></td><td>Nhúng Sequence Diagram khác</td><td>Khung đóng kín che ngang các Lifeline liên quan, ghi tên biểu đồ con.</td></tr>
+                <tr><td><code>critical</code></td><td>Vùng găng nguyên tử (Atomic)</td><td>Đảm bảo chuỗi thông điệp chạy trọn vẹn không bị luồng khác xen ngang.</td></tr>
+                <tr><td><code>neg</code></td><td>Luồng tương tác bị cấm</td><td>Mô tả kịch bản lỗi hoặc chuỗi gọi hàm không được phép xảy ra.</td></tr>
+                <tr><td><code>strict</code></td><td>Tuần tự tuyệt đối</td><td>Các vùng phải chạy xong đúng thứ tự từ trên xuống mới tới vùng sau.</td></tr>
+                <tr><td><code>seq</code></td><td>Tuần tự yếu (mặc định UML)</td><td>Trên cùng Lifeline theo thứ tự trên xuống; giữa Lifeline khác chạy tự do.</td></tr>
+                <tr><td><code>ignore / consider</code></td><td>Lọc thông điệp</td><td>Liệt kê thông điệp bỏ qua (<code>ignore {msgA}</code>) hoặc chỉ xét (<code>consider {msgB}</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="uml25-callout">
+            <h4>1. Kiểm soát phổ ghép nối (Coupling Spectrum)</h4>
+            Độ phụ thuộc chặt chẽ tăng dần theo thứ tự:<br>
+            <span class="uml25-sym" style="margin-top:6px;">Dependency &lt; Association &lt; Aggregation &lt; Composition &lt; Generalization</span><br>
+            <div style="margin-top:6px;">Luôn ưu tiên giữ quan hệ ở phía bên trái chuỗi bất đẳng thức và áp dụng nguyên tắc: <strong>"Ưu tiên hợp thành hơn kế thừa" (Favor composition over inheritance)</strong>.</div>
+          </div>
+          <div class="uml25-grid">
+            <div class="uml25-card">
+              <h4>2. Xác định chiều mũi tên phụ thuộc</h4>
+              Đặt câu hỏi: <em>"Ai biết đến sự tồn tại của ai?"</em>. Thành phần nào chứa logic tham chiếu đến thành phần kia thì <strong>đuôi mũi tên xuất phát từ đó</strong> và <strong>đầu mũi tên chĩa vào thành phần được tham chiếu</strong>.
+            </div>
+            <div class="uml25-card">
+              <h4>3. Chọn Aggregation vs Composition theo ngữ cảnh</h4>
+              Không chọn theo cảm tính ngôn ngữ mà xét theo nghiệp vụ hệ thống đang làm: trong phần mềm kho phụ tùng thì <code>XeHơi</code>–<code>BánhXe</code> là <strong>Aggregation</strong> (tách bán lẻ); trong game đua xe 3D thì là <strong>Composition</strong>.
+            </div>
+          </div>
+          <div class="uml25-callout" style="margin-bottom:0;">
+            <h4>4. Tính nhất quán liên biểu đồ (Cross-diagram Consistency)</h4>
+            Mọi lời gọi hàm xuất hiện trên mũi tên của <strong>Sequence Diagram</strong> bắt buộc phải tồn tại dưới dạng <strong>phương thức công khai (<code>+</code>) tương ứng trong Class Diagram</strong> (toàn bộ 8 bài giải bên dưới đều đã được đồng bộ 1:1 theo nguyên tắc này).
+          </div>
+        `;
+      }
+
+      root.innerHTML = `<div class="uml25-tabs">${tabsHtml}</div><div class="uml25-panel">${bodyHtml}</div>`;
+    }
 
     function renderOoadExerciseHub() {
       const root = document.getElementById('ooad-exercises-hub');
@@ -23472,7 +23776,7 @@ ${escapeHtml(noteText)}</div>` : '';
         ? `${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu Trắc nghiệm + `
         : '';
       const detailLine = ex.id === 'pttkhdt'
-        ? `${(ex.topics || []).length} chuyên đề trọng tâm & ${OOAD_EXERCISES.length} bài tập Exercises.pdf (41 biểu đồ UML)`
+        ? `${(ex.topics || []).length} chuyên đề slide, Sổ tay chuẩn UML 2.5 & ${OOAD_EXERCISES.length} bài tập Exercises.pdf (41 biểu đồ UML)`
         : `${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ`;
       const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${detailLine} (không cần mở liên kết ngoài).</div></div></div>`;
 
@@ -23576,7 +23880,7 @@ ${escapeHtml(noteText)}</div>` : '';
         ? `${SUBJECT_CONFIGS[ex.quizSubjectId].questions.length} câu Trắc nghiệm + `
         : '';
       const guideSummaryLine = isPttkhdt
-        ? `${(ex.topics || []).length} chuyên đề trọng tâm & ${OOAD_EXERCISES.length} bài tập Exercises.pdf (41 biểu đồ UML)`
+        ? `${(ex.topics || []).length} chuyên đề slide, Sổ tay chuẩn UML 2.5 & ${OOAD_EXERCISES.length} bài tập Exercises.pdf (41 biểu đồ UML)`
         : `${quizTotalInfo}${(ex.topics || []).length} chuyên đề trọng tâm & ${(ex.qaList || []).length} câu hỏi ôn tập cuối kỳ`;
       const resHtml = `<div class="guide-resource-item"><div><div class="guide-resource-label">Kiến thức đã tổng hợp sẵn trực tiếp trên web</div><div class="guide-resource-sub">${guideSummaryLine} (không cần mở liên kết ngoài).</div></div></div>`;
 
@@ -23635,8 +23939,16 @@ ${escapeHtml(noteText)}</div>` : '';
         ${ex.id === 'pttkhdt' ? `
         <div class="guide-section-card">
           <div class="guide-section-title">
-            <span>3. Giải Chi Tiết 9 Bài Tập Exercises.pdf (41 Biểu Đồ UML Trực Quan)</span>
-            <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Chọn bài &amp; loại biểu đồ để xem hình vẽ</span>
+            <span>3. Sổ Tay Quy Tắc &amp; Ký Hiệu Chuẩn UML 2.5</span>
+            <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Chuẩn OMG UML 2.5 · Tra cứu nhanh trước khi vẽ</span>
+          </div>
+          <div id="uml25-cheat-sheet"></div>
+        </div>
+
+        <div class="guide-section-card">
+          <div class="guide-section-title">
+            <span>4. Giải Chi Tiết 9 Bài Tập Exercises.pdf (41 Biểu Đồ UML Trực Quan)</span>
+            <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Chọn bài &amp; loại biểu đồ để xem hình vẽ (đã đồng bộ chuẩn UML 2.5)</span>
           </div>
           <div id="ooad-exercises-hub"></div>
         </div>
@@ -23652,7 +23964,7 @@ ${escapeHtml(noteText)}</div>` : '';
         </div>
         ` : ''}
       `;
-      if (ex.id === 'pttkhdt') renderOoadExerciseHub();
+      if (ex.id === 'pttkhdt') { renderUml25CheatSheet(); renderOoadExerciseHub(); }
     }
 
     function initExamCalendarHub() {
