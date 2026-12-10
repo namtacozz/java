@@ -4482,6 +4482,386 @@
         padding: 14px 12px 40px;
       }
     }
+  
+    /* =========================================================================
+       PMDCollab Pixel Art Pokémon Study Buddy, Evolution & PMD Portraits
+       ========================================================================= */
+    .pixelated-img {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .poke-buddy-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 880;
+      width: 224px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .poke-buddy-dock.is-minimized {
+      width: auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .poke-buddy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .poke-buddy-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .poke-buddy-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poke-stage-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      flex-shrink: 0;
+    }
+
+    .poke-stage-pill.is-shiny {
+      background: linear-gradient(135deg, #FEF08A, #FDE047);
+      color: #854D0E;
+      border-color: #EAB308;
+    }
+
+    .poke-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .poke-icon-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .poke-icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .poke-stage-box {
+      position: relative;
+      height: 88px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: radial-gradient(circle at 50% 72%, rgba(224, 86, 45, 0.10), transparent 72%), var(--bg-main);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .poke-stage-box.is-shiny-aura {
+      box-shadow: inset 0 0 16px rgba(250, 204, 21, 0.35);
+      border-color: #EAB308;
+    }
+
+    .poke-stage-ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 14px;
+      background: repeating-linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0 8px, rgba(5, 150, 105, 0.14) 8px 16px);
+      border-top: 1px dashed rgba(16, 185, 129, 0.35);
+      pointer-events: none;
+    }
+
+    .poke-stage-canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      position: relative;
+      z-index: 2;
+    }
+
+    .poke-speech-bubble {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      width: 236px;
+      background: var(--bg-card);
+      border: 2px solid var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      z-index: 890;
+      animation: pokePopIn 0.18s ease-out;
+    }
+
+    .poke-speech-bubble.is-visible {
+      display: flex;
+    }
+
+    .poke-speech-bubble::after {
+      content: '';
+      position: absolute;
+      right: 26px;
+      bottom: -8px;
+      width: 12px;
+      height: 12px;
+      background: var(--bg-card);
+      border-right: 2px solid var(--text);
+      border-bottom: 2px solid var(--text);
+      transform: rotate(45deg);
+    }
+
+    .poke-speech-portrait {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1.5px solid var(--text);
+      background: var(--bg-main);
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .poke-speech-text {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .poke-exp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .poke-exp-track {
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .poke-exp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #F59E0B);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .poke-float-tag {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-text);
+      pointer-events: none;
+      z-index: 5;
+      animation: pokeFloatUp 0.9s ease-out forwards;
+    }
+
+    @keyframes pokeFloatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-24px) scale(1.1); }
+    }
+
+    @keyframes pokePopIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .poke-evo-flash {
+      animation: pokeEvoGlow 0.9s ease-in-out 2;
+    }
+
+    @keyframes pokeEvoGlow {
+      0%, 100% { box-shadow: var(--shadow-md); }
+      50% { box-shadow: 0 0 24px rgba(245, 158, 11, 0.75); }
+    }
+
+    /* PMD Portrait Box inside Explanation Modal & OOAD Notes */
+    .pmd-portrait-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--bg-main);
+    }
+
+    .pmd-portrait-frame {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      border: 2px solid var(--text);
+      background: var(--bg-card);
+      padding: 2px;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .pmd-portrait-meta {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .pmd-portrait-speaker {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-text);
+      margin-bottom: 2px;
+    }
+
+    .cal-poke-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
+    }
+
+    .cal-hero-poke {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      border: 2px solid var(--accent-border);
+      background: var(--bg-card);
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
+    }
+
+    /* Poké-Buddy Selector Modal */
+    .poke-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .poke-line-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-main);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .poke-line-card.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .poke-line-stages {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .poke-pick-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 4px 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .poke-pick-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .poke-pick-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .poke-pick-btn img {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: var(--bg-main);
+    }
+
+    @media (max-width: 760px) {
+      .poke-buddy-dock {
+        right: 10px;
+        bottom: 72px;
+        width: 196px;
+      }
+      .poke-speech-bubble {
+        width: 210px;
+      }
+    }
+
   </style>
 </head>
 <body class="is-scrollable-view">
@@ -4986,6 +5366,28 @@
       </div>
       <div class="uml-zoom-question-bar" id="uml-zoom-question-bar"></div>
       <div class="explanation-modal-body" id="uml-zoom-body"></div>
+    </div>
+  </div>
+
+
+  <!-- PMDCollab Pixel Art Pokémon Study Buddy -->
+  <div id="poke-buddy-dock" class="poke-buddy-dock" aria-live="polite"></div>
+
+  <!-- Pokémon Buddy Selector & Evolution Modal -->
+  <div id="poke-selector-modal" class="explanation-modal-overlay" role="dialog" aria-modal="true" aria-label="Chọn Pokémon đồng hành">
+    <div class="explanation-modal-card" style="max-width:820px;">
+      <div class="explanation-modal-header">
+        <div class="explanation-modal-title-box">
+          <span>Đội Hình Pokémon Đồng Hành (PMDCollab Pixel Art)</span>
+        </div>
+        <button type="button" class="explanation-modal-close" id="btn-close-poke-selector" aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="explanation-modal-body" id="poke-selector-body"></div>
     </div>
   </div>
 
@@ -24430,9 +24832,11 @@
         SoundFX.correct();
         triggerConfettiBurst(document.getElementById('btn-main-action'));
         AnimeVFX.verifyCorrect(document.getElementById('btn-main-action'), correctCombo);
+        if (window.PokeBuddy) PokeBuddy.onCorrect(correctCombo);
       } else {
         correctCombo = 0;
         SoundFX.wrong();
+        if (window.PokeBuddy) PokeBuddy.onWrong();
       }
 
       // Evaluate each option row
@@ -24736,7 +25140,12 @@
 
       const proofImgSrc = q.proofImage || q.image;
 
+      const pmdExpHtml = window.PokeBuddy
+        ? PokeBuddy.getPortraitBannerHtml(questionStatus[q.id], q.chapterTag || q.chapter || '')
+        : '';
+
       let bodyHtml = `
+        ${pmdExpHtml}
         <div class="explanation-question-header">
           <div class="explanation-tags-row">
             <span class="explanation-chapter-tag">${escapeHtml(q.chapterTag || q.chapter || 'Kiến thức cốt lõi')}</span>
@@ -24843,6 +25252,7 @@
       SoundFX.renderUI();
       SoundFX.initVolumeSlider();
       initExamCalendarHub();
+      if (window.PokeBuddy) PokeBuddy.init();
 
       // One-time iOS Safari audio unlock on first user interaction
       function setupIOSAudioUnlock() {
@@ -25948,6 +26358,7 @@
       renderMapGrid();
       renderCurrentQuestion();
 
+      if (window.PokeBuddy) PokeBuddy.refresh();
       if (window.SoundFX && SoundFX.click) {
         SoundFX.click();
       }
@@ -31662,8 +32073,9 @@
       }
 
       const noteText = (item.notes && item.notes[currentTab.noteKey]) ? item.notes[currentTab.noteKey] : '';
-      const notesHtml = noteText ? `<div class="ooad-notes-box"><strong>Chú ý ghi điểm thi:</strong>
-${escapeHtml(noteText)}</div>` : '';
+      const ooadNotePort = window.PokeBuddy ? PokeBuddy.getMiniPortraitHtml('Inspired') : '';
+      const notesHtml = noteText ? `<div class="ooad-notes-box" style="display:flex;align-items:flex-start;gap:10px;">${ooadNotePort}<div><strong>Chú ý ghi điểm thi:</strong>
+${escapeHtml(noteText)}</div></div>` : '';
       const stageTitle = `${item.shortTitle} — ${currentTab.label}`;
 
       root.innerHTML = `
@@ -31829,6 +32241,7 @@ ${escapeHtml(noteText)}</div>` : '';
         if (qSec) qSec.classList.remove('app-view-hidden');
         if (qMain) qMain.classList.remove('app-view-hidden');
       }
+      if (window.PokeBuddy) PokeBuddy.refresh();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -31838,34 +32251,7 @@ ${escapeHtml(noteText)}</div>` : '';
         if (!confirm('Bạn đang trong bài thi thử. Quay về lịch thi sẽ hủy bài thi thử hiện tại. Tiếp tục?')) return;
         exitMockExam();
       }
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          const zm = document.getElementById('uml-zoom-modal');
-          if (zm && zm.classList.contains('active')) {
-            closeOverlayModal('uml-zoom-modal');
-          }
-        }
-      });
-
-      const savedNav = loadNavState();
-      if (savedNav && typeof savedNav === 'object') {
-        if (savedNav.activeOoadWorkspace) activeOoadWorkspace = savedNav.activeOoadWorkspace;
-        if (savedNav.activeOoadExId) activeOoadExId = savedNav.activeOoadExId;
-        if (savedNav.activeOoadTab) activeOoadTab = savedNav.activeOoadTab;
-        if (savedNav.activeUml25Tab) activeUml25Tab = savedNav.activeUml25Tab;
-        if (savedNav.ooadPromptMode) ooadPromptMode = savedNav.ooadPromptMode;
-        if (savedNav.activeOoadTheoryGroup) activeOoadTheoryGroup = savedNav.activeOoadTheoryGroup;
-
-        if (savedNav.currentView === 'quiz' && savedNav.currentSubjectId && SUBJECT_CONFIGS[savedNav.currentSubjectId]) {
-          openQuizForSubject(savedNav.currentSubjectId, { silent: true });
-          return;
-        }
-        if (savedNav.currentView === 'guide' && savedNav.activeGuideExamId && EXAM_SCHEDULE.some(e => e.id === savedNav.activeGuideExamId)) {
-          openGuideForExam(savedNav.activeGuideExamId, { silent: true });
-          return;
-        }
-      }
-      switchView('calendar', true);
+      switchView('calendar');
     }
     window.openCalendarHome = openCalendarHome;
 
@@ -31894,11 +32280,16 @@ ${escapeHtml(noteText)}</div>` : '';
           ? `<button type="button" class="btn-secondary-pill" onclick="openGuideForExam('${ex.id}')">${ex.id === 'pttkhdt' ? 'Ôn Tự luận & 41 Biểu đồ' : 'Ôn Code & Vấn đáp'}</button>`
           : `<button type="button" class="btn-secondary-pill" onclick="openExamDetailModal('${ex.id}')">Xem chi tiết & Tài liệu</button>`;
 
+        const heroPokeImg = window.PokeBuddy ? PokeBuddy.getExamPortraitUrl(ex.id) : '';
+        const heroPokeTag = heroPokeImg ? `<img src="${heroPokeImg}" alt="Mascot" class="cal-hero-poke" />` : '';
         heroEl.innerHTML = `
-          <div>
-            <div class="cal-hero-kicker">Môn thi kế tiếp · ${escapeHtml(diffLabel)}</div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            ${heroPokeTag}
+            <div>
+              <div class="cal-hero-kicker">Môn thi kế tiếp · ${escapeHtml(diffLabel)}</div>
             <div class="cal-hero-title">${escapeHtml(ex.name)} (${escapeHtml(ex.shortName)})</div>
-            <div class="cal-hero-meta">Ngày ${formatDisplayDate(ex.date)} · ${escapeHtml(ex.time)} (Xuất ${escapeHtml(ex.session)}) · Phòng <strong>${escapeHtml(ex.room)}</strong> · Hình thức: <strong>${escapeHtml(ex.format)}</strong> · Tiến độ: <strong>${pct}%</strong></div>
+              <div class="cal-hero-meta">Ngày ${formatDisplayDate(ex.date)} · ${escapeHtml(ex.time)} (Xuất ${escapeHtml(ex.session)}) · Phòng <strong>${escapeHtml(ex.room)}</strong> · Hình thức: <strong>${escapeHtml(ex.format)}</strong> · Tiến độ: <strong>${pct}%</strong></div>
+            </div>
           </div>
           <div class="cal-hero-actions">
             ${primaryAction}
@@ -31937,7 +32328,10 @@ ${escapeHtml(noteText)}</div>` : '';
                   <span class="cal-day-num">${d}/12</span>
                   ${isToday ? '<span class="cal-today-tag">HÔM NAY</span>' : `<span class="cal-format-pill type-${ex.formatType}">${escapeHtml(ex.shortFormat)}</span>`}
                 </div>
-                <div class="cal-exam-name">${escapeHtml(ex.shortName)}</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <div class="cal-exam-name">${escapeHtml(ex.shortName)}</div>
+                  ${window.PokeBuddy && PokeBuddy.getExamPortraitUrl(ex.id) ? `<img src="${PokeBuddy.getExamPortraitUrl(ex.id)}" alt="" class="cal-poke-badge" />` : ''}
+                </div>
                 <div>
                   <div class="cal-exam-meta">${escapeHtml(ex.time)} · ${escapeHtml(ex.room)}</div>
                   <div class="cal-mini-bar" style="margin-top:4px;"><div class="cal-mini-bar-fill" style="width:${pct}%"></div></div>
@@ -32077,6 +32471,7 @@ ${escapeHtml(noteText)}</div>` : '';
       if (next) {
         SoundFX.correct();
         AnimeVFX.bookmarkStar(document.getElementById(`guide-btn-${key}`));
+        if (window.PokeBuddy) PokeBuddy.onMastered();
       } else {
         SoundFX.click();
       }
@@ -32257,6 +32652,570 @@ ${escapeHtml(noteText)}</div>` : '';
         </div>
       `;
     }
+
+
+    /* =========================================================================
+       PMDCollab Pixel Art Pokémon Study Buddy Engine
+       ========================================================================= */
+    const POKEMON_SPRITE_META = {"0054": {"name": "Psyduck", "anims": {"Idle": {"file": "assets/pokemon/0054/Idle-Anim.png", "fw": 24, "fh": 40, "cols": 4, "rows": 8, "durs": [16, 20, 16, 20]}, "Walk": {"file": "assets/pokemon/0054/Walk-Anim.png", "fw": 24, "fh": 40, "cols": 4, "rows": 8, "durs": [8, 12, 8, 12]}, "Hop": {"file": "assets/pokemon/0054/Hop-Anim.png", "fw": 32, "fh": 80, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0054/Hurt-Anim.png", "fw": 40, "fh": 56, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0054/Sleep-Anim.png", "fw": 24, "fh": 40, "cols": 2, "rows": 1, "durs": [35, 35]}, "Attack": {"file": "assets/pokemon/0054/Attack-Anim.png", "fw": 72, "fh": 72, "cols": 11, "rows": 8, "durs": [4, 2, 4, 2, 2, 2, 2, 2, 2, 2, 4]}}, "portraits": {"Normal": "assets/pokemon/0054/p_Normal.png", "Happy": "assets/pokemon/0054/p_Happy.png", "Joyous": "assets/pokemon/0054/p_Joyous.png", "Inspired": "assets/pokemon/0054/p_Inspired.png", "Determined": "assets/pokemon/0054/p_Determined.png", "Worried": "assets/pokemon/0054/p_Worried.png", "Stunned": "assets/pokemon/0054/p_Stunned.png"}}, "0055": {"name": "Golduck", "anims": {"Idle": {"file": "assets/pokemon/0055/Idle-Anim.png", "fw": 32, "fh": 40, "cols": 4, "rows": 8, "durs": [40, 20, 40, 20]}, "Walk": {"file": "assets/pokemon/0055/Walk-Anim.png", "fw": 32, "fh": 40, "cols": 4, "rows": 8, "durs": [8, 12, 8, 12]}, "Hop": {"file": "assets/pokemon/0055/Hop-Anim.png", "fw": 40, "fh": 96, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0055/Hurt-Anim.png", "fw": 56, "fh": 56, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0055/Sleep-Anim.png", "fw": 32, "fh": 40, "cols": 2, "rows": 1, "durs": [35, 35]}, "Attack": {"file": "assets/pokemon/0055/Attack-Anim.png", "fw": 72, "fh": 80, "cols": 13, "rows": 8, "durs": [2, 2, 6, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0055/p_Normal.png", "Happy": "assets/pokemon/0055/p_Happy.png", "Joyous": "assets/pokemon/0055/p_Joyous.png", "Inspired": "assets/pokemon/0055/p_Inspired.png", "Determined": "assets/pokemon/0055/p_Determined.png", "Worried": "assets/pokemon/0055/p_Worried.png", "Stunned": "assets/pokemon/0055/p_Stunned.png"}}, "0137": {"name": "Porygon", "anims": {"Idle": {"file": "assets/pokemon/0137/Idle-Anim.png", "fw": 32, "fh": 40, "cols": 4, "rows": 8, "durs": [12, 8, 12, 8]}, "Walk": {"file": "assets/pokemon/0137/Walk-Anim.png", "fw": 32, "fh": 40, "cols": 4, "rows": 8, "durs": [10, 10, 10, 10]}, "Hop": {"file": "assets/pokemon/0137/Hop-Anim.png", "fw": 32, "fh": 88, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0137/Hurt-Anim.png", "fw": 40, "fh": 64, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0137/Sleep-Anim.png", "fw": 24, "fh": 32, "cols": 6, "rows": 1, "durs": [16, 8, 16, 16, 8, 16]}, "Attack": {"file": "assets/pokemon/0137/Attack-Anim.png", "fw": 64, "fh": 64, "cols": 10, "rows": 8, "durs": [2, 4, 1, 1, 1, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0137/p_Normal.png", "Happy": "assets/pokemon/0137/p_Happy.png", "Joyous": "assets/pokemon/0137/p_Joyous.png", "Inspired": "assets/pokemon/0137/p_Inspired.png", "Determined": "assets/pokemon/0137/p_Determined.png", "Worried": "assets/pokemon/0137/p_Worried.png", "Stunned": "assets/pokemon/0137/p_Stunned.png"}}, "0233": {"name": "Porygon2", "anims": {"Idle": {"file": "assets/pokemon/0233/Idle-Anim.png", "fw": 32, "fh": 40, "cols": 4, "rows": 8, "durs": [12, 8, 12, 8]}, "Walk": {"file": "assets/pokemon/0233/Walk-Anim.png", "fw": 32, "fh": 48, "cols": 4, "rows": 8, "durs": [10, 10, 10, 10]}, "Hop": {"file": "assets/pokemon/0233/Hop-Anim.png", "fw": 40, "fh": 80, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0233/Hurt-Anim.png", "fw": 48, "fh": 56, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0233/Sleep-Anim.png", "fw": 24, "fh": 40, "cols": 6, "rows": 1, "durs": [16, 12, 16, 16, 12, 16]}, "Attack": {"file": "assets/pokemon/0233/Attack-Anim.png", "fw": 72, "fh": 80, "cols": 10, "rows": 8, "durs": [2, 6, 1, 1, 1, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0233/p_Normal.png", "Happy": "assets/pokemon/0233/p_Happy.png", "Joyous": "assets/pokemon/0233/p_Joyous.png", "Inspired": "assets/pokemon/0233/p_Inspired.png", "Determined": "assets/pokemon/0233/p_Determined.png", "Worried": "assets/pokemon/0233/p_Worried.png", "Stunned": "assets/pokemon/0233/p_Stunned.png"}}, "0474": {"name": "Porygon-Z", "anims": {"Idle": {"file": "assets/pokemon/0474/Idle-Anim.png", "fw": 24, "fh": 64, "cols": 16, "rows": 8, "durs": [4, 4, 4, 4, 4, 2, 2, 3, 4, 4, 2, 2, 4, 4, 4, 60]}, "Walk": {"file": "assets/pokemon/0474/Walk-Anim.png", "fw": 24, "fh": 64, "cols": 7, "rows": 8, "durs": [6, 6, 4, 6, 6, 4, 6]}, "Hop": {"file": "assets/pokemon/0474/Hop-Anim.png", "fw": 32, "fh": 104, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0474/Hurt-Anim.png", "fw": 48, "fh": 72, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0474/Sleep-Anim.png", "fw": 24, "fh": 32, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0474/Attack-Anim.png", "fw": 64, "fh": 72, "cols": 12, "rows": 8, "durs": [2, 2, 6, 1, 2, 2, 3, 3, 3, 3, 1, 2]}}, "portraits": {"Normal": "assets/pokemon/0474/p_Normal.png", "Happy": "assets/pokemon/0474/p_Happy.png", "Joyous": "assets/pokemon/0474/p_Joyous.png", "Inspired": "assets/pokemon/0474/p_Inspired.png", "Determined": "assets/pokemon/0474/p_Determined.png", "Worried": "assets/pokemon/0474/p_Worried.png", "Stunned": "assets/pokemon/0474/p_Stunned.png"}}, "0004": {"name": "Charmander", "anims": {"Idle": {"file": "assets/pokemon/0004/Idle-Anim.png", "fw": 32, "fh": 40, "cols": 4, "rows": 8, "durs": [12, 8, 8, 8]}, "Walk": {"file": "assets/pokemon/0004/Walk-Anim.png", "fw": 32, "fh": 32, "cols": 4, "rows": 8, "durs": [6, 8, 6, 8]}, "Hop": {"file": "assets/pokemon/0004/Hop-Anim.png", "fw": 32, "fh": 88, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0004/Hurt-Anim.png", "fw": 48, "fh": 56, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0004/Sleep-Anim.png", "fw": 32, "fh": 24, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0004/Attack-Anim.png", "fw": 64, "fh": 64, "cols": 11, "rows": 8, "durs": [2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0004/p_Normal.png", "Happy": "assets/pokemon/0004/p_Happy.png", "Joyous": "assets/pokemon/0004/p_Joyous.png", "Inspired": "assets/pokemon/0004/p_Inspired.png", "Determined": "assets/pokemon/0004/p_Determined.png", "Worried": "assets/pokemon/0004/p_Worried.png", "Stunned": "assets/pokemon/0004/p_Stunned.png"}}, "0005": {"name": "Charmeleon", "anims": {"Idle": {"file": "assets/pokemon/0005/Idle-Anim.png", "fw": 32, "fh": 56, "cols": 6, "rows": 8, "durs": [40, 2, 3, 3, 3, 2]}, "Walk": {"file": "assets/pokemon/0005/Walk-Anim.png", "fw": 24, "fh": 32, "cols": 4, "rows": 8, "durs": [8, 10, 8, 10]}, "Hop": {"file": "assets/pokemon/0005/Hop-Anim.png", "fw": 40, "fh": 88, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0005/Hurt-Anim.png", "fw": 48, "fh": 64, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0005/Sleep-Anim.png", "fw": 24, "fh": 32, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0005/Attack-Anim.png", "fw": 72, "fh": 80, "cols": 14, "rows": 8, "durs": [2, 2, 2, 2, 4, 1, 1, 2, 2, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0005/p_Normal.png", "Happy": "assets/pokemon/0005/p_Happy.png", "Joyous": "assets/pokemon/0005/p_Joyous.png", "Inspired": "assets/pokemon/0005/p_Inspired.png", "Determined": "assets/pokemon/0005/p_Determined.png", "Worried": "assets/pokemon/0005/p_Worried.png", "Stunned": "assets/pokemon/0005/p_Stunned.png"}}, "0006": {"name": "Charizard", "anims": {"Idle": {"file": "assets/pokemon/0006/Idle-Anim.png", "fw": 40, "fh": 48, "cols": 4, "rows": 8, "durs": [15, 15, 15, 15]}, "Walk": {"file": "assets/pokemon/0006/Walk-Anim.png", "fw": 40, "fh": 48, "cols": 4, "rows": 8, "durs": [8, 10, 8, 10]}, "Hop": {"file": "assets/pokemon/0006/Hop-Anim.png", "fw": 48, "fh": 96, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0006/Hurt-Anim.png", "fw": 64, "fh": 64, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0006/Sleep-Anim.png", "fw": 32, "fh": 48, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0006/Attack-Anim.png", "fw": 80, "fh": 88, "cols": 14, "rows": 8, "durs": [2, 2, 2, 2, 4, 1, 1, 2, 2, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0006/p_Normal.png", "Happy": "assets/pokemon/0006/p_Happy.png", "Joyous": "assets/pokemon/0006/p_Joyous.png", "Inspired": "assets/pokemon/0006/p_Inspired.png", "Determined": "assets/pokemon/0006/p_Determined.png", "Worried": "assets/pokemon/0006/p_Worried.png", "Stunned": "assets/pokemon/0006/p_Stunned.png"}}, "0172": {"name": "Pichu", "anims": {"Idle": {"file": "assets/pokemon/0172/Idle-Anim.png", "fw": 32, "fh": 48, "cols": 4, "rows": 8, "durs": [32, 4, 6, 6]}, "Walk": {"file": "assets/pokemon/0172/Walk-Anim.png", "fw": 32, "fh": 48, "cols": 8, "rows": 8, "durs": [6, 6, 6, 6, 6, 6, 6, 6]}, "Hop": {"file": "assets/pokemon/0172/Hop-Anim.png", "fw": 32, "fh": 88, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0172/Hurt-Anim.png", "fw": 40, "fh": 48, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0172/Sleep-Anim.png", "fw": 24, "fh": 40, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0172/Attack-Anim.png", "fw": 72, "fh": 80, "cols": 10, "rows": 8, "durs": [2, 4, 1, 1, 1, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0172/p_Normal.png", "Happy": "assets/pokemon/0172/p_Happy.png", "Joyous": "assets/pokemon/0172/p_Joyous.png", "Inspired": "assets/pokemon/0172/p_Inspired.png", "Determined": "assets/pokemon/0172/p_Determined.png", "Worried": "assets/pokemon/0172/p_Worried.png", "Stunned": "assets/pokemon/0172/p_Stunned.png"}}, "0025": {"name": "Pikachu", "anims": {"Idle": {"file": "assets/pokemon/0025/Idle-Anim.png", "fw": 40, "fh": 56, "cols": 6, "rows": 8, "durs": [40, 2, 3, 3, 3, 2]}, "Walk": {"file": "assets/pokemon/0025/Walk-Anim.png", "fw": 32, "fh": 40, "cols": 4, "rows": 8, "durs": [8, 10, 8, 10]}, "Hop": {"file": "assets/pokemon/0025/Hop-Anim.png", "fw": 40, "fh": 88, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0025/Hurt-Anim.png", "fw": 48, "fh": 64, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0025/Sleep-Anim.png", "fw": 32, "fh": 40, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0025/Attack-Anim.png", "fw": 80, "fh": 80, "cols": 10, "rows": 8, "durs": [2, 4, 1, 1, 1, 2, 2, 2, 2, 4]}}, "portraits": {"Normal": "assets/pokemon/0025/p_Normal.png", "Happy": "assets/pokemon/0025/p_Happy.png", "Joyous": "assets/pokemon/0025/p_Joyous.png", "Inspired": "assets/pokemon/0025/p_Inspired.png", "Determined": "assets/pokemon/0025/p_Determined.png", "Worried": "assets/pokemon/0025/p_Worried.png", "Stunned": "assets/pokemon/0025/p_Stunned.png"}}, "0026": {"name": "Raichu", "anims": {"Idle": {"file": "assets/pokemon/0026/Idle-Anim.png", "fw": 40, "fh": 56, "cols": 6, "rows": 8, "durs": [40, 2, 4, 4, 4, 2]}, "Walk": {"file": "assets/pokemon/0026/Walk-Anim.png", "fw": 40, "fh": 48, "cols": 4, "rows": 8, "durs": [8, 10, 8, 10]}, "Hop": {"file": "assets/pokemon/0026/Hop-Anim.png", "fw": 40, "fh": 96, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0026/Hurt-Anim.png", "fw": 56, "fh": 64, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0026/Sleep-Anim.png", "fw": 32, "fh": 40, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0026/Attack-Anim.png", "fw": 72, "fh": 80, "cols": 10, "rows": 8, "durs": [2, 4, 1, 1, 1, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0026/p_Normal.png", "Happy": "assets/pokemon/0026/p_Happy.png", "Joyous": "assets/pokemon/0026/p_Joyous.png", "Inspired": "assets/pokemon/0026/p_Inspired.png", "Determined": "assets/pokemon/0026/p_Determined.png", "Worried": "assets/pokemon/0026/p_Worried.png", "Stunned": "assets/pokemon/0026/p_Stunned.png"}}, "0258": {"name": "Mudkip", "anims": {"Idle": {"file": "assets/pokemon/0258/Idle-Anim.png", "fw": 24, "fh": 40, "cols": 7, "rows": 8, "durs": [38, 2, 2, 5, 3, 3, 2]}, "Walk": {"file": "assets/pokemon/0258/Walk-Anim.png", "fw": 32, "fh": 40, "cols": 6, "rows": 8, "durs": [4, 6, 4, 6, 6, 4]}, "Hop": {"file": "assets/pokemon/0258/Hop-Anim.png", "fw": 24, "fh": 80, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0258/Hurt-Anim.png", "fw": 48, "fh": 56, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0258/Sleep-Anim.png", "fw": 24, "fh": 24, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0258/Attack-Anim.png", "fw": 72, "fh": 80, "cols": 10, "rows": 8, "durs": [2, 4, 2, 2, 2, 2, 2, 2, 2, 4]}}, "portraits": {"Normal": "assets/pokemon/0258/p_Normal.png", "Happy": "assets/pokemon/0258/p_Happy.png", "Joyous": "assets/pokemon/0258/p_Joyous.png", "Inspired": "assets/pokemon/0258/p_Inspired.png", "Determined": "assets/pokemon/0258/p_Determined.png", "Worried": "assets/pokemon/0258/p_Worried.png", "Stunned": "assets/pokemon/0258/p_Stunned.png"}}, "0259": {"name": "Marshtomp", "anims": {"Idle": {"file": "assets/pokemon/0259/Idle-Anim.png", "fw": 24, "fh": 32, "cols": 4, "rows": 8, "durs": [36, 16, 36, 16]}, "Walk": {"file": "assets/pokemon/0259/Walk-Anim.png", "fw": 24, "fh": 32, "cols": 4, "rows": 8, "durs": [8, 10, 8, 10]}, "Hop": {"file": "assets/pokemon/0259/Hop-Anim.png", "fw": 24, "fh": 80, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0259/Hurt-Anim.png", "fw": 40, "fh": 56, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0259/Sleep-Anim.png", "fw": 24, "fh": 16, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0259/Attack-Anim.png", "fw": 64, "fh": 72, "cols": 10, "rows": 8, "durs": [2, 4, 1, 1, 1, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0259/p_Normal.png", "Happy": "assets/pokemon/0259/p_Happy.png", "Joyous": "assets/pokemon/0259/p_Joyous.png", "Inspired": "assets/pokemon/0259/p_Inspired.png", "Determined": "assets/pokemon/0259/p_Determined.png", "Worried": "assets/pokemon/0259/p_Worried.png", "Stunned": "assets/pokemon/0259/p_Stunned.png"}}, "0260": {"name": "Swampert", "anims": {"Idle": {"file": "assets/pokemon/0260/Idle-Anim.png", "fw": 32, "fh": 64, "cols": 6, "rows": 8, "durs": [40, 1, 2, 4, 2, 2]}, "Walk": {"file": "assets/pokemon/0260/Walk-Anim.png", "fw": 32, "fh": 48, "cols": 4, "rows": 8, "durs": [8, 10, 8, 10]}, "Hop": {"file": "assets/pokemon/0260/Hop-Anim.png", "fw": 32, "fh": 96, "cols": 10, "rows": 8, "durs": [2, 1, 2, 3, 4, 4, 3, 2, 1, 2]}, "Hurt": {"file": "assets/pokemon/0260/Hurt-Anim.png", "fw": 48, "fh": 56, "cols": 2, "rows": 8, "durs": [2, 8]}, "Sleep": {"file": "assets/pokemon/0260/Sleep-Anim.png", "fw": 32, "fh": 32, "cols": 2, "rows": 1, "durs": [30, 35]}, "Attack": {"file": "assets/pokemon/0260/Attack-Anim.png", "fw": 64, "fh": 80, "cols": 13, "rows": 8, "durs": [2, 2, 2, 2, 2, 1, 1, 1, 2, 2, 2, 2, 2]}}, "portraits": {"Normal": "assets/pokemon/0260/p_Normal.png", "Happy": "assets/pokemon/0260/p_Happy.png", "Joyous": "assets/pokemon/0260/p_Joyous.png", "Inspired": "assets/pokemon/0260/p_Inspired.png", "Determined": "assets/pokemon/0260/p_Determined.png", "Worried": "assets/pokemon/0260/p_Worried.png", "Stunned": "assets/pokemon/0260/p_Stunned.png"}}};
+
+    const POKEMON_LINES = [
+      {
+        lineId: 'pttkhdt',
+        subjectName: 'PT&TKHDT (OOAD)',
+        quizId: 'ooad',
+        examId: 'pttkhdt',
+        stages: [
+          { dex: '0137', label: 'Porygon', minPct: 0 },
+          { dex: '0233', label: 'Porygon2', minPct: 40 },
+          { dex: '0474', label: 'Porygon-Z', minPct: 80 }
+        ]
+      },
+      {
+        lineId: 'java',
+        subjectName: 'Java',
+        quizId: 'java',
+        examId: 'java',
+        stages: [
+          { dex: '0004', label: 'Charmander', minPct: 0 },
+          { dex: '0005', label: 'Charmeleon', minPct: 40 },
+          { dex: '0006', label: 'Charizard', minPct: 80 }
+        ]
+      },
+      {
+        lineId: 'net',
+        subjectName: '.NET (C#)',
+        quizId: 'net',
+        examId: 'net',
+        stages: [
+          { dex: '0172', label: 'Pichu', minPct: 0 },
+          { dex: '0025', label: 'Pikachu', minPct: 40 },
+          { dex: '0026', label: 'Raichu', minPct: 80 }
+        ]
+      },
+      {
+        lineId: 'cnpm',
+        subjectName: 'Công nghệ phần mềm',
+        quizId: 'cnpm',
+        examId: 'cnpm',
+        stages: [
+          { dex: '0258', label: 'Mudkip', minPct: 0 },
+          { dex: '0259', label: 'Marshtomp', minPct: 40 },
+          { dex: '0260', label: 'Swampert', minPct: 80 }
+        ]
+      },
+      {
+        lineId: 'qlda',
+        subjectName: 'Quản lý dự án (Ngài Vịt)',
+        quizId: 'qlda',
+        examId: 'qlda',
+        stages: [
+          { dex: '0054', label: 'Psyduck', minPct: 0 },
+          { dex: '0055', label: 'Golduck', minPct: 55 }
+        ]
+      }
+    ];
+
+    const PokeBuddy = (() => {
+      const PREF_KEY = 'vit_poke_buddy_v1';
+      let prefs = {
+        mode: 'auto', // 'auto' | 'manual'
+        manualDex: '0054',
+        minimized: false,
+        shinyPreview: false,
+        petCount: 0,
+        lastStages: {}
+      };
+
+      try {
+        const raw = localStorage.getItem(PREF_KEY);
+        if (raw) Object.assign(prefs, JSON.parse(raw));
+      } catch (_) {}
+
+      const savePrefs = () => {
+        try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (_) {}
+      };
+
+      const imgCache = new Map();
+      const getSheetImg = (src) => {
+        if (!src) return null;
+        if (!imgCache.has(src)) {
+          const im = new Image();
+          im.src = src;
+          imgCache.set(src, im);
+        }
+        return imgCache.get(src);
+      };
+
+      let curDex = '0054';
+      let curAnim = 'Idle';
+      let animLockUntil = 0;
+      let frameIdx = 0;
+      let tickAcc = 0;
+      let lastTs = 0;
+      let posX = 0;
+      let walkDir = 1;
+      let lastActivityTs = Date.now();
+      let speechTimer = null;
+      let rafId = null;
+
+      const getLineProgressPct = (line) => {
+        if (!line) return 0;
+        if (line.quizId && SUBJECT_CONFIGS[line.quizId]) {
+          const s = readSubjectProgressSummary(SUBJECT_CONFIGS[line.quizId]);
+          const qPct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+          if (line.examId === 'pttkhdt') {
+            const gp = loadGuideProgress();
+            const gDone = OOAD_EXERCISES.filter(it => gp[`pttkhdt_${it.id}`]).length;
+            const gPct = Math.round((gDone / OOAD_EXERCISES.length) * 100);
+            return Math.round(qPct * 0.65 + gPct * 0.35);
+          }
+          return qPct;
+        }
+        const ex = EXAM_SCHEDULE.find(e => e.id === line.examId);
+        return ex ? getExamReadinessPct(ex) : 0;
+      };
+
+      const resolveStageForLine = (line) => {
+        const pct = getLineProgressPct(line);
+        let stageIdx = 0;
+        for (let i = 0; i < line.stages.length; i++) {
+          if (pct >= line.stages[i].minPct) stageIdx = i;
+        }
+        return {
+          pct,
+          stageIdx,
+          stage: line.stages[stageIdx],
+          isMax: stageIdx === line.stages.length - 1,
+          isShiny: pct >= 100 || !!prefs.shinyPreview
+        };
+      };
+
+      const getActiveContextLine = () => {
+        if (currentView === 'quiz') {
+          return POKEMON_LINES.find(l => l.quizId === currentSubjectId) || POKEMON_LINES[4];
+        }
+        if (currentView === 'guide') {
+          return POKEMON_LINES.find(l => l.examId === activeGuideExamId) || POKEMON_LINES[0];
+        }
+        return POKEMON_LINES[0];
+      };
+
+      const getCurrentState = () => {
+        if (prefs.mode === 'manual' && POKEMON_SPRITE_META[prefs.manualDex]) {
+          const ownerLine = POKEMON_LINES.find(l => l.stages.some(s => s.dex === prefs.manualDex)) || POKEMON_LINES[4];
+          const pct = getLineProgressPct(ownerLine);
+          const idx = ownerLine.stages.findIndex(s => s.dex === prefs.manualDex);
+          return {
+            dex: prefs.manualDex,
+            meta: POKEMON_SPRITE_META[prefs.manualDex],
+            line: ownerLine,
+            pct,
+            stageIdx: Math.max(0, idx),
+            isShiny: pct >= 100 || !!prefs.shinyPreview
+          };
+        }
+        const line = getActiveContextLine();
+        const res = resolveStageForLine(line);
+        return {
+          dex: res.stage.dex,
+          meta: POKEMON_SPRITE_META[res.stage.dex],
+          line,
+          pct: res.pct,
+          stageIdx: res.stageIdx,
+          isShiny: res.isShiny
+        };
+      };
+
+      const showSpeech = (text, emotion = 'Happy', duration = 3800) => {
+        const bubble = document.getElementById('poke-speech-bubble');
+        const pImg = document.getElementById('poke-speech-portrait');
+        const tEl = document.getElementById('poke-speech-text');
+        if (!bubble || !pImg || !tEl) return;
+        const st = getCurrentState();
+        const portUrl = (st.meta && st.meta.portraits && (st.meta.portraits[emotion] || st.meta.portraits.Normal)) || '';
+        if (portUrl) pImg.src = portUrl;
+        tEl.textContent = text;
+        bubble.classList.add('is-visible');
+        clearTimeout(speechTimer);
+        speechTimer = setTimeout(() => {
+          bubble.classList.remove('is-visible');
+        }, duration);
+      };
+
+      const spawnFloatTag = (txt) => {
+        const stage = document.getElementById('poke-stage-box');
+        if (!stage) return;
+        const el = document.createElement('span');
+        el.className = 'poke-float-tag';
+        el.textContent = txt;
+        stage.appendChild(el);
+        setTimeout(() => el.remove(), 920);
+      };
+
+      const playAnim = (animName, holdMs = 1400) => {
+        curAnim = animName;
+        frameIdx = 0;
+        tickAcc = 0;
+        animLockUntil = holdMs > 0 ? Date.now() + holdMs : 0;
+      };
+
+      const renderDock = () => {
+        const dock = document.getElementById('poke-buddy-dock');
+        if (!dock) return;
+        const st = getCurrentState();
+        curDex = st.dex;
+        const portUrl = (st.meta.portraits && st.meta.portraits.Normal) || '';
+
+        if (prefs.minimized) {
+          dock.classList.add('is-minimized');
+          dock.innerHTML = `
+            <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="pixelated-img" style="width:32px;height:32px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg-main);" />
+            <span class="poke-buddy-name">${escapeHtml(st.meta.name)}</span>
+            <span class="poke-stage-pill ${st.isShiny ? 'is-shiny' : ''}">${st.isShiny ? '★' : `Lv.${st.stageIdx + 1}`}</span>
+          `;
+          dock.onclick = () => {
+            prefs.minimized = false;
+            savePrefs();
+            SoundFX.click();
+            renderDock();
+          };
+          return;
+        }
+
+        dock.classList.remove('is-minimized');
+        dock.onclick = null;
+        dock.innerHTML = `
+          <div class="poke-speech-bubble" id="poke-speech-bubble">
+            <img src="${portUrl}" alt="" class="poke-speech-portrait" id="poke-speech-portrait" />
+            <div class="poke-speech-text" id="poke-speech-text"></div>
+          </div>
+          <div class="poke-buddy-head">
+            <div class="poke-buddy-name-wrap">
+              <span class="poke-buddy-name">${escapeHtml(st.meta.name)}</span>
+              <span class="poke-stage-pill ${st.isShiny ? 'is-shiny' : ''}">${st.isShiny ? '★ Shiny' : `Cấp ${st.stageIdx + 1}`}</span>
+            </div>
+            <div class="poke-head-actions">
+              <button type="button" class="poke-icon-btn" id="btn-poke-open-sel" title="Đổi Pokémon & Xem tiến hóa">🐾</button>
+              <button type="button" class="poke-icon-btn" id="btn-poke-min" title="Thu gọn">–</button>
+            </div>
+          </div>
+          <div class="poke-stage-box ${st.isShiny ? 'is-shiny-aura' : ''}" id="poke-stage-box" title="Nhấn để vuốt ve ${escapeHtml(st.meta.name)}!">
+            <div class="poke-stage-ground"></div>
+            <canvas id="poke-stage-canvas" class="poke-stage-canvas" width="160" height="76"></canvas>
+          </div>
+          <div class="poke-exp-row">
+            <span>${escapeHtml(st.line.subjectName)}</span>
+            <span>${st.pct}% EXP</span>
+          </div>
+          <div class="poke-exp-track"><div class="poke-exp-fill" style="width:${Math.min(100, st.pct)}%"></div></div>
+        `;
+
+        const stageBox = document.getElementById('poke-stage-box');
+        if (stageBox) stageBox.addEventListener('click', () => pet());
+        const btnMin = document.getElementById('btn-poke-min');
+        if (btnMin) btnMin.addEventListener('click', (e) => {
+          e.stopPropagation();
+          prefs.minimized = true;
+          savePrefs();
+          SoundFX.click();
+          renderDock();
+        });
+        const btnSel = document.getElementById('btn-poke-open-sel');
+        if (btnSel) btnSel.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openSelectorModal();
+        });
+      };
+
+      const pet = () => {
+        lastActivityTs = Date.now();
+        prefs.petCount = (prefs.petCount || 0) + 1;
+        savePrefs();
+        SoundFX.click();
+        playAnim('Hop', 1200);
+        spawnFloatTag('❤️');
+        const st = getCurrentState();
+        const lines = [
+          `Ngài Vịt cố lên! ${st.meta.name} đang tiếp sức cho Ngài nè!`,
+          `Quá đỉnh luôn Ngài Vịt ơi! (${prefs.petCount} lần vuốt ve ❤️)`,
+          `Làm thêm vài câu nữa là ${st.meta.name} đủ EXP tiến hóa đó Ngài Vịt!`
+        ];
+        showSpeech(lines[prefs.petCount % lines.length], 'Happy', 3200);
+      };
+
+      const checkEvolution = () => {
+        if (prefs.mode !== 'auto') return;
+        const st = getCurrentState();
+        const prev = prefs.lastStages[st.line.lineId];
+        if (prev !== undefined && st.stageIdx > prev) {
+          prefs.lastStages[st.line.lineId] = st.stageIdx;
+          savePrefs();
+          playAnim('Attack', 2400);
+          spawnFloatTag('✨ TIẾN HÓA!');
+          const dock = document.getElementById('poke-buddy-dock');
+          if (dock) {
+            dock.classList.add('poke-evo-flash');
+            setTimeout(() => dock.classList.remove('poke-evo-flash'), 2000);
+          }
+          showSpeech(`Tuyệt vời Ngài Vịt! Đồng hành đã tiến hóa thành ${st.meta.name}!`, 'Joyous', 5000);
+        } else if (prev === undefined) {
+          prefs.lastStages[st.line.lineId] = st.stageIdx;
+          savePrefs();
+        }
+      };
+
+      const loop = (ts) => {
+        rafId = requestAnimationFrame(loop);
+        if (prefs.minimized) return;
+        const canvas = document.getElementById('poke-stage-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(80, ts - lastTs);
+        lastTs = ts;
+
+        const now = Date.now();
+        if (now > animLockUntil) {
+          if (now - lastActivityTs > 75000) {
+            if (curAnim !== 'Sleep') {
+              curAnim = 'Sleep';
+              frameIdx = 0;
+              tickAcc = 0;
+              spawnFloatTag('Zzz');
+            }
+          } else if (curAnim === 'Sleep' || curAnim === 'Hurt' || curAnim === 'Hop' || curAnim === 'Attack') {
+            curAnim = 'Idle';
+            frameIdx = 0;
+            tickAcc = 0;
+          } else if (curAnim === 'Idle' && Math.random() < 0.004) {
+            curAnim = 'Walk';
+            frameIdx = 0;
+            tickAcc = 0;
+            animLockUntil = now + 2600;
+          } else if (curAnim === 'Walk') {
+            curAnim = 'Idle';
+            frameIdx = 0;
+            tickAcc = 0;
+          }
+        }
+
+        const meta = POKEMON_SPRITE_META[curDex];
+        if (!meta || !meta.anims) return;
+        const anim = meta.anims[curAnim] || meta.anims.Idle;
+        if (!anim) return;
+
+        const sheet = getSheetImg(anim.file);
+        if (!sheet || !sheet.complete || !sheet.naturalWidth) return;
+
+        // Advance frame according to AnimData.xml duration (1 tick ~ 16.67ms)
+        const durMs = ((anim.durs && anim.durs[frameIdx % anim.durs.length]) || 10) * 18;
+        tickAcc += dt;
+        if (tickAcc >= durMs) {
+          tickAcc -= durMs;
+          frameIdx = (frameIdx + 1) % anim.cols;
+        }
+
+        // Gentle horizontal patrol during Walk
+        if (curAnim === 'Walk') {
+          posX += walkDir * 0.45;
+          if (posX > 36) { posX = 36; walkDir = -1; }
+          if (posX < -36) { posX = -36; walkDir = 1; }
+        }
+
+        // Direction row: Row 0 = Down/Front, Row 2 = Right, Row 6 = Left (clamped safely)
+        let desiredRow = 0;
+        if (curAnim === 'Walk' && anim.rows >= 7) {
+          desiredRow = walkDir >= 0 ? 2 : 6;
+        }
+        const row = Math.min(desiredRow, anim.rows - 1);
+        const col = frameIdx % anim.cols;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingEnabled = false;
+        const scale = anim.fh > 48 ? 1.35 : 1.75;
+        const dw = Math.round(anim.fw * scale);
+        const dh = Math.round(anim.fh * scale);
+        const dx = Math.round(canvas.width / 2 - dw / 2 + posX);
+        const dy = Math.round(canvas.height - dh - 4);
+        ctx.drawImage(sheet, col * anim.fw, row * anim.fh, anim.fw, anim.fh, dx, dy, dw, dh);
+      };
+
+      const renderSelectorBody = () => {
+        const body = document.getElementById('poke-selector-body');
+        if (!body) return;
+        const cardsHtml = POKEMON_LINES.map(line => {
+          const res = resolveStageForLine(line);
+          const stagesHtml = line.stages.map((s, idx) => {
+            const meta = POKEMON_SPRITE_META[s.dex];
+            const port = (meta && meta.portraits && meta.portraits.Normal) || '';
+            const isPicked = prefs.mode === 'manual' && prefs.manualDex === s.dex;
+            const isAutoCur = prefs.mode === 'auto' && res.stage.dex === s.dex;
+            return `
+              <button type="button" class="poke-pick-btn ${(isPicked || isAutoCur) ? 'is-active' : ''}" onclick="PokeBuddy.pickManual('${s.dex}')">
+                <img src="${port}" alt="${escapeHtml(s.label)}" />
+                <span>${escapeHtml(s.label)} <small style="opacity:.78;">(${s.minPct}%)</small></span>
+              </button>
+            `;
+          }).join('');
+          return `
+            <div class="poke-line-card ${(prefs.mode === 'auto' && getCurrentState().line.lineId === line.lineId) ? 'is-selected' : ''}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong style="font-size:13px;">${escapeHtml(line.subjectName)}</strong>
+                <span class="ooad-chapter-badge">${res.pct}% EXP</span>
+              </div>
+              <div class="poke-line-stages">${stagesHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="ooad-prompt-toggle ${prefs.mode === 'auto' ? 'is-active' : ''}" onclick="PokeBuddy.setMode('auto')">Tự động theo môn &amp; tiến hóa</button>
+              <button type="button" class="ooad-prompt-toggle ${prefs.mode === 'manual' ? 'is-active' : ''}" onclick="PokeBuddy.setMode('manual')">Chọn Pokémon cố định</button>
+            </div>
+            <button type="button" class="ooad-prompt-toggle ${prefs.shinyPreview ? 'is-active' : ''}" onclick="PokeBuddy.toggleShinyPreview()">✨ Hiệu ứng Shiny (mở khóa 100%)</button>
+          </div>
+          <div class="poke-selector-grid">${cardsHtml}</div>
+        `;
+      };
+
+      const openSelectorModal = () => {
+        SoundFX.click();
+        renderSelectorBody();
+        openOverlayModal('poke-selector-modal');
+      };
+
+      const setMode = (m) => {
+        prefs.mode = m;
+        savePrefs();
+        SoundFX.click();
+        renderSelectorBody();
+        renderDock();
+      };
+
+      const pickManual = (dex) => {
+        prefs.mode = 'manual';
+        prefs.manualDex = dex;
+        savePrefs();
+        SoundFX.click();
+        renderSelectorBody();
+        renderDock();
+        playAnim('Hop', 1200);
+        const meta = POKEMON_SPRITE_META[dex];
+        if (meta) showSpeech(`${meta.name} sẵn sàng đồng hành cùng Ngài Vịt!`, 'Happy', 3200);
+      };
+
+      const toggleShinyPreview = () => {
+        prefs.shinyPreview = !prefs.shinyPreview;
+        savePrefs();
+        SoundFX.click();
+        renderSelectorBody();
+        renderDock();
+      };
+
+      const refresh = () => {
+        renderDock();
+        checkEvolution();
+      };
+
+      const onCorrect = (combo) => {
+        lastActivityTs = Date.now();
+        if (combo >= 3) {
+          playAnim('Attack', 1600);
+          spawnFloatTag(`🔥 Combo x${combo}!`);
+          showSpeech(`Combo x${combo} quá khét Ngài Vịt ơi! Tiến lên!`, 'Joyous', 3600);
+        } else {
+          playAnim('Hop', 1200);
+          spawnFloatTag('+EXP');
+          showSpeech('Chuẩn không cần chỉnh, Ngài Vịt!', 'Happy', 2600);
+        }
+        renderDock();
+        checkEvolution();
+      };
+
+      const onWrong = () => {
+        lastActivityTs = Date.now();
+        playAnim('Hurt', 1300);
+        showSpeech('Hơi trượt xíu thôi Ngài Vịt, bấm Gợi ý để xem phân tích nhé!', 'Worried', 3600);
+      };
+
+      const onMastered = () => {
+        lastActivityTs = Date.now();
+        playAnim('Hop', 1600);
+        spawnFloatTag('+EXP ★');
+        showSpeech('Hoàn thành thêm một mục ôn tập! Ngài Vịt xuất sắc!', 'Joyous', 3600);
+        renderDock();
+        checkEvolution();
+      };
+
+      const getExamPortraitUrl = (examId) => {
+        const line = POKEMON_LINES.find(l => l.examId === examId);
+        if (!line) return '';
+        const res = resolveStageForLine(line);
+        const meta = POKEMON_SPRITE_META[res.stage.dex];
+        return (meta && meta.portraits && meta.portraits.Normal) || '';
+      };
+
+      const getPortraitBannerHtml = (status, topic) => {
+        const st = getCurrentState();
+        const emotion = status === 'correct' ? 'Joyous' : (status === 'wrong' ? 'Worried' : 'Inspired');
+        const portUrl = (st.meta && st.meta.portraits && (st.meta.portraits[emotion] || st.meta.portraits.Normal)) || '';
+        const msg = status === 'correct'
+          ? `Tuyệt vời Ngài Vịt! ${st.meta.name} rất tự hào về câu trả lời vừa rồi.`
+          : (status === 'wrong'
+            ? `Đừng lo Ngài Vịt, ${st.meta.name} đã mở sẵn phân tích lý thuyết bên dưới để mình nhớ chắc câu này!`
+            : `${st.meta.name} gợi ý nhanh phần trọng tâm "${topic || 'kiến thức này'}" cho Ngài Vịt:`);
+        return `
+          <div class="pmd-portrait-banner">
+            <img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="pmd-portrait-frame" />
+            <div class="pmd-portrait-meta">
+              <div class="pmd-portrait-speaker">${escapeHtml(st.meta.name)} · Trợ lý Ôn thi</div>
+              <div>${escapeHtml(msg)}</div>
+            </div>
+          </div>
+        `;
+      };
+
+      const getMiniPortraitHtml = (emotion = 'Inspired') => {
+        const st = getCurrentState();
+        const portUrl = (st.meta && st.meta.portraits && (st.meta.portraits[emotion] || st.meta.portraits.Normal)) || '';
+        if (!portUrl) return '';
+        return `<img src="${portUrl}" alt="${escapeHtml(st.meta.name)}" class="pixelated-img" style="width:48px;height:48px;border-radius:8px;border:1.5px solid var(--text);background:var(--bg-card);flex-shrink:0;" />`;
+      };
+
+      const init = () => {
+        const btnClose = document.getElementById('btn-close-poke-selector');
+        const modal = document.getElementById('poke-selector-modal');
+        if (btnClose) btnClose.addEventListener('click', () => closeOverlayModal('poke-selector-modal'));
+        if (modal) modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeOverlayModal('poke-selector-modal');
+        });
+        ['pointerdown', 'keydown'].forEach(ev => {
+          document.addEventListener(ev, () => { lastActivityTs = Date.now(); }, { passive: true });
+        });
+        renderDock();
+        if (!rafId) rafId = requestAnimationFrame(loop);
+      };
+
+      return {
+        init,
+        refresh,
+        onCorrect,
+        onWrong,
+        onMastered,
+        setMode,
+        pickManual,
+        toggleShinyPreview,
+        getExamPortraitUrl,
+        getPortraitBannerHtml,
+        getMiniPortraitHtml
+      };
+    })();
+    window.PokeBuddy = PokeBuddy;
 
     function initExamCalendarHub() {
       const btnBack = document.getElementById('btn-back-to-calendar');
