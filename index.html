@@ -21159,78 +21159,100 @@
     "hasGuide": true,
     "topics": [
       {
-        "title": "1. Tư duy Hướng đối tượng & Tổng quan UML (Ch.1–3)",
+        "title": "Chương 1: Khái niệm Hướng đối tượng (Slide 7–26)",
         "items": [
-          "Hướng chức năng (System = algorithms + data structures) tách rời dữ liệu và hàm; Hướng đối tượng (System = Σ objects, Object = state + behaviour + identity) đóng gói trạng thái và hành vi.",
-          "4 trụ cột OOP: Encapsulation (che giấu thông tin qua visibility), Inheritance (tái sử dụng), Polymorphism (liên kết động — dynamic linking), Abstraction (abstract class / abstract method).",
-          "5 góc nhìn UML: User Views (Use Case), Static view (Class/Object), Dynamic view (Activity/State/Sequence/Collaboration), Architectural view (Package/Component), Deployment view.",
-          "Cơ chế mở rộng UML: Stereotypes (<<...>>), Tagged values ({tag=val}), Notes, Constraints (OCL hoặc {xor}).",
-          "Analysis (nhấn mạnh 'What' — điều tra miền bài toán, khái niệm domain) vs Design (nhấn mạnh 'How' — giải pháp phần mềm dẫn hướng cài đặt)."
+          "Hướng chức năng (System = algorithms + data structures) tách rời hàm và dữ liệu; thay đổi hàm làm vỡ cấu trúc, khó tái sử dụng. Hướng đối tượng (System = Σ objects, Object = algorithms + data structures) tổ chức quanh đối tượng trao đổi thông điệp.",
+          "Object = State (dữ liệu trong biến) + Behaviour (phương thức) + Identity (định danh duy nhất). VD: Sinh viên 'Micheal' là một object, khái niệm 'The Student' là class.",
+          "Class: mô tả trừu tượng tập đối tượng có cùng thuộc tính, hành vi và quan hệ. Encapsulation: che giấu cài đặt bên trong, chỉ mở các public methods.",
+          "Inheritance (Generalisation / Specialisation): lớp con kế thừa trạng thái và hành vi từ lớp cha để giảm chi phí phát triển.",
+          "Polymorphism & Dynamic linking: cùng tên phương thức nhưng hành vi khác nhau theo lớp thực tế của đối tượng lúc chạy; Abstraction: abstract class không tạo được instance, abstract method bắt buộc lớp con cài đặt."
         ]
       },
       {
-        "title": "2. Yêu cầu & Use Case Diagram (Ch.4)",
+        "title": "Chương 2: Tổng quan UML (Slide 27–56)",
         "items": [
-          "5 bước lập Use Case Diagram: (1) Định ranh giới hệ thống → (2) Xác định Actor → (3) Xác định Use Case (tên bắt đầu bằng động từ) → (4) Xác định quan hệ → (5) Kiểm chứng.",
-          "Mẫu đặc tả Use Case chuẩn: Use-case name, Actors, Objective, References, Pre/Post-conditions, Main interactions (2 cột: Actions of actor / Actions of system), Exceptional interactions.",
-          "Quan hệ <<include>>: hành vi bắt buộc luôn được gọi từ Use Case gốc (mũi tên hướng từ gốc → bị gọi).",
-          "Quan hệ <<extend>>: hành vi tùy chọn/ngoại lệ tại Extension Point (mũi tên hướng từ mở rộng → gốc); Actor nối với Use Case gốc mặc nhiên thực hiện được các phần mở rộng.",
-          "Generalization giữa Actor hoặc Use Case: lớp con kế thừa toàn bộ liên kết và hành vi của lớp cha."
+          "Model là sự đơn giản hóa thực tế giúp trực quan hóa, đặc tả cấu trúc/hành vi và làm bản thiết kế xây dựng hệ thống.",
+          "3 phương pháp tiền thân hợp nhất thành UML: OMT (Jim Rumbaugh 1991: Object/Dynamic/Functional), OOD (Grady Booch 1991), OOSE (Ivar Jacobson 1992: đưa ra Use Case).",
+          "10 biểu đồ chính trong UML: Yêu cầu (Use-case); Tĩnh (Class, Object); Động (Sequence, Collaboration, Activity, State); Kiến trúc & Triển khai (Package, Component, Deployment).",
+          "5 góc nhìn UML (Views): User Views, Static view, Dynamic view, Architectural view, Deployment view.",
+          "Cơ chế mở rộng (Extension mechanisms): Stereotypes (<<...>>), Tagged values, Notes, và Constraints (bằng ngôn ngữ OCL)."
         ]
       },
       {
-        "title": "3. Cấu trúc Tĩnh — Class & Object Diagram (Ch.5)",
+        "title": "Chương 3: UML & Quy trình Phát triển (Slide 57–74)",
         "items": [
-          "Analysis Class Diagram (lớp khái niệm miền bài toán) vs Design Class Diagram (bổ sung kiểu dữ liệu, visibility +, -, #, ~, chữ ký phương thức, hướng điều hướng).",
-          "Thuộc tính dẫn xuất (/derivedAttribute) tính từ thuộc tính khác; Visibility: + public, - private, # protected, ~ package.",
-          "Association: bội số (1, 0..1, *, 1..*), Navigability (mũi tên điều hướng), Association Class (lớp trung gian mang thuộc tính của liên kết N-N), Qualified Association, ràng buộc {xor}.",
-          "Aggregation (thoi rỗng — thành phần tồn tại độc lập) vs Composition (thoi đặc — phụ thuộc vòng đời chặt) vs Dependency (mũi tên nét đứt).",
-          "Abstract class (tên nghiêng), Interface (<<interface>>), Generic class (template), và Object Diagram thể hiện thể hiện cụ thể (tênĐốiTượng : TênLớp) tại một thời điểm."
+          "6 hoạt động chính: Analysis → Design → Implementation → Integration & Test → Deployment → Maintenance.",
+          "Analysis (điều tra bài toán & yêu cầu — 'What', tìm các đối tượng miền bài toán) vs Design (đề xuất giải pháp phần mềm dẫn hướng cài đặt — 'How', định nghĩa lớp phần mềm, CSDL, package).",
+          "Waterfall (tuần tự, không quay lui, phản ứng kém với thay đổi, sửa lỗi muộn rất tốn kém) vs Iterative & Agile (Scrum, XP, Kanban, AUP — phát triển lặp, thích ứng thay đổi).",
+          "Áp dụng UML theo pha: Requirements (Use-case chính); Analysis (Use-case, Class/Object, Activity, State, Interaction); Design (Class/Object, State, Interaction, Component, Deployment)."
         ]
       },
       {
-        "title": "4. Mô hình Động — Activity & State Diagram (Ch.6a)",
+        "title": "Chương 4: Yêu cầu & Use Case Diagram (Slide 75–113)",
         "items": [
-          "Activity Diagram: Initial node, Final node (activity final / flow final), Action, Decision/Merge (hình thoi), Fork/Join (thanh đồng bộ song song), Swimlanes (phân làn trách nhiệm), Object Flow.",
-          "State Diagram (State Machine): mô tả vòng đời trạng thái của MỘT đối tượng/lớp trước các sự kiện.",
-          "Cấu trúc bên trong State: entry / hành động khi vào, do / hoạt động đang ở trạng thái, exit / hành động khi rời trạng thái.",
-          "Nhãn chuyển trạng thái: event [guard condition] / action; hỗ trợ Composite State (trạng thái lồng) và Orthogonal/Concurrent regions."
+          "User-centred design: phát triển xoay quanh nhu cầu và tác vụ người dùng. Biểu đồ Use Case gồm 3 phần: System boundary (ranh giới), Actor (vai trò ngoài hệ thống, có thể kế thừa giữa Actor) và Use-case (tên bắt đầu bằng động từ).",
+          "Mẫu đặc tả Use Case chuẩn: Use-case name, Actors, Objective, References, Pre/Post-conditions, bảng Main interactions (2 cột: Actions of actor | Actions of system) và Exceptional interactions.",
+          "<<extend>> (Extension): chỉ ra tương tác tùy chọn hoặc ngoại lệ; Actor nối với Use Case gốc mặc nhiên nối với các phần mở rộng.",
+          "<<include>> (Inclusion): tách chuỗi hành động dùng chung bắt buộc ở nhiều Use Case để tránh lặp.",
+          "5 bước lập Use Case Diagram: (1) Định ranh giới hệ thống → (2) Xác định Actor → (3) Xác định Use Case → (4) Xác định quan hệ → (5) Kiểm chứng. Sắp xếp ưu tiên triển khai theo rủi ro và kiến trúc lõi."
         ]
       },
       {
-        "title": "5. Mô hình Tương tác — Sequence & Collaboration (Ch.6b)",
+        "title": "Chương 5: Cấu trúc Tĩnh — Class & Object (Slide 114–163)",
         "items": [
-          "Sequence Diagram nhấn mạnh trình tự thời gian: Lifeline, Activation bar, Sync message (mũi tên đặc), Async message (mũi tên mở), Return (nét đứt), Polymorphic message.",
-          "Khung kết hợp (Combined Fragments): alt (rẽ nhánh if-else), opt (if đơn), loop (vòng lặp *[for each]), ref (tham chiếu tương tác khác).",
-          "Collaboration / Communication Diagram nhấn mạnh liên kết cấu trúc giữa các đối tượng, đánh số thứ tự thông điệp phân cấp (1:, 1.1:, 2: *[for each]).",
-          "Quy tắc: Suy Sequence Diagram trực tiếp từ từng kịch bản Use Case (Main & Exceptional flows)."
+          "Analysis Class Diagram (Domain Model — khái niệm miền, chưa có chi tiết cài đặt) vs Design Class Diagram (đủ kiểu dữ liệu, visibility, chữ ký hàm, hướng điều hướng).",
+          "Attributes (kiểu đơn giản/phức hợp, giá trị mặc định, miền giá trị {red, blue}, thuộc tính dẫn xuất /age tính từ dateOfBirth) & Visibility (+ Public, # Protected, - Private).",
+          "5 loại quan hệ: Association (hai chiều mặc định hoặc đơn hướng Navigability, Role name, Association Class như Employment(salary, position)); Inheritance; Aggregation (thoi rỗng — whole/part độc lập); Composition (thoi đặc — hủy cha thì con hủy theo); Dependency (nét đứt).",
+          "Abstract class (không có instance), Interface (<<interface>> hoặc ký hiệu tròn, chỉ khai báo hàm), Generic class (template/List<Integer>).",
+          "Tìm lớp từ danh từ trong đặc tả Use Case; Object Diagram vẽ thể hiện cụ thể với tên đối tượng gạch chân (objCircle : Circle, ghi rõ giá trị thuộc tính)."
         ]
       },
       {
-        "title": "6. Kiến trúc & Triển khai — Package, Component, Deployment (Ch.7)",
+        "title": "Chương 6a: Hành vi Động — Activity & State (Slide 164–197)",
         "items": [
-          "Package Diagram: gom nhóm phần tử liên quan cao; <<import>> / <<access>> giữa các gói; tránh gom phần tử ổn định chung gói với phần tử hay đổi; ServiceLayer không chứa lớp UI.",
-          "Component Diagram: mô-đun vật lý; Provided Interface (kẹo mút tròn), Required Interface (ổ cắm bán nguyệt); Assembly Connector (nối 2 component) vs Delegation Connector (Port → thành phần trong).",
-          "Deployment Diagram: Node (thiết bị phần cứng hoặc môi trường thực thi), Artifact (.exe, .jar, DB schema, config), Communication path giữa các Node."
+          "Activity Diagram: mô hình hóa luồng xử lý và luồng dữ liệu từ một hoặc nhiều Use Case; gồm Begin/End, Action, Synchronization bar (Fork/Join — nhánh sau chỉ chạy khi mọi nhánh vào hoàn tất) và Decision (các guard rẽ nhánh phải loại trừ lẫn nhau).",
+          "State Diagram (Finite State Automata): mô tả vòng đời trạng thái của hệ thống/lớp trước các sự kiện (đặc biệt cho hệ phản ứng — reactive systems).",
+          "Transitions: phân biệt Internal transition (phản ứng sự kiện không đổi trạng thái) và External transition (event [guard] / action).",
+          "3 sự kiện đặc biệt trong State: entry / (khi vừa vào), do / (trong lúc ở trạng thái), exit / (khi rời trạng thái).",
+          "Composite state (trạng thái lồng có initial riêng) & Parallelism (trạng thái đồng thời, VD xử lý Payment và Delivery song song trong Order)."
         ]
       },
       {
-        "title": "7. Nguyên lý Thiết kế — 5 Mẫu GRASP Trọng tâm (Ch.8)",
+        "title": "Chương 6b: Tương tác — Sequence & Collaboration (Slide 198–238)",
         "items": [
-          "Responsibility-Driven Design: gán trách nhiệm Doing (tự làm, tạo đối tượng, tính toán) và Knowing (biết thuộc tính, biết đối tượng liên kết).",
-          "Low Coupling: giảm phụ thuộc giữa các lớp để giảm tác động lan truyền khi thay đổi và tăng khả năng tái sử dụng.",
-          "High Cohesion: gom các trách nhiệm gắn kết chặt chẽ về mặt chức năng vào một lớp (khi Cohesion tăng, Coupling thường giảm).",
-          "Creator: giao lớp B tạo lớp A nếu B chứa/tổng hợp A, ghi nhận A, dùng sát A hoặc giữ dữ liệu khởi tạo A (VD: Sale tạo SalesLineItem).",
-          "Information Expert & Controller: Expert giao xử lý cho lớp có đủ dữ liệu (Sale.getTotal()); Controller là lớp đầu tiên sau UI tiếp nhận và điều phối sự kiện hệ thống."
+          "Interaction Diagram gắn với một tác vụ/kịch bản Use Case. Sequence Diagram nhấn mạnh trình tự thời gian theo trục dọc (Actor ngoài cùng bên trái).",
+          "Thông điệp trong Sequence: dạng tổng quát [guard] message(params); 5 loại: call, return (nét đứt), send, <<create>>, <<destroy>>; hỗ trợ lặp *[1..10], rẽ nhánh [C] / [not C] và polymorphic message.",
+          "Collaboration (Communication) Diagram: là đồ thị gồm các đối tượng (node) và link (thể hiện của association), đánh số thứ tự phân cấp (1:, 1.1:, 2: *[for each]) để biểu diễn trình tự thời gian.",
+          "So sánh: Sequence Diagram dễ đọc trình tự thời gian & vòng đời activation; Collaboration Diagram thấy rõ cấu trúc liên kết giữa các đối tượng để phát hiện coupling."
         ]
       },
       {
-        "title": "8. Ánh xạ Thiết kế sang Code, CSDL & SOLID/GoF (Ch.9–10)",
+        "title": "Chương 7: Kiến trúc & Triển khai (Slide 239–258)",
         "items": [
-          "Class Diagram → Code OOP: tên vai trò association (hoặc tên lớp đích nếu ẩn vai trò) thành thuộc tính; bội số 1..* / * ánh xạ thành List/Vector.",
-          "Interaction Diagram → Thân hàm: thứ tự lời gọi thông điệp chuyển thành lời gọi phương thức tuần tự/vòng lặp (VD: ListOfOrders.getTotal() → OneOrder.getSubtotal() → AirPlane.getPrice()).",
-          "Class Diagram → CSDL Quan hệ: tách bảng trung gian cho quan hệ M-N; 3 cách ánh xạ kế thừa (Single Table, Table per Concrete Class, Table per Type).",
-          "SOLID (SRP, OCP, LSP, ISP, DIP) & GoF hay ra đề tự luận: Singleton, Factory Method, Strategy, Observer."
+          "Package Diagram: gom nhóm các lớp/interface có liên quan chặt (Functional Cohesion, VD gói Payments), giảm phức tạp, hỗ trợ chia nhóm phát triển song song và biểu diễn Dependency giữa các gói.",
+          "Component Diagram: mô tả góc nhìn kiến trúc — các mô-đun phần mềm vật lý và Realization (cài đặt cụ thể bên trong).",
+          "Port (hình vuông nhỏ trên viền Component) ánh xạ Interface với Realization. Delegation Connector nối từ Port vào cài đặt bên trong; Assembly Connector nối trực tiếp 2 Component.",
+          "Deployment Diagram: biểu diễn việc phân phối Artifacts (.exe, thư viện, DB schema, config) lên các Deployment Target / Nodes (phần cứng hoặc môi trường chạy).",
+          "Hai mức Deployment Diagram: Specification level (tổng quan loại node/artifact) và Instance level (chỉ rõ máy/môi trường dev, staging, production cụ thể)."
+        ]
+      },
+      {
+        "title": "Chương 8: Nguyên lý Thiết kế — 5 Mẫu GRASP (Slide 259–301)",
+        "items": [
+          "Responsibility-Driven Design (RDD): gán trách nhiệm Doing (tự làm, tạo đối tượng, khởi tạo hành động) và Knowing (biết thuộc tính riêng, biết đối tượng liên kết) — khám phá khi vẽ Interaction Diagram.",
+          "Low Coupling: giảm phụ thuộc giữa TypeX và TypeY (thuộc tính, gọi dịch vụ, tham số/biến cục bộ/kiểu trả về, kế thừa) để hạn chế tác động lan truyền khi sửa đổi.",
+          "High Cohesion: gom các trách nhiệm cùng mục đích vào một lớp (tránh nhồi accessDB(), insertDB() vào Student); quy tắc: ít phương thức, code ngắn, mức liên kết nội bộ cao.",
+          "Creator: giao lớp B tạo đối tượng A khi B chứa/tổng hợp A, ghi nhận A, dùng sát sao A hoặc có dữ liệu khởi tạo A (VD: Sale tạo SalesLineItem qua makeLineItem()).",
+          "Information Expert & Controller: Expert giao hàm cho lớp có đủ thông tin (Sale tính tổng qua SalesLineItem); Controller là đối tượng đầu tiên sau tầng UI nhận và điều phối sự kiện hệ thống."
+        ]
+      },
+      {
+        "title": "Chương 9–10: Ánh xạ sang Code & Case Study (Slide 302–367)",
+        "items": [
+          "Class Diagram → Khai báo lớp & thuộc tính: association có hướng trở thành thuộc tính trong lớp nguồn; nếu không ghi tên role thì lấy theo tên lớp đích; bội số 1..* / * ánh xạ thành List / Vector.",
+          "Interaction Diagram → Thân hàm: thứ tự lời gọi thông điệp chuyển thành câu lệnh tuần tự và vòng lặp for (VD: ListOfOrders.getTotal() gọi *[for each] OneOrder.getSubtotal() gọi AirPlane.getPrice()).",
+          "Thứ tự cài đặt (Implementation order): cài đặt các lớp từ mức ít phụ thuộc nhất (ít coupling nhất) đến các lớp phụ thuộc nhiều hơn (VD: ProductDescription → LineItem → Payment → Sale → CashRegister → Store).",
+          "Case Study tổng hợp (Dice Game: Play & View High Score): thực hành khép kín từ Use Case → Activity → Domain/Design Class → Interaction → Code."
         ]
       }
     ],
