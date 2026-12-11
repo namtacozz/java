@@ -5016,9 +5016,74 @@
       }
     }
 
+    @media (min-width: 769px) {
+      .cal-shell {
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+        padding: 10px 20px 12px;
+        gap: 10px;
+        max-width: 1240px;
+      }
+      .cal-topbar {
+        padding: 8px 14px;
+        flex-shrink: 0;
+      }
+      .cal-hero-next {
+        padding: 10px 16px;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+      .cal-hero-title {
+        font-size: 18px;
+        margin-bottom: 2px;
+      }
+      .cal-hero-meta {
+        font-size: 12.5px;
+      }
+      .cal-board {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 12px 14px;
+      }
+      .cal-board-head {
+        margin-bottom: 8px;
+        padding: 6px 12px;
+        flex-shrink: 0;
+      }
+      .cal-weekdays {
+        margin-bottom: 5px;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .cal-grid {
+        flex: 1 1 0;
+        min-height: 0;
+        grid-template-rows: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .cal-cell {
+        min-height: 0;
+        height: 100%;
+        padding: 6px 8px;
+        gap: 3px;
+      }
+      .cal-exam-name {
+        font-size: 13.5px;
+      }
+      .cal-exam-meta {
+        font-size: 10.5px;
+      }
+      .cal-mini-bar {
+        height: 5px;
+      }
+    }
+
   </style>
 </head>
-<body class="is-scrollable-view">
+<body>
 
   <!-- ========================================================================
        HOME VIEW: Exam Calendar & Study Hub Entry (Default Landing Page)
@@ -32522,7 +32587,7 @@ ${escapeHtml(noteText)}</div>` : '';
       });
 
       if (viewName === 'calendar') {
-        document.body.classList.add('is-scrollable-view');
+        document.body.classList.remove('is-scrollable-view');
         if (calEl) calEl.classList.remove('app-view-hidden');
         document.title = 'ViT · Lịch Thi & Siêu Cấp Ôn Thi';
         AnimeVFX.updateComboAura(0);
