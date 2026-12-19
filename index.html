@@ -650,12 +650,12 @@
       white-space: pre-wrap;
     }
 
-    /* Bug 9: Code Box */
+    /* Bug 9: Code Box (VS Code Dark+ style) */
     .code-box {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
+      background: #1e1e1e;
+      border: 1.5px solid #333333;
       border-radius: 10px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       margin: 6px 0 10px;
       max-height: min(40dvh, 320px);
       overflow-y: auto;
@@ -665,14 +665,23 @@
     .code-box pre {
       margin: 0;
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--text);
+      font-size: 13px;
+      line-height: 1.6;
+      color: #d4d4d4;
       white-space: pre !important;
       overflow-x: auto;
       tab-size: 4;
       -moz-tab-size: 4;
     }
+
+    .code-box .tok-kw { color: #569cd6; }
+    .code-box .tok-ctrl { color: #c586c0; }
+    .code-box .tok-type { color: #4ec9b0; }
+    .code-box .tok-fn { color: #dcdcaa; }
+    .code-box .tok-str { color: #ce9178; }
+    .code-box .tok-num { color: #b5cea8; }
+    .code-box .tok-cmt { color: #6a9955; font-style: italic; }
+    .code-box .tok-br { color: #ffd700; }
 
     .code-box::-webkit-scrollbar {
       height: 6px;
@@ -682,7 +691,7 @@
       background: transparent;
     }
     .code-box::-webkit-scrollbar-thumb {
-      background: var(--border-hover);
+      background: #4b5563;
       border-radius: var(--radius-full);
     }
 
@@ -5873,7 +5882,7 @@
     "chapterTag": "Chương 1: Sơ lược OOP",
     "title": "Câu 7: Những phương thức nào sau đây khai báo hợp lệ?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "public short M(){\nbyte m=120;\nreturn m;\n}\npublic int N(){\nlong n=500;\nreturn n;\n}\npublic Boolean P(){\nboolean p=true;\nreturn p;\n}\npublic long Q(){\nfloat q=300F;\nreturn q;\n}",
+    "code": "public short M() {\n    byte m = 120;\n    return m;\n}\npublic int N() {\n    long n = 500;\n    return n;\n}\npublic Boolean P() {\n    boolean p = true;\n    return p;\n}\npublic long Q() {\n    float q = 300F;\n    return q;\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -6125,7 +6134,7 @@
     "chapterTag": "Chương 2: Giới thiệu Java",
     "title": "Câu 15: Khẳng định nào đúng với đoạn mã sau?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "public class A{\npublic static void main(String s[]) {\nint i; \nSystem.out.print(\"i=\"+i); i=25;\n}\n}",
+    "code": "public class A {\n    public static void main(String s[]) {\n        int i;\n        System.out.print(\"i=\" + i);\n        i = 25;\n    }\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -6293,7 +6302,7 @@
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
     "title": "Câu 20: Cho đoạn mã nguồn Java sau:",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "class A{   \n      int a=40;      \n\n      public static void main(String args[]){    System.out.println(a);   }  \n\n}",
+    "code": "class A {\n    int a = 40;\n\n    public static void main(String args[]) {\n        System.out.println(a);\n    }\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -6320,9 +6329,9 @@
     "originalId": 14,
     "chapter": "Chương 3 : Các thành phần cơ bản - Cấu trúc chương trình Java",
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
-    "title": "Câu 21: Cho khai báo mảng 2 chiều như sau:\nint m[ ][ ]=new int[3][4];\nPhần nào sau đây dùng để xác định số cột của mảng hai chiều?",
+    "title": "Câu 21: Cho khai báo mảng 2 chiều như sau:\nPhần nào sau đây dùng để xác định số cột của mảng hai chiều?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
+    "code": "int m[][] = new int[3][4];",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -6388,7 +6397,7 @@
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
     "title": "Câu 23: What will be the output of the following program?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "class N{\n       public static void main(String s[])\n    {\n         int x= 11 & 9;\n         System.out.print(x);\n     }\n}",
+    "code": "class N {\n    public static void main(String s[]) {\n        int x = 11 & 9;\n        System.out.print(x);\n    }\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -6487,7 +6496,7 @@
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
     "title": "Câu 26: What will be the output of the following program?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "int a=10;\ndo{\nSystem.out.print(a%2); a/=2;\n}while(a!=0);",
+    "code": "int a = 10;\ndo {\n    System.out.print(a % 2);\n    a /= 2;\n} while (a != 0);",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -6617,9 +6626,9 @@
     "originalId": 23,
     "chapter": "Chương 3 : Các thành phần cơ bản - Cấu trúc chương trình Java",
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
-    "title": "Câu 30: Cho đoạn mã sau:",
+    "title": "Câu 30: Cho đoạn mã sau:\nVòng lặp sẽ lặp bao nhiêu lần?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "int x=11;\ndo{ x += 20;\n} while(x<10);\nVòng lặp sẽ lặp bao nhiêu lần?",
+    "code": "int x = 11;\ndo {\n    x += 20;\n} while (x < 10);",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -6650,9 +6659,9 @@
     "originalId": 24,
     "chapter": "Chương 3 : Các thành phần cơ bản - Cấu trúc chương trình Java",
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
-    "title": "Câu 31: What will be the output (s) of the following code?\nint i = 42;\nString s =((i<40) ? \"life\" : (i>50) ? \"universal\" : \"everything\");",
+    "title": "Câu 31: What will be the output (s) of the following code?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": null,
+    "code": "int i = 42;\nString s = ((i < 40) ? \"life\" : (i > 50) ? \"universal\" : \"everything\");",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -6788,7 +6797,7 @@
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
     "title": "Câu 35: You want to find out the value of the last element of an array. You write the following code. What will happen when you compile and run it?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "public class MyAr{\npublic static void main(String argv[]){\nint[] i = new int[5];\nSystem.out.println(i[5]);\n}\n}",
+    "code": "public class MyAr {\n    public static void main(String argv[]) {\n        int[] i = new int[5];\n        System.out.println(i[5]);\n    }\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -6920,7 +6929,7 @@
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
     "title": "Câu 39: Cho biết kết quả khi chạy đoạn chương trình sau:",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "int i = 1; \nfor( i = 0; i = -1; i = 1){\nSystem.out.print(i);\nif(i!=1) break;\n}",
+    "code": "int i = 1;\nfor (i = 0; i = -1; i = 1) {\n    System.out.print(i);\n    if (i != 1) break;\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -7118,7 +7127,7 @@
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
     "title": "Câu 45: What will be the output of the following program?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "class M{ static int user=1;\npublic static void main(String s[]){\nSystem.out.print(++user);\nSystem.out.print(user++);\n}\n}",
+    "code": "class M {\n    static int user = 1;\n\n    public static void main(String s[]) {\n        System.out.print(++user);\n        System.out.print(user++);\n    }\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -7184,7 +7193,7 @@
     "chapterTag": "Chương 3: Thành phần cơ bản & Cấu trúc Java",
     "title": "Câu 47: What will be the output of the following program?",
     "prompt": "Chọn một phương án đúng nhất:",
-    "code": "public class TestPro{\npublic int x=4;\npublic static void main(String s[]){\nnew TestPro().Show();\n}\npublic void Show() { \nint x=2; x=x+5;\nthis.x=this.x - 2;\nx = x - this.x;\nSystem.out.print(x + \" \");\nSystem.out.print(this.x)\n}\n}",
+    "code": "public class TestPro {\n    public int x = 4;\n\n    public static void main(String s[]) {\n        new TestPro().Show();\n    }\n\n    public void Show() {\n        int x = 2;\n        x = x + 5;\n        this.x = this.x - 2;\n        x = x - this.x;\n        System.out.print(x + \" \");\n        System.out.print(this.x);\n    }\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -7947,9 +7956,9 @@
     "originalId": 52,
     "chapter": "Chương 4 : Interface & Package",
     "chapterTag": "Chương 4: Interface & Package",
-    "title": "Câu 72: Given this interface definition:",
+    "title": "Câu 72: Given this interface definition:\nLớp nào sau đây sau khi implements interface mà không phải là 1 lớp abstract?",
     "prompt": "Chọn một hoặc nhiều phương án đúng:",
-    "code": "interface A{\nint pt1(int m);\nint pt2(int n);\n}\nLớp nào sau đây sau khi implements interface mà không phải là 1 lớp abstract?",
+    "code": "interface A {\n    int pt1(int m);\n    int pt2(int n);\n}",
     "image": null,
     "isMultiple": true,
     "options": [
@@ -8182,7 +8191,7 @@
     "chapter": "Java Cuối kỳ — Đa luồng (Multithreading)",
     "chapterTag": "Java CK: Đa luồng",
     "title": "Câu 79: Kết quả của đoạn code sau là gì?",
-    "code": "public class TestThreadTwice1 extends Thread {\npublic void run() {\nSystem.out.println(\"running...\");\n}\npublic static void main(String args[]) {\nTestThreadTwice1 t1 = new TestThreadTwice1();\nt1.start();\nt1.start();\n}\n}",
+    "code": "public class TestThreadTwice1 extends Thread {\n    public void run() {\n        System.out.println(\"running...\");\n    }\n\n    public static void main(String args[]) {\n        TestThreadTwice1 t1 = new TestThreadTwice1();\n        t1.start();\n        t1.start();\n    }\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -8215,8 +8224,8 @@
   {
     "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
     "chapterTag": "Java CK: OOP & Cú pháp",
-    "title": "Câu 80: a[] chỉ là tên biến tham số, không bắt buộc phải là args",
-    "code": "JVM chỉ kiểm tra kiểu dữ liệu là String[], không quan tâm tên tham số\nYou want to find out the value of the last element of an array. You write the following code. What will happen when you compile and run it?\npublic class MyAr {\npublic static void main(String argv[]) {\nint[] i = new int[5];\nSystem.out.println(i[5]);\n}\n}",
+    "title": "Câu 80: You want to find out the value of the last element of an array. You write the following code. What will happen when you compile and run it?",
+    "code": "public class MyAr {\n    public static void main(String argv[]) {\n        int[] i = new int[5];\n        System.out.println(i[5]);\n    }\n}",
     "image": null,
     "isMultiple": false,
     "options": [
@@ -8321,8 +8330,8 @@
   {
     "chapter": "Java Cuối kỳ — OOP & Ngôn ngữ Java",
     "chapterTag": "Java CK: OOP & Cú pháp",
-    "title": "Câu 83: JVM không tự xử lý lỗi để tiếp tục chương trình. Nó chỉ:",
-    "code": "hiển thị lỗi\nkết thúc chương trình\nCác constructor của FlowLayout (nhiều đáp án)",
+    "title": "Câu 83: Các constructor của FlowLayout (nhiều đáp án)",
+    "code": null,
     "image": null,
     "isMultiple": true,
     "options": [
@@ -8389,8 +8398,8 @@
   {
     "chapter": "Java Cuối kỳ — Swing & JDBC",
     "chapterTag": "Java CK: Swing & JDBC",
-    "title": "Câu 85: Trong Java, biến cục bộ (local variables) phải được gán giá trị trước khi sử dụng",
-    "code": "Java không tự gán giá trị mặc định (như 0) cho biến cục bộ\nViệc sử dụng i trước khi gán (System.out.print(\"i=\" + i);) là lỗi biên dịch\nBorderLayout có tất cả bao nhiêu vùng ?",
+    "title": "Câu 85: BorderLayout có tất cả bao nhiêu vùng ?",
+    "code": null,
     "image": null,
     "isMultiple": false,
     "options": [
@@ -8457,8 +8466,8 @@
   {
     "chapter": "Java Cuối kỳ — Luồng I/O & File",
     "chapterTag": "Java CK: I/O & File",
-    "title": "Câu 87: CharArrayWriter là lớp thuộc java.io",
-    "code": "Là một Writer dùng bộ đệm (buffer) để ghi dữ liệu ký tự vào một mảng char nội bộ\nGiống như StringWriter, nhưng dễ dàng chuyển dữ liệu thành char[] hoặc String\nCác phương thức quan trọng của CharArrayWriter:\nBorderLayout có các vùng nào",
+    "title": "Câu 87: BorderLayout có các vùng nào?",
+    "code": null,
     "image": null,
     "isMultiple": false,
     "options": [
@@ -22642,7 +22651,7 @@
       if (q.code) {
         leftHtml += `
           <div class="code-box">
-            <pre><code>${escapeHtml(q.code)}</code></pre>
+            <pre><code>${highlightCodeBlock(q.code)}</code></pre>
           </div>
         `;
       }
@@ -22782,6 +22791,58 @@
       const testCont = document.querySelector('.test-container');
       if (testCont) testCont.scrollTo({ top: 0, behavior: 'smooth' });
       requestAnimationFrame(fitQuizCardToViewport);
+    }
+
+    function highlightCodeBlock(code) {
+      if (!code) return '';
+      const src = String(code);
+      const ctrlWords = new Set(['if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default', 'break', 'continue', 'return', 'try', 'catch', 'finally', 'throw', 'throws']);
+      const kwWords = new Set([
+        'public', 'private', 'protected', 'class', 'interface', 'extends', 'implements',
+        'static', 'final', 'abstract', 'synchronized', 'volatile', 'transient', 'native',
+        'void', 'int', 'long', 'short', 'byte', 'float', 'double', 'boolean', 'char',
+        'new', 'this', 'super', 'instanceof', 'import', 'package', 'true', 'false', 'null',
+        'var', 'const', 'using', 'namespace', 'virtual', 'override', 'async', 'await', 'string', 'bool'
+      ]);
+      const tokenRe = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?[fFdDlL]?\b|\b[A-Za-z_][A-Za-z0-9_]*\b|[{}()\[\]])/g;
+      let out = '';
+      let lastIdx = 0;
+      let m;
+      while ((m = tokenRe.exec(src)) !== null) {
+        if (m.index > lastIdx) {
+          out += escapeHtml(src.slice(lastIdx, m.index));
+        }
+        const tok = m[0];
+        const ch = tok[0];
+        if (tok.startsWith('//') || tok.startsWith('/*')) {
+          out += `<span class="tok-cmt">${escapeHtml(tok)}</span>`;
+        } else if (ch === '"' || ch === "'") {
+          out += `<span class="tok-str">${escapeHtml(tok)}</span>`;
+        } else if (ch >= '0' && ch <= '9') {
+          out += `<span class="tok-num">${escapeHtml(tok)}</span>`;
+        } else if ('{}()[]'.includes(ch)) {
+          out += `<span class="tok-br">${escapeHtml(tok)}</span>`;
+        } else if (ctrlWords.has(tok)) {
+          out += `<span class="tok-ctrl">${escapeHtml(tok)}</span>`;
+        } else if (kwWords.has(tok)) {
+          out += `<span class="tok-kw">${escapeHtml(tok)}</span>`;
+        } else {
+          // Check if followed by '(' (method call/declaration)
+          const after = src.slice(tokenRe.lastIndex);
+          if (/^\s*\(/.test(after)) {
+            out += `<span class="tok-fn">${escapeHtml(tok)}</span>`;
+          } else if (/^[A-Z]/.test(tok)) {
+            out += `<span class="tok-type">${escapeHtml(tok)}</span>`;
+          } else {
+            out += escapeHtml(tok);
+          }
+        }
+        lastIdx = tokenRe.lastIndex;
+      }
+      if (lastIdx < src.length) {
+        out += escapeHtml(src.slice(lastIdx));
+      }
+      return out;
     }
 
     function buildInlineExplanationHtml(q) {
