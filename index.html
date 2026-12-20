@@ -464,6 +464,12 @@
       transition: width 0.22s ease, max-height 0.22s ease;
     }
 
+    .question-card,
+    .question-card * {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+
     .test-container.has-media-layout .question-card,
     .question-card.has-many-options {
       width: min(1260px, 96vw);
@@ -899,8 +905,8 @@
       padding-top: 3.5px;
       line-height: 1.45;
       padding-right: 84px;
-      user-select: text;
-      -webkit-user-select: text;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     @keyframes verdictPopIn {
