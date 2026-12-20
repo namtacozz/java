@@ -23714,6 +23714,7 @@
 
         if (isAnyModalOpen()) return;
         if (currentView !== 'quiz') return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
 
         if (e.key === 't' || e.key === 'T') {
           openToolsModal('study');
@@ -23749,12 +23750,12 @@
         const q = BENCHMARK_QUESTIONS[currentQuestionIndex];
         if (!q) return;
 
-        // Keys 1-7 or A-G for options (respects shuffled option display order)
-        const keyUpper = e.key.toUpperCase();
+        // Exact single-character keys 1-7 or A-G for options (ignore multi-char keys like Alt, Control, Enter, Delete, CapsLock, Escape, Backspace, Arrow*)
+        const keyUpper = (e.key && e.key.length === 1) ? e.key.toUpperCase() : '';
         let optionIndex = -1;
-        if (e.key >= '1' && e.key <= '7') {
+        if (/^[1-7]$/.test(e.key)) {
           optionIndex = parseInt(e.key, 10) - 1;
-        } else if (keyUpper >= 'A' && keyUpper <= 'G') {
+        } else if (/^[A-G]$/.test(keyUpper)) {
           optionIndex = keyUpper.charCodeAt(0) - 65;
         }
 
