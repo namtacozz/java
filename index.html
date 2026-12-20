@@ -20970,6 +20970,7 @@
         }
         const state = {
           currentQuestionIndex,
+          correctCombo,
           userSelections: serializableSelections,
           questionStatus,
           bookmarks: Array.from(bookmarkedIds),
@@ -20989,6 +20990,7 @@
     }
 
     function loadStateFromStorage() {
+      correctCombo = 0;
       bookmarkedIds.clear();
       for (const k of Object.keys(masteryMap)) delete masteryMap[k];
       studyState.filterMode = 'all';
@@ -21039,6 +21041,10 @@
             state.currentQuestionIndex >= 0 &&
             BENCHMARK_QUESTIONS.length > 0) {
           currentQuestionIndex = Math.min(state.currentQuestionIndex, BENCHMARK_QUESTIONS.length - 1);
+        }
+
+        if (typeof state.correctCombo === 'number' && state.correctCombo >= 0) {
+          correctCombo = Math.floor(state.correctCombo);
         }
       } catch (err) {
         console.warn('Could not load state from localStorage:', err);
