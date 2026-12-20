@@ -22512,20 +22512,14 @@
         exitMockExam();
         return;
       }
-      if (confirm('Bạn có chắc chắn muốn xoá toàn bộ lịch sử câu hỏi đã làm và làm lại từ đầu không?')) {
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (e) {}
-
-        // Reset toàn bộ dữ liệu câu hỏi đã làm để trống không như mới
+      if (confirm('Đặt lại toàn bộ đáp án đã chọn về trống để làm lại từ đầu? (Dữ liệu câu hay sai & câu đã ghim vẫn được giữ lại để áp dụng chế độ ôn tập.)')) {
+        // Đặt lại trạng thái làm bài về trống nhưng giữ lại masteryMap & bookmarkedIds
         ALL_SUBJECT_QUESTIONS.forEach(q => {
           questionStatus[q.id] = 'unanswered';
         });
         for (const key of Object.keys(userSelections)) {
           delete userSelections[key];
         }
-        bookmarkedIds.clear();
-        for (const key of Object.keys(masteryMap)) delete masteryMap[key];
         studyState.filterMode = 'all';
         studyState.chapterFilter = 'all';
         studyState.shuffleQuestions = false;
@@ -24469,6 +24463,17 @@
             studyState.chapterFilter = prevChap;
             syncStudyControlsUI();
             return;
+          }
+          if (!studyState.flashcardMode && (studyState.filterMode !== 'all' || studyState.chapterFilter !== 'all' || studyState.shuffleQuestions || studyState.shuffleOptions)) {
+            BENCHMARK_QUESTIONS.forEach(q => {
+              delete userSelections[q.id];
+              questionStatus[q.id] = 'unanswered';
+            });
+            isAnswerVerified = false;
+            saveStateToStorage();
+            renderCurrentQuestion();
+          } else {
+            saveStateToStorage();
           }
           closeToolsModal();
         });
