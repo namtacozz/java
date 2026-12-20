@@ -5703,7 +5703,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "Quá trình thực thi Java gồm 2 bước chính: (1) Trình biên dịch `javac` (compiler) dịch mã nguồn `.java` thành mã trung gian **bytecode** (`.class`); (2) Máy ảo JVM dùng **interpreter** (và JIT) để thông dịch bytecode và chạy trên hệ điều hành."
+    "explanation": "Java biên dịch mã nguồn (.java) qua compiler `javac` thành bytecode (.class), rồi JVM dùng interpreter/JIT để thực thi."
   },
   {
     "id": 2,
@@ -5774,7 +5774,7 @@
       "A",
       "B"
     ],
-    "explanation": "Trong Java, tên file nguồn phải trùng với tên class `public` và có phần mở rộng `.java` (không phải `.jav`). Khi biên dịch bằng `javac`, phải truyền đầy đủ tên file kèm đuôi `.java` (ví dụ `javac Yourclass.java` hoặc `javac Myclass.java`)."
+    "explanation": "File nguồn Java phải có đuôi `.java` (không phải `.jav`) và biên dịch bằng lệnh `javac TenFile.java`. Cả A và B đều đúng quy tắc."
   },
   {
     "id": 4,
@@ -5906,7 +5906,7 @@
     "correctAnswers": [
       "A"
     ],
-    "explanation": "Phương thức `M()` trả về `short` từ biến `byte m = 120`: hợp lệ vì `byte` tự động mở rộng (widening) sang `short`. Các phương thức `N()` (gán `long` cho `int`), `P()` (trả `boolean` cho `Boolean` nếu không autoboxing theo chuẩn cũ hoặc đề chuẩn chọn `M()`), `Q()` (trả `float` cho `long`) đều không tự động chuyển kiểu thu hẹp mà không ép kiểu."
+    "explanation": "`M()` hợp lệ vì `byte` tự động mở rộng (widening) sang `short`. Các hàm `N()`, `P()`, `Q()` sai vì không tự động thu hẹp kiểu (`long`→`int`, `float`→`long`) hoặc ép kiểu tương ứng."
   },
   {
     "id": 8,
@@ -6192,7 +6192,7 @@
       "A",
       "C"
     ],
-    "explanation": "Phương thức `main` làm điểm khởi chạy chương trình bắt buộc phải có đầy đủ `public` và `static` (và kiểu trả về `void`). Phương án A thiếu `public`, phương án C thiếu `static` nên đều là khai báo sai cho điểm khởi chạy chuẩn."
+    "explanation": "Phương thức `main` khởi chạy chương trình bắt buộc có đủ `public static void`. A thiếu `public`, C thiếu `static` nên đều sai."
   },
   {
     "id": 17,
@@ -6227,7 +6227,7 @@
       "C",
       "D"
     ],
-    "explanation": "Tham số của `main` bắt buộc phải là mảng chuỗi `String[]` (hoặc `String...`), tên biến mảng có thể đặt tùy ý (`args`, `b`, ...). Phương án A (`String args`) chỉ là một chuỗi đơn nên sai; B, C, D đều hợp lệ."
+    "explanation": "Tham số của `main` phải là mảng `String[]` (tên biến tùy ý). A sai vì `String args` chỉ là chuỗi đơn; B, C, D đều đúng."
   },
   {
     "id": 18,
@@ -6293,7 +6293,7 @@
     "correctAnswers": [
       "B"
     ],
-    "explanation": "Khối `synchronized (this)` khóa trên cùng một đối tượng `obj` duy nhất được truyền cho cả `t1` và `t2`. Vì vậy chỉ một luồng được vào vòng lặp tại một thời điểm, chạy xong toàn bộ `5..25` rồi luồng còn lại mới chạy `100..500` (hoặc ngược lại)."
+    "explanation": "Khối `synchronized (this)` khóa trên cùng đối tượng `obj`, nên một luồng chạy hết `5..25` rồi luồng còn lại mới chạy `100..500`."
   },
   {
     "id": 20,
@@ -6454,7 +6454,7 @@
     "correctAnswers": [
       "B"
     ],
-    "explanation": "`java == \"Java\"` là `true` (cùng trỏ String Pool). `java.equals(\"Ja\" + va)` là `true` (so sánh nội dung). `java == (\"Ja\" + va)` là `false` vì cộng với biến `va` tạo đối tượng `String` mới trên Heap lúc runtime. `java == (\"Ja\" + \"va\")` là `true` vì cộng hai hằng chuỗi được trình biên dịch gộp thành `\"Java\"` trong String Pool."
+    "explanation": "`==` so sánh địa chỉ, `equals()` so sánh nội dung: `java == \"Java\"` và `\"Ja\"+\"va\"` cùng String Pool (`true`); `\"Ja\"+va` tạo String mới trên Heap nên `==` là `false`."
   },
   {
     "id": 25,
@@ -6487,7 +6487,7 @@
     "correctAnswers": [
       "A"
     ],
-    "explanation": "`z = ++x + y-- = 3 + 6 = 9` (`x=3, y=5`). `t -= y-- + z--` -> `t = 9 - (5 + 9) = -5` (`y=4, z=8`). `u = 3 + 4 + 8 + (-5) = 10`. Sau đó `v = u++ + v++ = 10 + 4 = 14`, đồng thời `u` tăng lên `11`. Kết quả: `u=11,v=14`."
+    "explanation": "`z = 3 + 6 = 9` (`x=3, y=5`); `t = 9 - (5+9) = -5` (`y=4, z=8`); `u = 3+4+8-5 = 10`; `v = u++ + v++ = 10+4 = 14`, `u` thành `11` → `u=11,v=14`."
   },
   {
     "id": 26,
@@ -6718,7 +6718,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "Với `i = 1`, `switch` khớp `case 1`, in `1` và tính `i %= 3` (`i = 1`). Do không có `break`, luồng rơi xuống (fall-through) `case 2`, in tiếp `1` rồi tính `i += 4` (`i = 5`). Ra khỏi `switch`, in `i` cuối cùng là `5` → `1 1 5`."
+    "explanation": "`i=1` vào `case 1` in `1`, `i%=3` (`i=1`). Không có `break` nên rơi xuống `case 2` in `1`, `i+=4` (`i=5`), rồi in `5` → `1 1 5`."
   },
   {
     "id": 33,
@@ -6788,7 +6788,7 @@
     "correctAnswers": [
       "D"
     ],
-    "explanation": "`t.x` ban đầu là `99` (in `99`). `t.x++` tăng lên `100` (in `100`). Hàm `fun(t)` truyền bản sao tham chiếu cùng trỏ tới đối tượng `A`, nên `t.x += 2` làm `t.x` thành `102` (in `102`). Kết quả: `99 100 102`."
+    "explanation": "`t.x=99` (in 99), `t.x++` thành `100` (in 100). `fun(t)` truyền tham chiếu cùng đối tượng nên `t.x+=2` thành `102` (in 102) → `99 100 102`."
   },
   {
     "id": 35,
@@ -6986,7 +6986,7 @@
     "correctAnswers": [
       "A"
     ],
-    "explanation": "`c += ++a` -> `a=6, c=9+6=15`. `d -= b-- + c--` -> `d = 8 - (7 + 15) = -14` (`b=6, c=14`). `sum = a++ + b++ + --c + d++` = `6 + 6 + 13 + (-14) = 11`. Lệnh `println(sum++)` in giá trị `11` trước khi tăng."
+    "explanation": "`c += ++a` (`a=6, c=15`); `d -= b-- + c--` (`d=-14, b=6, c=14`); `sum = 6 + 6 + 13 - 14 = 11`. `println(sum++)` in `11` trước khi tăng."
   },
   {
     "id": 41,
@@ -7378,7 +7378,7 @@
     "correctAnswers": [
       "D"
     ],
-    "explanation": "Trong Java, lời gọi `this(...)` để gọi constructor khác cùng lớp bắt buộc phải nằm ở **dòng đầu tiên** của constructor. Ở đây `this.fee = fee;` đứng trước `this(rollno, name, course);` nên gây **Compile Time Error**."
+    "explanation": "Lời gọi `this(...)` trong constructor bắt buộc phải ở dòng đầu tiên. Ở đây `this.fee = fee;` đứng trước nên gây Compile Time Error."
   },
   {
     "id": 53,
@@ -7692,7 +7692,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "Trong constructor lớp con `Emp`, lời gọi `super(id, name)` bắt buộc phải đặt ở **dòng đầu tiên**. Ở đây `this.salary = salary;` đặt trước `super(...)` nên gây **Compile Time Error**."
+    "explanation": "Lời gọi `super(...)` trong constructor lớp con bắt buộc phải ở dòng đầu tiên. Đặt `this.salary = salary;` trước sẽ gây Compile Time Error."
   },
   {
     "id": 63,
@@ -7725,7 +7725,7 @@
     "correctAnswers": [
       "B"
     ],
-    "explanation": "Khối khởi tạo thực thể (instance initializer block `{ ... }`) luôn chạy trước thân constructor mỗi khi tạo đối tượng mới. Tạo `b1` và `b2` sẽ in lần lượt: `block constructor block constructor`."
+    "explanation": "Instance initializer block `{ ... }` luôn chạy trước thân constructor mỗi lần `new` đối tượng, nên in `block constructor block constructor`."
   },
   {
     "id": 64,
@@ -7754,7 +7754,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "Thứ tự khởi tạo đối tượng lớp con `B2`: chạy constructor lớp cha `A()` (`parent`) → chạy instance initializer block của `B2` (`block`) → chạy phần thân còn lại của constructor `B2()` (`child`) → `parent block child`."
+    "explanation": "Thứ tự khởi tạo lớp con: constructor lớp cha `A()` (`parent`) → initializer block lớp con (`block`) → thân constructor `B2()` (`child`)."
   },
   {
     "id": 65,
@@ -7808,7 +7808,7 @@
     "correctAnswers": [
       "B"
     ],
-    "explanation": "Trong Java, tính đa hình (runtime polymorphism) chỉ áp dụng cho **phương thức**, không áp dụng cho **thuộc tính (biến)**. Biến `Bike obj = new Honda3();` có kiểu tham chiếu là `Bike`, nên `obj.speedlimit` lấy giá trị của lớp `Bike` là `90`."
+    "explanation": "Đa hình runtime chỉ áp dụng cho phương thức, không áp dụng cho thuộc tính. `Bike obj = new Honda3()` lấy `speedlimit` của kiểu tham chiếu `Bike` là `90`."
   },
   {
     "id": 67,
@@ -7841,7 +7841,7 @@
     "correctAnswers": [
       "B"
     ],
-    "explanation": "`s1 == s2` là `true` (cùng trỏ literal `\"Java\"` trong String Pool). `s1 == s3` là `false` vì `new String(...)` tạo object mới trên Heap. `s1.equals(s3)` là `true` và `s1.compareTo(s3)` là `0` vì nội dung giống hệt nhau."
+    "explanation": "`s1 == s2` là `true` (cùng String Pool); `s1 == s3` là `false` (`new String` trên Heap); `equals` là `true` và `compareTo` là `0` vì cùng nội dung."
   },
   {
     "id": 68,
@@ -7983,7 +7983,7 @@
       "B",
       "C"
     ],
-    "explanation": "Để một lớp thường (không `abstract`) kế thừa interface `A`, lớp đó phải dùng từ khóa `implements` (không phải `implement` hay `extends`) và cài đặt đầy đủ cả hai phương thức `pt1(int m)` và `pt2(int n)` (thứ tự khai báo không quan trọng)."
+    "explanation": "Lớp thường cài đặt interface phải dùng `implements` (không dùng `implement` hay `extends`) và định nghĩa đủ `pt1(int m)` và `pt2(int n)` (B, C đúng)."
   },
   {
     "id": 73,
@@ -8049,7 +8049,7 @@
     "correctAnswers": [
       "A"
     ],
-    "explanation": "Khai báo `public interface A { int a(); }` là đúng cú pháp vì phương thức trong interface chỉ cần chữ ký (không có thân `{}`). Phương án B sai vì biến `int a;` trong interface là hằng `final` nên bắt buộc phải gán giá trị khởi tạo; C sai vì top-level interface không được `private`."
+    "explanation": "Cú pháp chuẩn là `public interface A { int a(); }`. B sai vì biến `int a;` trong interface phải gán hằng giá trị; C sai vì top-level interface không được `private`."
   },
   {
     "chapter": "Java Cuối kỳ — Luồng I/O & File",
@@ -8057,7 +8057,7 @@
     "title": "Câu 75: Những phương thức nào sau đây thuộc lớp InputStreamReader? (nhiều đáp án)",
     "code": null,
     "image": null,
-    "isMultiple": true,
+    "isMultiple": false,
     "options": [
       {
         "label": "A",
@@ -8079,7 +8079,7 @@
     "correctAnswers": [
       "A"
     ],
-    "explanation": "InputStreamReader là một lớp dùng để chuyển đổi byte stream thành character stream (thường dùng với System.in hoặc đọc dữ liệu từ file nhị phân sang ký tự). Các phương thức thường dùng trong InputStreamReader: int read() – Đọc 1 ký tự từ luồng đầu vào, trả về mã Unicode (hoặc -1 nếu hết luồng). int read(char[] cbuf, int offset, int length) – Đọc một mảng ký tự. void close() – Đóng luồng và giải phóng tài nguyên. Phân tích từng lựa chọn: read() → ✅ ĐÚNG → read() là phương thức có trong InputStreamReader, dùng để đọc",
+    "explanation": "`InputStreamReader` dùng để đọc luồng ký tự nên có phương thức `read()`. Các hàm `write()`, `getBuffer()`, `getString()` không thuộc lớp này.",
     "proofImage": null,
     "id": 75,
     "originalId": 75,
@@ -8113,7 +8113,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "❌ ItemEvent — SAI Xảy ra khi trạng thái của một mục được chọn/thay đổi, thường dùng với: Checkbox Choice (combo box) List (khi chọn, không phải double click) checkbox.addItemListener(e -> { ... }); // Dùng cho chọn/bỏ chọn ❌ TextEvent — SAI Dùng để bắt sự thay đổi nội dung của văn bản (text) trong TextArea, TextField Không liên quan đến phím Enter hay click. ✅ ActionEvent — ĐÚNG Xảy ra khi có một hành động cụ thể từ người dùng: Click nút (Button)",
+    "explanation": "Double click mục trong `List` hoặc nhấn Enter trong `TextField` đều phát sinh sự kiện hành động `ActionEvent` (khác với `ItemEvent` khi chọn/bỏ chọn mục).",
     "proofImage": null,
     "id": 76,
     "originalId": 76,
@@ -8147,7 +8147,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "suspend() là gì? suspend() là một phương thức cũ trong Java (Thread class), dùng để tạm dừng (pause) một luồng đang chạy. Tuy nhiên, nó đã bị deprecated (không khuyến khích dùng) từ Java 1.2 vì có thể gây deadlock. Phân tích từng đáp án: notify() → ❌ SAI Dùng trong kỹ thuật đồng bộ hóa với wait(), chứ không phải với suspend(). Chỉ đánh thức một luồng đang chờ trong wait(). notifyAll() → ❌ SAI Giống notify(), nhưng đánh thức tất cả các luồng đang chờ trong wait(). Vẫn không dùng để tiếp tục luồng bị suspend. resume(",
+    "explanation": "Luồng bị tạm dừng bởi `suspend()` được tiếp tục lại bằng `resume()` (cặp phương thức cũ đã deprecated). `notify()`/`notifyAll()` chỉ dùng với `wait()`.",
     "proofImage": null,
     "id": 77,
     "originalId": 77,
@@ -8215,7 +8215,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "Phân tích: start() là phương thức dùng để bắt đầu một luồng mới trong Java. Một luồng chỉ được khởi động một lần duy nhất bằng start(). Nếu gọi start() lần thứ hai trên cùng một đối tượng Thread, sẽ gây ra lỗi: Exception in thread \"main\" java.lang.IllegalThreadStateException Code: Dòng t1.start(); đầu tiên sẽ bắt đầu luồng và in \"running...\". Dòng t1.start(); lần thứ hai sẽ gây ra ngoại lệ vì bạn không thể khởi động lại một luồng đã chạy xong hoặc đang chạy. Phân tích từng lựa chọn: \"running...\" → Sai: chỉ đúng nếu",
+    "explanation": "Một đối tượng `Thread` chỉ được gọi `start()` tối đa 1 lần. Gọi `t1.start()` lần thứ hai sẽ ném ngoại lệ `IllegalThreadStateException` lúc chạy.",
     "proofImage": null,
     "id": 79,
     "originalId": 79,
@@ -8249,7 +8249,7 @@
     "correctAnswers": [
       "B"
     ],
-    "explanation": "Code: public class MyAr { public static void main(String argv[]) { // Tạo mảng gồm 5 phần tử kiểu int: // Chỉ số (index) hợp lệ: 0 đến 4 int[] i = new int[5]; // Thử truy cập phần tử ở chỉ số 5 (i[5]) // ⚠️ Nhưng chỉ số 5 là **ngoài phạm vi mảng** System.out.println(i[5]); // → Gây lỗi lúc chạy chương trình } } Phân tích từng lựa chọn:",
+    "explanation": "Mảng `new int[5]` chỉ có chỉ số `0..4`. Truy cập `i[5]` vượt quá giới hạn mảng nên ném `ArrayIndexOutOfBoundsException` tại runtime.",
     "proofImage": null,
     "id": 80,
     "originalId": 80,
@@ -8285,9 +8285,11 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "B",
+      "E"
     ],
-    "explanation": "Lớp `java.awt.Label` có các constructor chuẩn gồm `Label()`, `Label(String text)` và `Label(String text, int alignment)` (trong bộ đề chuẩn chọn `Label()` là phương án đại diện đúng).",
+    "explanation": "Lớp `java.awt.Label` có 3 constructor chuẩn: `Label()`, `Label(String text)` và `Label(String text, int alignment)`. C và D không tồn tại.",
     "proofImage": null,
     "id": 81,
     "originalId": 81,
@@ -8296,7 +8298,7 @@
   {
     "chapter": "Java Cuối kỳ — Ngoại lệ (Exception)",
     "chapterTag": "Java CK: Exception",
-    "title": "Câu 82: Tạo Label có văn bản và thiết lập kiểu căn lề (alignment)\nCác giá trị alignment có thể là:\nLabel.LEFT\nLabel.CENTER\nLabel.RIGHT\nUnhandled unchecked exceptions:",
+    "title": "Câu 82: Unhandled unchecked exceptions:",
     "code": null,
     "image": null,
     "isMultiple": false,
@@ -8321,7 +8323,7 @@
     "correctAnswers": [
       "A"
     ],
-    "explanation": "Exception trong Java là gì? Exception là lỗi xảy ra trong quá trình chạy chương trình (runtime). Java chia exceptions thành 2 loại lớn: Loại Tên gọi Bắt buộc xử lý? Checked Exception Kiểm tra tại compile-time Bắt buộc dùng try-catch hoặc throws Unchecked Exception Kiểm tra tại runtime (thời gian chạy) Không bắt buộc xử lý Giới thiệu về Unchecked exceptions:",
+    "explanation": "Unchecked exception (lỗi runtime như `NullPointerException`) không bắt buộc xử lý lúc biên dịch; nếu không bắt bằng `try-catch`, nó sẽ làm chương trình dừng đột ngột (terminate).",
     "proofImage": null,
     "id": 82,
     "originalId": 82,
@@ -8353,9 +8355,10 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "C"
     ],
-    "explanation": "Trong `java.awt.FlowLayout`, `new FlowLayout(FlowLayout.RIGHT)` là một constructor hợp lệ dùng hằng số tĩnh `FlowLayout.RIGHT` để căn lề phải các thành phần (không dùng `new Layout(...)` hay `new FlowLayout.RIGHT()`).",
+    "explanation": "`FlowLayout` có các constructor hợp lệ `new FlowLayout()` và `new FlowLayout(FlowLayout.RIGHT)`. B (`new Layout`) và D (`new FlowLayout.RIGHT()`) sai cú pháp.",
     "proofImage": null,
     "id": 83,
     "originalId": 83,
@@ -8387,9 +8390,11 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "B",
+      "D"
     ],
-    "explanation": "Lớp `java.awt.GridLayout` hỗ trợ constructor mặc định `GridLayout()` (tạo lưới 1 hàng, nhiều cột tùy số thành phần), bên cạnh `GridLayout(int rows, int cols)` và `GridLayout(int rows, int cols, int hgap, int vgap)`.",
+    "explanation": "`GridLayout` hỗ trợ constructor không tham số `GridLayout()`, 2 tham số `(rows, cols)` và 4 tham số `(rows, cols, hgap, vgap)`. C (3 tham số) không tồn tại.",
     "proofImage": null,
     "id": 84,
     "originalId": 84,
@@ -8423,7 +8428,7 @@
     "correctAnswers": [
       "B"
     ],
-    "explanation": "BorderLayout là bộ quản lý bố cục (layout manager) thuộc java.awt. Nó chia vùng chứa thành 5 vùng (regions) chính. CENTER là vùng lớn nhất, và bắt buộc phải có nếu muốn layout hợp lý. Mỗi vùng chỉ chứa 1 component duy nhất. Nếu không đặt component vào một vùng nào đó → vùng đó sẽ bỏ trống.",
+    "explanation": "`BorderLayout` chia vùng chứa thành đúng **5** vùng: `NORTH`, `SOUTH`, `EAST`, `WEST` và `CENTER`.",
     "proofImage": null,
     "id": 85,
     "originalId": 85,
@@ -8455,9 +8460,10 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "B"
     ],
-    "explanation": "Lớp `BufferedInputStream` (trong đề ghi `BufferInputStream`) nhận một `InputStream` (như `FileInputStream`) và tùy chọn kích thước bộ đệm `int size`, không nhận `OutputStream` hay `RandomAccessFile`.",
+    "explanation": "`BufferedInputStream` nhận đối số đầu vào là `InputStream` (như `FileInputStream`) và tùy chọn kích thước đệm `int size`. C (`FileOutputStream`) và D (`RandomAccessFile`) sai kiểu.",
     "proofImage": null,
     "id": 86,
     "originalId": 86,
@@ -8487,7 +8493,7 @@
     "correctAnswers": [
       "A"
     ],
-    "explanation": "BorderLayout là trình quản lý bố cục (layout manager) trong Java AWT (thuộc java.awt package). Nó chia container (khung giao diện) thành 5 vùng (regions) chính: Các đáp án sai: NORTH, EAST, SOUTH, WEST, MIDDLE + MIDDLE ❌ không tồn tại trong BorderLayout UPPER, BOTTOM, MIDDLE, LEFT, RIGHT + ❌ Không phải tên hằng số trong Java AWT + UPPER, BOTTOM, MIDDLE → không hợp lệ",
+    "explanation": "5 hằng số vùng chuẩn của `BorderLayout` là `NORTH`, `EAST`, `SOUTH`, `WEST`, `CENTER` (không có `MIDDLE`, `UPPER`, `BOTTOM`).",
     "proofImage": null,
     "id": 87,
     "originalId": 87,
@@ -8519,9 +8525,11 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "C",
+      "D"
     ],
-    "explanation": "`FlowLayout()` là hàm tạo lập mặc định của lớp `FlowLayout` (căn giữa, khoảng cách ngang/dọc mặc định 5px) để sắp xếp các thành phần giao diện theo dòng.",
+    "explanation": "`FlowLayout` có 3 constructor chuẩn: `FlowLayout()`, `FlowLayout(int align)` và `FlowLayout(int align, int hgap, int vgap)`. B sai tham số.",
     "proofImage": null,
     "id": 88,
     "originalId": 88,
@@ -8555,7 +8563,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "Panel là gì? Panel là container cơ bản trong Java AWT, dùng để chứa các thành phần giao diện khác như: Button, TextField, Label, v.v. Khi tạo Panel, nếu không set layout, Java sẽ tự động dùng FlowLayout: Là layout xếp các component theo dòng, từ trái sang phải Khi không đủ chỗ trên một dòng → xuống dòng mới Căn giữa theo mặc định Phân tích các đáp án khác: Tên biến nào sau đây hợp lệ ? case Tất cả đều sai 1MyNumber Int char",
+    "explanation": "Trong Java AWT, `Panel` sử dụng `FlowLayout` làm trình quản lý bố cục mặc định (xếp thành phần từ trái sang phải, tự xuống dòng).",
     "proofImage": null,
     "id": 89,
     "originalId": 89,
@@ -8591,9 +8599,11 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "C",
+      "D"
     ],
-    "explanation": "Lớp `ByteArrayOutputStream` trong `java.io` có phương thức `reset()` để đặt lại bộ đếm về 0 (tái sử dụng buffer), cùng với `size()` và `writeTo(OutputStream)`.",
+    "explanation": "`ByteArrayOutputStream` có `reset()`, `size()` và `writeTo(OutputStream)`. Lớp này dùng `write(int)` và `toByteArray()`, không có `writeByte()` hay `getBytes()`.",
     "proofImage": null,
     "id": 90,
     "originalId": 90,
@@ -8627,7 +8637,7 @@
     "correctAnswers": [
       "C"
     ],
-    "explanation": "String – ❌ Sai String là lớp đại diện cho chuỗi ký tự trong Java. Nó không liên quan gì đến hệ thống lỗi (exception handling). Không thể ném (throw) hay bắt (catch) một String Error – ❌ Sai Error là một lớp con của Throwable. Nó đại diện cho những lỗi nghiêm trọng xảy ra tại runtime (ví dụ: lỗi bộ nhớ, lỗi JVM). Bạn không nên bắt (catch) Error trong hầu hết các trường hợp. Tuy là lớp dùng cho lỗi, nhưng không phải lớp cơ sở. Nó chỉ là một nhánh con của Throwable. Throwable – ✅ Đúng Đây là lớp cha trực tiếp của toàn",
+    "explanation": "`Throwable` là lớp cha gốc của toàn bộ hệ thống lỗi và ngoại lệ trong Java (gồm hai nhánh con trực tiếp là `Error` và `Exception`).",
     "proofImage": null,
     "id": 91,
     "originalId": 91,
@@ -8661,7 +8671,7 @@
     "correctAnswers": [
       "B"
     ],
-    "explanation": "\" _____là vùng nhớ chia sẻ giữa các Thread\" Heap (bộ nhớ heap) là vùng nhớ được chia sẻ giữa nhiều thread trong Java. Đây là nơi các đối tượng (objects) được lưu trữ. Vì là vùng nhớ chung, nên các Thread có thể truy cập cùng một đối tượng, dẫn đến cần kiểm soát đồng bộ (synchronization). Ngược lại: Stack là vùng nhớ riêng biệt cho từng thread, dùng để lưu các biến cục bộ, lời gọi hàm. \"Hàm ______ được gọi mỗi lần trước khi đối tượng được thu gom rác.\"",
+    "explanation": "**Heap** là vùng nhớ lưu đối tượng dùng chung giữa các Thread; phương thức **`finalize()`** được GC gọi trước khi thu gom đối tượng.",
     "proofImage": null,
     "id": 92,
     "originalId": 92,
@@ -8693,9 +8703,10 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "B"
     ],
-    "explanation": "Lớp `java.io.File` có constructor hợp lệ `File(String pathname)` (và `File(String parent, String child)`). `RandomAccessFile` đòi hỏi 2 tham số `(File, String mode)` nên C sai.",
+    "explanation": "Lớp `java.io.File` có constructor `File(String path)` và `File(String path, String name)`. `RandomAccessFile` cần 2 tham số `(File, mode)` nên C sai; D sai kiểu.",
     "proofImage": null,
     "id": 93,
     "originalId": 93,
@@ -8729,7 +8740,7 @@
     "correctAnswers": [
       "B"
     ],
-    "explanation": "finally trong Java: finally là một khối (clause) trong cấu trúc xử lý ngoại lệ (try-catch-finally) của Java, và có đặc điểm rất quan trọng: finally luôn được thực thi sau khi khối try và catch kết thúc – bất kể có ngoại lệ hay không, hoặc ngoại lệ có được bắt hay không. Cấu trúc tổng quát: try { // code có thể gây lỗi } catch (ExceptionType e) { // xử lý lỗi nếu có } finally { // luôn chạy, dùng để đóng tài nguyên, dọn dẹp, giải phóng bộ nhớ, v.v. } Phân tích từng lựa chọn: Are executed only after a try block execu",
+    "explanation": "Khối `finally` luôn được thực thi sau khi khối `try` (và `catch` nếu có) kết thúc, bất kể ngoại lệ có xảy ra hay không.",
     "proofImage": null,
     "id": 94,
     "originalId": 94,
@@ -8765,9 +8776,11 @@
       }
     ],
     "correctAnswers": [
-      "B"
+      "B",
+      "C",
+      "E"
     ],
-    "explanation": "Lớp `java.io.RandomAccessFile` cung cấp phương thức `seek(long pos)` để di chuyển con trỏ đọc/ghi tới vị trí byte bất kỳ trong tập tin.",
+    "explanation": "`RandomAccessFile` có `seek(long)` để nhảy vị trí, `getFilePointer()` lấy vị trí hiện tại và `length()` lấy kích thước file. `peek()` và `find()` không tồn tại.",
     "proofImage": null,
     "id": 95,
     "originalId": 95,
@@ -8811,9 +8824,12 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "B",
+      "D",
+      "F"
     ],
-    "explanation": "Lớp `java.awt.Container` cung cấp phương thức cơ bản `Component add(Component comp)` để thêm một thành phần giao diện vào container.",
+    "explanation": "Lớp `Container` hỗ trợ `add(Component)`, `add(Component, int index)`, `add(Component, Object constraints)` và `add(Component, Object constraints, int index)`.",
     "proofImage": null,
     "id": 96,
     "originalId": 96,
@@ -8853,9 +8869,13 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "B",
+      "D",
+      "E",
+      "F"
     ],
-    "explanation": "Trong các thành phần giao diện GUI (AWT/Swing), `Containers` (như `Panel`, `Frame`) là thành phần nền tảng chứa các điều khiển khác; các tên viết thường như `textfields`, `dropdownList` không phải tên lớp chuẩn trong Java.",
+    "explanation": "Các thành phần GUI cơ bản trong AWT gồm `Containers`, `TextField`, `Label`, `TextArea` và `Dialog` (Java AWT dùng `Choice`, không có `dropdownList`).",
     "proofImage": null,
     "id": 97,
     "originalId": 97,
@@ -8867,7 +8887,7 @@
     "title": "Câu 98: Lớp nào là lớp luồng I/O?",
     "code": null,
     "image": null,
-    "isMultiple": false,
+    "isMultiple": true,
     "options": [
       {
         "label": "A",
@@ -8891,9 +8911,11 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "C",
+      "D"
     ],
-    "explanation": "`System.out` (kiểu `PrintStream`) là đối tượng luồng xuất chuẩn (Standard Output Stream) dùng để ghi dữ liệu ra console trong gói `java.io` / `java.lang.System`.",
+    "explanation": "Lớp `System` cung cấp 3 luồng I/O chuẩn: `System.in` (nhập), `System.out` (xuất) và `System.err` (lỗi). `System.console` là phương thức, `System.stream` không tồn tại.",
     "proofImage": null,
     "id": 98,
     "originalId": 98,
@@ -8905,7 +8927,7 @@
     "title": "Câu 99: Các constructor thường được sử dụng của lớp Thread",
     "code": null,
     "image": null,
-    "isMultiple": false,
+    "isMultiple": true,
     "options": [
       {
         "label": "A",
@@ -8929,9 +8951,12 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "B",
+      "C",
+      "D"
     ],
-    "explanation": "Lớp `java.lang.Thread` có các constructor chuẩn: `Thread()`, `Thread(String name)`, `Thread(Runnable target)`, `Thread(Runnable target, String name)` (tham số `Runnable` đứng trước `String`).",
+    "explanation": "`Thread` có 4 constructor phổ biến: `Thread()`, `Thread(String)`, `Thread(Runnable)`, `Thread(Runnable, String)`. Thứ tự `(String, Runnable)` ở E là sai.",
     "proofImage": null,
     "id": 99,
     "originalId": 99,
@@ -8971,9 +8996,12 @@
       }
     ],
     "correctAnswers": [
-      "B"
+      "B",
+      "D",
+      "E",
+      "F"
     ],
-    "explanation": "`ItemEvent` phát sinh khi trạng thái chọn của một mục thay đổi, điển hình là trên `List`, `Choice`, `Checkbox` và `CheckboxMenuItem` (trong bộ đề chọn `List` là nguồn chuẩn).",
+    "explanation": "`ItemEvent` phát sinh khi chọn/bỏ chọn mục trên `List`, `Choice`, `Checkbox`, `CheckboxMenuItem`. `Button` và `TextField` phát sinh `ActionEvent`/`TextEvent`.",
     "proofImage": null,
     "id": 100,
     "originalId": 100,
@@ -9013,9 +9041,11 @@
       }
     ],
     "correctAnswers": [
-      "A"
+      "A",
+      "C",
+      "D"
     ],
-    "explanation": "Phương thức `void remove(int index)` của `Container` dùng để xóa thành phần giao diện tại vị trí chỉ số `index` khỏi container.",
+    "explanation": "`Container` xóa thành phần bằng `remove(int index)`, `remove(Component comp)` hoặc xóa hết bằng `removeAll()`. Các hàm truyền `Container` vào tham số đều sai.",
     "proofImage": null,
     "id": 101,
     "originalId": 101,
@@ -9049,7 +9079,7 @@
     "correctAnswers": [
       "A"
     ],
-    "explanation": "RandomAccessFile là gì? Là một lớp trong Java dùng để đọc và ghi dữ liệu vào file tại bất kỳ vị trí nào trong file (random access). Khác với FileReader, BufferedReader hay FileWriter, lớp này hỗ trợ cả đọc lẫn ghi và có thể nhảy đến bất kỳ byte nào trong file. Cú pháp khởi tạo hợp lệ: RandomAccessFile raf = new RandomAccessFile(\"tên_file\", \"chế_độ\"); tên_file: chuỗi tên file hoặc đối tượng File chế_độ: \"r\" (chỉ đọc) hoặc \"rw\" (đọc và ghi) Phân tích từng lựa chọn: RandomAccessFile ra = new RandomAccessFile(new DataI",
+    "explanation": "`RandomAccessFile(String name, String mode)` với mode `\"rw\"` là đúng cú pháp. B sai đối số, C thiếu mode, D thiếu dấu ngoặc đóng `)`.",
     "proofImage": null,
     "id": 102,
     "originalId": 102,
@@ -22670,7 +22700,7 @@
       const numCorrect = (q.correctAnswers && q.correctAnswers.length) ? q.correctAnswers.length : 1;
       let promptText = '';
       if (numCorrect > 1) {
-        promptText = `Chọn đúng ${numCorrect} đáp án:`;
+        promptText = `Chọn nhiều đáp án đúng:`;
       } else {
         promptText = `Chọn 1 đáp án đúng nhất:`;
       }
@@ -22703,7 +22733,7 @@
                 <span>Gợi ý</span>
               </button>` : ''}
               <span class="options-count-badge ${numCorrect > 1 ? 'is-multi' : ''}">
-                ${numCorrect > 1 ? `${numCorrect} đáp án đúng` : '1 đáp án đúng'}
+                ${numCorrect > 1 ? 'Nhiều đáp án' : '1 đáp án đúng'}
               </span>
             </div>
           </div>
@@ -23363,7 +23393,7 @@
           <div class="explanation-tags-row">
             <span class="explanation-chapter-tag">${escapeHtml(q.chapterTag || q.chapter || 'Kiến thức cốt lõi')}</span>
             <span class="explanation-count-badge ${numCorrect > 1 ? 'is-multi' : ''}">
-              ${numCorrect > 1 ? `Đa đáp án (${numCorrect} lựa chọn)` : 'Đơn đáp án (1 lựa chọn)'}
+              ${numCorrect > 1 ? 'Đa đáp án (Nhiều lựa chọn)' : 'Đơn đáp án (1 lựa chọn)'}
             </span>
           </div>
           <h3 class="explanation-question-title">${escapeHtml(q.title)}</h3>
@@ -23377,7 +23407,7 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
-              <span>Đáp án chính xác (${numCorrect} đáp án):</span>
+              <span>${numCorrect > 1 ? 'Các đáp án chính xác:' : 'Đáp án chính xác (1 đáp án):'}</span>
             </div>
             <div class="explanation-correct-list">
               ${correctOptionsHtml}
