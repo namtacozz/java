@@ -3195,33 +3195,45 @@
     }
 
     /* Persistent Ki Aura (Combo 2x -> 6x+) */
+    .question-card {
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
     .question-card.vfx-aura-lv1 {
-      border-color: var(--accent-border);
-      box-shadow: 0 0 0 3px var(--focus);
+      border-color: var(--ok);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--ok) 22%, transparent), 0 6px 20px -4px color-mix(in srgb, var(--ok) 18%, transparent);
     }
 
     .question-card.vfx-aura-lv2 {
-      border-color: var(--ok);
-      animation: vfxAuraPulse 1.4s ease-in-out infinite;
+      border-color: var(--honey);
+      animation: vfxAuraPulse 1.5s ease-in-out infinite;
     }
 
     .question-card.vfx-aura-lv3 {
-      border-color: var(--accent);
-      animation: vfxAuraPulseMax 0.9s ease-in-out infinite;
+      border-color: var(--peach);
+      animation: vfxAuraPulseMax 1s ease-in-out infinite;
     }
 
     @keyframes vfxAuraPulse {
-      0%, 100% { }
-      50% { }
+      0%, 100% {
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--honey) 30%, transparent), 0 8px 24px -4px color-mix(in srgb, var(--ok) 24%, transparent);
+      }
+      50% {
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--honey) 45%, transparent), 0 10px 30px -2px color-mix(in srgb, var(--honey) 34%, transparent);
+      }
     }
 
     @keyframes vfxAuraPulseMax {
-      0%, 100% { }
-      50% { }
+      0%, 100% {
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--peach) 36%, transparent), 0 8px 28px -4px color-mix(in srgb, var(--honey) 32%, transparent);
+      }
+      50% {
+        box-shadow: 0 0 0 5px color-mix(in srgb, var(--honey) 52%, transparent), 0 12px 38px 0 color-mix(in srgb, var(--peach) 42%, transparent);
+      }
     }
 
     .progress-bar-fill.vfx-aura-bar {
-      box-shadow: none;
+      box-shadow: 0 0 10px color-mix(in srgb, var(--ok) 45%, transparent);
       filter: brightness(1.08);
     }
 
@@ -3230,8 +3242,12 @@
     }
 
     @keyframes vfxBtnCharged {
-      0%, 100% { }
-      50% { }
+      0%, 100% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--honey) 40%, transparent);
+      }
+      50% {
+        box-shadow: 0 0 0 6px color-mix(in srgb, var(--honey) 0%, transparent), 0 0 16px color-mix(in srgb, var(--honey) 45%, transparent);
+      }
     }
 
     /* Floating Combo HUD */
@@ -3247,13 +3263,13 @@
       padding: 6px 14px;
       border-radius: var(--radius-full);
       background: var(--bg-card);
-      border: 2px solid var(--accent);
-      color: var(--accent-text);
+      border: 2px solid var(--ok);
+      color: var(--ok);
       font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.04em;
-      box-shadow: none;
+      box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--ok) 28%, transparent);
     }
 
     .vfx-combo-hud.is-visible {
@@ -3261,17 +3277,17 @@
     }
 
     .vfx-combo-hud.is-lv2 {
-      border-color: var(--ok);
-      background: var(--ok-soft);
-      color: var(--ok);
-      box-shadow: none;
+      border-color: var(--honey);
+      background: var(--threshold);
+      color: var(--cal-amber);
+      box-shadow: 0 4px 16px -2px color-mix(in srgb, var(--honey) 38%, transparent);
     }
 
     .vfx-combo-hud.is-lv3 {
-      border-color: var(--warn);
+      border-color: var(--peach);
       background: var(--warn-bg);
-      color: var(--warn);
-      box-shadow: none;
+      color: var(--cal-peach);
+      box-shadow: 0 4px 20px -2px color-mix(in srgb, var(--peach) 48%, transparent);
     }
 
     .vfx-combo-hud.is-pop {
@@ -12202,6 +12218,18 @@
       {
         "label": "A",
         "text": "Mức độ rủi ro = Xác suất (Probability) x Ảnh hưởng (Impact)."
+      },
+      {
+        "label": "B",
+        "text": "Mức độ rủi ro = Chi phí đầu tư (Capex) - Chi phí vận hành (Opex)."
+      },
+      {
+        "label": "C",
+        "text": "Mức độ rủi ro = Số lượng nhân sự + Số lượng tính năng."
+      },
+      {
+        "label": "D",
+        "text": "Mức độ rủi ro = Ngân sách dự án / Thời gian thực hiện."
       }
     ],
     "correctAnswers": [
@@ -13430,39 +13458,23 @@
     "options": [
       {
         "label": "A",
-        "text": "Mức độ rủi ro"
+        "text": "Mức độ rủi ro = Chi phí đầu tư (Capex) - Chi phí vận hành (Opex)."
       },
       {
         "label": "B",
-        "text": "Chi phí đầu tư (Capex) - Chi phí vận hành (Opex)."
+        "text": "Mức độ rủi ro = Xác suất (Probability) x Ảnh hưởng (Impact)."
       },
       {
         "label": "C",
-        "text": "Mức độ rủi ro"
+        "text": "Mức độ rủi ro = Số lượng nhân sự + Số lượng tính năng."
       },
       {
         "label": "D",
-        "text": "Xác suất (Probability) x Ảnh hưởng (Impact)."
-      },
-      {
-        "label": "E",
-        "text": "Mức độ rủi ro"
-      },
-      {
-        "label": "F",
-        "text": "Số lượng nhân sự + Số lượng tính năng."
-      },
-      {
-        "label": "G",
-        "text": "Ngân sách dự án / Thời gian thực hiện."
-      },
-      {
-        "label": "H",
-        "text": "Mức độ rủi ro"
+        "text": "Mức độ rủi ro = Ngân sách dự án / Thời gian thực hiện."
       }
     ],
     "correctAnswers": [
-      "D"
+      "B"
     ],
     "explanation": "Mức độ rủi ro tổng thể (Overall exposure) trong phân tích định tính được tính bằng công thức: Xác suất (Probability) × Ảnh hưởng (Impact).",
     "proofImage": null
@@ -21545,52 +21557,11 @@
       };
     })();
 
-    // Success Confetti Particles Burst
+    // Success Confetti Particles Burst (delegates to AnimeVFX so it respects VFX level & reduced motion)
     function triggerConfettiBurst(originElem) {
-      const rect = originElem ? originElem.getBoundingClientRect() : null;
-      const startX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-      const startY = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
-
-      const container = document.createElement('div');
-      container.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
-      document.body.appendChild(container);
-
-      const colors = ['#10B981', '#34D399', '#F59E0B', '#E0562D', '#3B82F6', '#8B5CF6'];
-      const count = 16;
-
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement('div');
-        const angle = (i / count) * 2 * Math.PI + (Math.random() * 0.4 - 0.2);
-        const distance = 50 + Math.random() * 65;
-        const destX = Math.cos(angle) * distance;
-        const destY = Math.sin(angle) * distance - 25;
-        const color = colors[i % colors.length];
-        const size = 6 + Math.random() * 5;
-
-        dot.style.cssText = `
-          position: fixed;
-          left: ${startX}px;
-          top: ${startY}px;
-          width: ${size}px;
-          height: ${size}px;
-          background: ${color};
-          border-radius: 50%;
-          pointer-events: none;
-          transform: translate(-50%, -50%) scale(0.6);
-          opacity: 1;
-          transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.65s ease-out;
-        `;
-        container.appendChild(dot);
-
-        requestAnimationFrame(() => {
-          dot.style.transform = `translate(calc(-50% + ${destX}px), calc(-50% + ${destY}px)) scale(1)`;
-          dot.style.opacity = '0';
-        });
+      if (typeof AnimeVFX !== 'undefined' && AnimeVFX.celebrationBurst) {
+        AnimeVFX.celebrationBurst(originElem, 1);
       }
-
-      setTimeout(() => {
-        container.remove();
-      }, 700);
     }
 
     // =========================================================================
@@ -21626,17 +21597,52 @@
       let canvas = null;
       let ctx = null;
       let rafId = null;
+      let lastTickTime = 0;
       let lastSliderPuffAt = 0;
       let lastInputSparkAt = 0;
       let auraEmberTimer = null;
       let holdChargeTimer = null;
 
+      const MAX_PARTICLES = 180;
       const particles = [];
       const rings = [];
       const bolts = [];
       const slashes = [];
       const words = [];
       const speedlines = [];
+
+      function pushParticle(pt) {
+        if (pt.kind === 'glyph' && pt.isAura) {
+          let auraCount = 0;
+          for (let i = 0; i < particles.length; i++) {
+            if (particles[i].kind === 'glyph' && particles[i].isAura) auraCount++;
+          }
+          if (auraCount >= 12) return;
+        }
+        if (particles.length >= MAX_PARTICLES) {
+          if (pt.kind === 'glyph' && pt.isAura) return;
+          particles.shift();
+        }
+        particles.push(pt);
+      }
+
+      function getThemeVfxColors() {
+        const rootStyle = getComputedStyle(document.documentElement);
+        const readVar = (name, fallback) => {
+          const val = rootStyle.getPropertyValue(name);
+          return val ? val.trim() || fallback : fallback;
+        };
+        const theme = document.documentElement.getAttribute('data-theme');
+        const dark = theme === 'dark' || (theme !== 'light' && !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
+        return {
+          ok: readVar('--ok', dark ? '#46C284' : '#2B8A56'),
+          honey: readVar('--honey', dark ? '#F2C14E' : '#F7CA63'),
+          peach: readVar('--peach', dark ? '#F0A070' : '#F2A679'),
+          bad: readVar('--bad', dark ? '#E85454' : '#C83A3A'),
+          ink: dark ? '#0A0A0A' : readVar('--ink', '#342923'),
+          paper: dark ? '#18181B' : readVar('--card', '#FFFDF8')
+        };
+      }
 
       function ensureCanvas() {
         if (!canvas) {
@@ -21743,7 +21749,7 @@
         for (let i = 0; i < count; i++) {
           const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
           const spd = 3.2 + Math.random() * 4.8;
-          particles.push({
+          pushParticle({
             kind: 'shard',
             x, y,
             vx: Math.cos(ang) * spd,
@@ -21755,6 +21761,114 @@
             color,
             life: 0,
             maxLife: 22 + Math.floor(Math.random() * 8)
+          });
+        }
+        wakeLoop();
+      }
+
+      function drawInkedText(ctxRef, text, color, fontSize = 28, themeColors = null) {
+        const tc = themeColors || getThemeVfxColors();
+        ctxRef.font = `900 ${fontSize}px "Nunito", "Inter", "Segoe UI", sans-serif`;
+        ctxRef.textAlign = 'center';
+        ctxRef.textBaseline = 'middle';
+
+        // Inked comic shadow
+        ctxRef.fillStyle = tc.ink;
+        ctxRef.fillText(text, Math.max(1.5, fontSize * 0.09), Math.max(1.5, fontSize * 0.09));
+
+        // Thick light + dark double stroke matching app's manga lettering
+        ctxRef.lineJoin = 'round';
+        ctxRef.strokeStyle = tc.paper;
+        ctxRef.lineWidth = Math.max(3.5, fontSize * 0.24);
+        ctxRef.strokeText(text, 0, 0);
+        ctxRef.strokeStyle = tc.ink;
+        ctxRef.lineWidth = Math.max(1.4, fontSize * 0.1);
+        ctxRef.strokeText(text, 0, 0);
+
+        ctxRef.fillStyle = color;
+        ctxRef.fillText(text, 0, 0);
+      }
+
+      function spawnAuraGlyph(rect, comboCount) {
+        if (!rect || rect.width <= 0 || rect.height <= 0) return;
+        const tc = getThemeVfxColors();
+        let glyphs, palette, minSize, maxSize;
+        if (comboCount >= 6) {
+          glyphs = ['ゴ', 'ド', 'メ', 'ラ', 'ッ'];
+          palette = [tc.peach, tc.honey, tc.ok];
+          minSize = 19;
+          maxSize = 25;
+        } else if (comboCount >= 4) {
+          glyphs = ['ゴ', 'ド', 'バ', 'チ'];
+          palette = [tc.honey, tc.ok];
+          minSize = 17;
+          maxSize = 22;
+        } else {
+          glyphs = ['キ', 'ラ', 'ド', 'ン'];
+          palette = [tc.ok, tc.honey];
+          minSize = 15;
+          maxSize = 19;
+        }
+
+        const isLeft = Math.random() < 0.5;
+        const offset = 12 + Math.random() * 16;
+        const sx = Math.max(18, Math.min(window.innerWidth - 18, isLeft ? rect.left - offset : rect.right + offset));
+        const sy = rect.top + rect.height * (0.18 + Math.random() * 0.68);
+        const fontSize = Math.round(minSize + Math.random() * (maxSize - minSize));
+
+        pushParticle({
+          kind: 'glyph',
+          isAura: true,
+          text: glyphs[Math.floor(Math.random() * glyphs.length)],
+          x: sx,
+          y: sy,
+          vx: (isLeft ? -1 : 1) * (0.12 + Math.random() * 0.22),
+          vy: -(0.55 + Math.random() * 0.5),
+          drag: 1,
+          g: 0,
+          rot: (Math.random() - 0.5) * 0.28,
+          vrot: (Math.random() - 0.5) * 0.015,
+          rumble: comboCount >= 4 ? (comboCount >= 6 ? 1.1 : 0.65) : 0.35,
+          fontSize,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          ink: tc.ink,
+          paper: tc.paper,
+          life: 0,
+          maxLife: 38 + Math.random() * 18
+        });
+        wakeLoop();
+      }
+
+      function spawnGlyphBurst(x, y, comboCount, isOverdrive) {
+        const tc = getThemeVfxColors();
+        const glyphs = ['キ', 'ラ', 'ッ', 'ド', 'ン', 'ゴ'];
+        const palette = comboCount >= 6
+          ? [tc.peach, tc.honey, tc.ok]
+          : (comboCount >= 3 ? [tc.honey, tc.ok] : [tc.ok, tc.honey]);
+        const count = isOverdrive ? (comboCount >= 6 ? 7 : (comboCount >= 3 ? 6 : 5)) : 4;
+
+        for (let i = 0; i < count; i++) {
+          const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1;
+          const spd = 2.6 + Math.random() * 3.4;
+          pushParticle({
+            kind: 'glyph',
+            isAura: false,
+            text: glyphs[i % glyphs.length],
+            x: x + (Math.random() - 0.5) * 24,
+            y: y + (Math.random() - 0.5) * 10,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.8,
+            drag: 0.93,
+            g: 0.08,
+            rot: (Math.random() - 0.5) * 0.36,
+            vrot: (Math.random() - 0.5) * 0.04,
+            rumble: 0,
+            fontSize: Math.round(16 + Math.random() * 6),
+            color: palette[i % palette.length],
+            ink: tc.ink,
+            paper: tc.paper,
+            life: 0,
+            maxLife: 24 + Math.random() * 10
           });
         }
         wakeLoop();
@@ -21858,11 +21972,16 @@
         flash._t = setTimeout(() => flash.classList.remove('is-flashing'), 110);
       }
 
-      function tick() {
+      function tick(now) {
         if (!ctx || !canvas) {
           rafId = null;
+          lastTickTime = 0;
           return;
         }
+        const ts = typeof now === 'number' ? now : performance.now();
+        const dt = lastTickTime ? Math.min(Math.max((ts - lastTickTime) / 16.6667, 0.35), 2.2) : 1;
+        lastTickTime = ts;
+
         const w = window.innerWidth;
         const h = window.innerHeight;
         ctx.clearRect(0, 0, w, h);
@@ -21870,8 +21989,8 @@
         // 1. Speedlines (radial manga burst)
         for (let i = speedlines.length - 1; i >= 0; i--) {
           const sl = speedlines[i];
-          sl.life++;
-          const p = sl.life / sl.maxLife;
+          sl.life += dt;
+          const p = Math.min(1, sl.life / sl.maxLife);
           ctx.save();
           ctx.globalAlpha = Math.max(0, 0.42 * (1 - p));
           sl.lines.forEach(ln => {
@@ -21894,8 +22013,8 @@
         // 2. Rings
         for (let i = rings.length - 1; i >= 0; i--) {
           const rg = rings[i];
-          rg.life++;
-          const p = rg.life / rg.maxLife;
+          rg.life += dt;
+          const p = Math.min(1, rg.life / rg.maxLife);
           const ease = 1 - Math.pow(1 - p, 3);
           const curR = rg.implode
             ? Math.max(2, rg.r + (rg.maxR - rg.r) * ease)
@@ -21914,8 +22033,8 @@
         // 2. Crescent Slashes
         for (let i = slashes.length - 1; i >= 0; i--) {
           const sl = slashes[i];
-          sl.life++;
-          const p = sl.life / sl.maxLife;
+          sl.life += dt;
+          const p = Math.min(1, sl.life / sl.maxLife);
           const ease = 1 - Math.pow(1 - p, 2);
           const cx = (sl.x1 + sl.x2) / 2;
           const cy = Math.min(sl.y1, sl.y2) - 42;
@@ -21942,8 +22061,8 @@
         // 3. Stepped Lightning Bolts
         for (let i = bolts.length - 1; i >= 0; i--) {
           const b = bolts[i];
-          b.life++;
-          if (b.life % 2 === 1) {
+          b.life += dt;
+          if (Math.floor(b.life) % 2 === 1) {
             for (let k = 1; k < b.pts.length - 1; k++) {
               b.pts[k].x += (Math.random() - 0.5) * 10;
               b.pts[k].y += (Math.random() - 0.5) * 10;
@@ -21968,17 +22087,40 @@
           if (b.life >= b.maxLife) bolts.splice(i, 1);
         }
 
-        // 4. Particles (puffs, wedges, cubes, shards, homing)
+        // 4. Particles (glyph, puffs, wedges, cubes, shards, homing)
         for (let i = particles.length - 1; i >= 0; i--) {
           const pt = particles[i];
-          pt.life++;
-          const p = pt.life / pt.maxLife;
+          pt.life += dt;
+          const p = Math.min(1, pt.life / pt.maxLife);
           ctx.save();
-          if (pt.kind === 'puff') {
-            pt.x += pt.vx;
-            pt.y += pt.vy;
-            pt.vx *= 0.92;
-            pt.vy *= 0.92;
+          if (pt.kind === 'glyph') {
+            const dragPow = pt.drag === 1 ? 1 : Math.pow(pt.drag, dt);
+            pt.vx *= dragPow;
+            pt.vy = pt.vy * dragPow + pt.g * dt;
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            pt.rot += pt.vrot * dt;
+
+            const fadeIn = pt.isAura ? (p < 0.18 ? p / 0.18 : 1) : (p < 0.12 ? p / 0.12 : 1);
+            const fadeOut = p > 0.65 ? Math.max(0, (1 - p) / 0.35) : 1;
+            const alpha = fadeIn * fadeOut;
+            const popScale = pt.isAura
+              ? (p < 0.18 ? 0.65 + (p / 0.18) * 0.35 : 1)
+              : (p < 0.2 ? 0.55 + (p / 0.2) * 0.55 : 1.1 - ((p - 0.2) / 0.8) * 0.25);
+            const rx = pt.rumble ? (Math.random() - 0.5) * pt.rumble : 0;
+            const ry = pt.rumble ? (Math.random() - 0.5) * pt.rumble : 0;
+
+            ctx.globalAlpha = alpha;
+            ctx.translate(pt.x + rx, pt.y + ry);
+            ctx.rotate(pt.rot);
+            ctx.scale(popScale, popScale);
+            drawInkedText(ctx, pt.text, pt.color, pt.fontSize, { ink: pt.ink, paper: pt.paper });
+          } else if (pt.kind === 'puff') {
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            const dragPow = Math.pow(0.92, dt);
+            pt.vx *= dragPow;
+            pt.vy *= dragPow;
             const rad = pt.r * (0.65 + p * 0.9) * (1 - Math.max(0, (p - 0.5) * 1.6));
             if (rad > 0.4) {
               ctx.globalAlpha = Math.max(0, 0.85 * (1 - p));
@@ -21991,10 +22133,11 @@
               ctx.stroke();
             }
           } else if (pt.kind === 'wedge') {
-            pt.x += pt.vx;
-            pt.y += pt.vy;
-            pt.vx *= 0.9;
-            pt.vy *= 0.9;
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            const dragPow = Math.pow(0.9, dt);
+            pt.vx *= dragPow;
+            pt.vy *= dragPow;
             ctx.globalAlpha = Math.max(0, 1 - p);
             ctx.translate(pt.x, pt.y);
             ctx.rotate(pt.ang);
@@ -22006,10 +22149,10 @@
             ctx.closePath();
             ctx.fill();
           } else if (pt.kind === 'cube') {
-            pt.x += pt.vx;
-            pt.y += pt.vy;
-            pt.vy += pt.g;
-            pt.rot += pt.vrot;
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            pt.vy += pt.g * dt;
+            pt.rot += pt.vrot * dt;
             ctx.globalAlpha = Math.max(0, 1 - p);
             ctx.translate(pt.x, pt.y);
             ctx.rotate(pt.rot);
@@ -22020,10 +22163,10 @@
             ctx.fillRect(-s / 2, -s / 2, s, s);
             ctx.strokeRect(-s / 2, -s / 2, s, s);
           } else if (pt.kind === 'shard') {
-            pt.x += pt.vx;
-            pt.y += pt.vy;
-            pt.vy += pt.g;
-            pt.rot += pt.vrot;
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            pt.vy += pt.g * dt;
+            pt.rot += pt.vrot * dt;
             ctx.globalAlpha = Math.max(0, 1 - p);
             ctx.translate(pt.x, pt.y);
             ctx.rotate(pt.rot);
@@ -22060,8 +22203,8 @@
         // 5. Inked Manga / Katakana Lettering
         for (let i = words.length - 1; i >= 0; i--) {
           const wd = words[i];
-          wd.life++;
-          const p = wd.life / wd.maxLife;
+          wd.life += dt;
+          const p = Math.min(1, wd.life / wd.maxLife);
           let sc = wd.scale;
           if (p < 0.18) {
             sc *= 0.4 + (p / 0.18) * 0.85;
@@ -22076,25 +22219,7 @@
           ctx.translate(wd.x, wd.y + dy);
           ctx.rotate(wd.rot);
           ctx.scale(sc, sc);
-          ctx.font = '900 28px "Inter", "Segoe UI", sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-
-          // Inked comic shadow
-          ctx.fillStyle = COLORS.ink;
-          ctx.fillText(wd.text, 3, 3);
-
-          // Thick white + dark double stroke
-          ctx.lineJoin = 'round';
-          ctx.strokeStyle = COLORS.paper;
-          ctx.lineWidth = 7;
-          ctx.strokeText(wd.text, 0, 0);
-          ctx.strokeStyle = COLORS.ink;
-          ctx.lineWidth = 2.8;
-          ctx.strokeText(wd.text, 0, 0);
-
-          ctx.fillStyle = wd.color;
-          ctx.fillText(wd.text, 0, 0);
+          drawInkedText(ctx, wd.text, wd.color, 28);
           ctx.restore();
 
           if (wd.life >= wd.maxLife) words.splice(i, 1);
@@ -22104,6 +22229,7 @@
           rafId = requestAnimationFrame(tick);
         } else {
           rafId = null;
+          lastTickTime = 0;
         }
       }
 
@@ -22204,19 +22330,31 @@
             holdChargeTimer = null;
           }
         },
+        celebrationBurst(originEl, comboCount = 1) {
+          if (level === 'off') return;
+          const c = getRectCenter(originEl);
+          const tc = getThemeVfxColors();
+          const isOverdrive = level === 'overdrive';
+          const isTier3 = comboCount >= 6;
+          const isTier2 = comboCount >= 3;
+
+          spawnRing(c.x, c.y, isTier3 ? tc.peach : (isTier2 ? tc.honey : tc.ok), isTier3 ? 104 : (isTier2 ? 92 : 78), isTier3 ? 4.5 : 3.5);
+          if (isTier2) {
+            spawnRing(c.x, c.y, tc.ok, isTier3 ? 70 : 58, 2.5);
+          }
+          spawnGlyphBurst(c.x, c.y, comboCount, isOverdrive);
+        },
         verifyCorrect(btnEl, comboCount) {
           if (level === 'off') return;
           const c = getRectCenter(btnEl);
           if (btnEl) btnEl.classList.remove('vfx-charged');
           pulseClass(btnEl, 'vfx-squash-pop', 270);
-          spawnRing(c.x, c.y, COLORS.ok, 88, 5);
-          spawnPuffs(c.x, c.y, 7, '#ECFDF5', 1.05);
-          spawnDebris(c.x, c.y, level === 'overdrive' ? 10 : 4, COLORS.ok);
+          this.celebrationBurst(btnEl, comboCount);
 
           if (level === 'overdrive') {
             triggerImpactFlash();
             SoundFX.impactBoom();
-            spawnSpeedlines(c.x, c.y, comboCount >= 5 ? COLORS.warn : COLORS.ok, comboCount >= 3 ? 36 : 26, 14);
+            spawnSpeedlines(c.x, c.y, comboCount >= 5 ? COLORS.warn : COLORS.ok, comboCount >= 3 ? 34 : 24, 14);
             screenPunch(comboCount >= 5);
             if (comboCount >= 5) {
               SoundFX.electricCrackle();
@@ -22288,16 +22426,19 @@
             pulseClass(hud, 'is-pop', 270);
           }
 
-          if (level === 'overdrive' && comboCount >= 3 && card) {
+          const shouldSpawnAuraGlyphs = (level === 'overdrive' && comboCount >= 2) || (level === 'sakuga' && comboCount >= 3);
+          if (shouldSpawnAuraGlyphs && card) {
+            const intervalMs = level === 'overdrive'
+              ? (comboCount >= 6 ? 300 : (comboCount >= 4 ? 380 : 460))
+              : 520;
             auraEmberTimer = setInterval(() => {
-              if (level !== 'overdrive' || !card) return;
-              const r = card.getBoundingClientRect();
-              if (r.width <= 0) return;
-              const sideX = Math.random() < 0.5 ? r.left + 8 : r.right - 8;
-              const sideY = r.top + Math.random() * r.height * 0.85;
-              const col = comboCount >= 6 ? COLORS.warn : (comboCount >= 4 ? COLORS.ok : COLORS.accent);
-              spawnWedges(sideX, sideY, 2, col, 0.52);
-            }, 280);
+              if (level === 'off' || document.hidden) return;
+              const liveCard = document.getElementById('question-card');
+              if (!liveCard) return;
+              const r = liveCard.getBoundingClientRect();
+              if (r.width <= 0 || r.bottom < 0 || r.top > window.innerHeight) return;
+              spawnAuraGlyph(r, comboCount);
+            }, intervalMs);
           }
         },
         breakAura(cardEl) {
@@ -23087,7 +23228,6 @@
       if (isCorrect) {
         correctCombo++;
         SoundFX.correct();
-        triggerConfettiBurst(document.getElementById('btn-main-action'));
         AnimeVFX.verifyCorrect(document.getElementById('btn-main-action'), correctCombo);
       } else {
         correctCombo = 0;
