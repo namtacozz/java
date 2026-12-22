@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 
   <style>
     /* ==========================================================================
@@ -3071,6 +3072,48 @@
       100% { opacity: 0; }
     }
 
+    #vfx-fever-frame {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2480;
+      opacity: 0;
+      transition: opacity 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    #vfx-fever-frame.is-fever-lv2 {
+      opacity: 1;
+      box-shadow: inset 0 0 42px color-mix(in srgb, var(--honey) 28%, transparent);
+    }
+
+    #vfx-fever-frame.is-fever-lv3 {
+      opacity: 1;
+      animation: vfxFeverBreath 1.4s ease-in-out infinite;
+    }
+
+    #vfx-fever-frame.is-fever-lv4 {
+      opacity: 1;
+      animation: vfxFeverGodlike 1.1s ease-in-out infinite;
+    }
+
+    @keyframes vfxFeverBreath {
+      0%, 100% {
+        box-shadow: inset 0 0 60px color-mix(in srgb, var(--peach) 36%, transparent), inset 0 0 16px color-mix(in srgb, var(--honey) 32%, transparent);
+      }
+      50% {
+        box-shadow: inset 0 0 78px color-mix(in srgb, var(--peach) 48%, transparent), inset 0 0 24px color-mix(in srgb, var(--honey) 44%, transparent);
+      }
+    }
+
+    @keyframes vfxFeverGodlike {
+      0%, 100% {
+        box-shadow: inset 0 0 72px color-mix(in srgb, var(--peach) 46%, transparent), inset 0 0 28px color-mix(in srgb, var(--lav) 42%, transparent);
+      }
+      50% {
+        box-shadow: inset 0 0 96px color-mix(in srgb, var(--honey) 54%, transparent), inset 0 0 36px color-mix(in srgb, var(--peach) 52%, transparent);
+      }
+    }
+
     #vfx-cutin-overlay {
       position: fixed;
       left: -4vw;
@@ -3095,6 +3138,20 @@
 
     #vfx-cutin-overlay.is-pass {
       border-color: var(--ok);
+    }
+
+    #vfx-cutin-overlay.is-fever {
+      border-top-width: 4px;
+      border-bottom-width: 4px;
+      border-color: var(--honey);
+      box-shadow: 0 0 28px color-mix(in srgb, var(--peach) 45%, transparent);
+    }
+
+    #vfx-cutin-overlay.is-godlike {
+      border-top-width: 4px;
+      border-bottom-width: 4px;
+      border-color: var(--lav);
+      box-shadow: 0 0 38px color-mix(in srgb, var(--lav) 52%, transparent);
     }
 
     #vfx-cutin-overlay.is-active {
@@ -3132,6 +3189,23 @@
 
     #vfx-cutin-overlay.is-pass .vfx-cutin-sub {
       color: var(--ok-soft);
+    }
+
+    #vfx-cutin-overlay.is-fever .vfx-cutin-title {
+      color: var(--honey);
+    }
+
+    #vfx-cutin-overlay.is-godlike .vfx-cutin-title {
+      font-size: clamp(26px, 4.6vw, 40px);
+      color: var(--lav);
+    }
+
+    #vfx-cutin-overlay.is-fever .vfx-cutin-sub {
+      color: var(--peach-soft);
+    }
+
+    #vfx-cutin-overlay.is-godlike .vfx-cutin-sub {
+      color: var(--sky-soft);
     }
 
     @keyframes vfxCutinSlam {
@@ -3214,6 +3288,36 @@
       animation: vfxAuraPulseMax 1s ease-in-out infinite;
     }
 
+    .question-card.vfx-aura-lv4 {
+      border-color: var(--peach);
+      animation: vfxAuraUnstoppable 0.9s ease-in-out infinite;
+    }
+
+    .question-card.vfx-aura-lv5 {
+      border-color: var(--lav);
+      animation: vfxAuraGodlike 0.85s ease-in-out infinite;
+    }
+
+    @keyframes vfxAuraUnstoppable {
+      0%, 100% {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--peach) 46%, transparent), 0 0 22px color-mix(in srgb, var(--honey) 38%, transparent), 0 14px 40px -2px color-mix(in srgb, var(--peach) 44%, transparent);
+      }
+      50% {
+        box-shadow: 0 0 0 6px color-mix(in srgb, var(--honey) 60%, transparent), 0 0 34px color-mix(in srgb, var(--peach) 52%, transparent), 0 16px 46px 0 color-mix(in srgb, var(--honey) 50%, transparent);
+      }
+    }
+
+    @keyframes vfxAuraGodlike {
+      0%, 100% {
+        border-color: var(--lav);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--lav) 48%, transparent), 0 0 28px color-mix(in srgb, var(--peach) 44%, transparent), 0 14px 46px 0 color-mix(in srgb, var(--honey) 44%, transparent);
+      }
+      50% {
+        border-color: var(--honey);
+        box-shadow: 0 0 0 7px color-mix(in srgb, var(--peach) 58%, transparent), 0 0 42px color-mix(in srgb, var(--lav) 56%, transparent), 0 18px 54px 2px color-mix(in srgb, var(--peach) 54%, transparent);
+      }
+    }
+
     @keyframes vfxAuraPulse {
       0%, 100% {
         box-shadow: 0 0 0 2px color-mix(in srgb, var(--honey) 30%, transparent), 0 8px 24px -4px color-mix(in srgb, var(--ok) 24%, transparent);
@@ -3290,16 +3394,36 @@
       box-shadow: 0 4px 20px -2px color-mix(in srgb, var(--peach) 48%, transparent);
     }
 
+    .vfx-combo-hud.is-lv4 {
+      border-color: var(--peach);
+      background: var(--warn-bg);
+      color: var(--cal-peach);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--honey) 42%, transparent), 0 6px 24px -2px color-mix(in srgb, var(--peach) 56%, transparent);
+    }
+
+    .vfx-combo-hud.is-lv5 {
+      border-color: var(--lav);
+      background: var(--lav-soft);
+      color: var(--ink);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--lav) 48%, transparent), 0 6px 26px -2px color-mix(in srgb, var(--peach) 58%, transparent);
+      animation: vfxHudPulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes vfxHudPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
     .vfx-combo-hud.is-pop {
       animation: vfxSquashPop 260ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 960px) {
       .vfx-combo-hud {
-        top: 6px;
-        right: 8px;
-        padding: 4px 10px;
-        font-size: 11.5px;
+        top: 56px;
+        right: 12px;
+        padding: 4px 11px;
+        font-size: 12px;
       }
     }
 
@@ -5686,6 +5810,7 @@
   </div>
 
   <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+  <div id="vfx-fever-frame" aria-hidden="true"></div>
   <canvas id="vfx-stage-canvas" aria-hidden="true"></canvas>
   <div id="vfx-impact-flash" aria-hidden="true"></div>
   <div id="vfx-cutin-overlay" aria-hidden="true"></div>
@@ -12337,12 +12462,11 @@
       }
     ],
     "correctAnswers": [
-      "A",
       "B",
       "C",
       "D"
     ],
-    "explanation": "Trong tài liệu ôn tập môn học, giai đoạn Performance & Control bao gồm phân bổ/điều phối tài nguyên & họp nhóm (A), giám sát tiến độ & báo cáo trạng thái (B), thực hiện hành động khắc phục (C) và theo dõi KPI (D). (Lưu ý: theo một số phân loại PMBOK chuẩn, Resource allocation và Team meetings thường nhấn mạnh hơn ở giai đoạn Execution).",
+    "explanation": "Giai đoạn 04 Performance & Control (Theo dõi & Kiểm soát) gồm giám sát tiến độ & báo cáo trạng thái (B), thực hiện hành động khắc phục & điều chỉnh (C) và theo dõi KPI (D). Còn phân bổ tài nguyên (Resource allocation) & họp nhóm (Team meetings) (A) thuộc Giai đoạn 03 Launch or Execution (Triển khai / Thực hiện).",
     "proofImage": null
   },
   {
@@ -21451,6 +21575,31 @@
               osc.stop(now + offset + 0.07);
             });
           } catch (e) {}
+        },
+        milestonePowerUp(tier = 2) {
+          if (isMuted) return;
+          const ac = getAudioContext();
+          const dest = getDestination();
+          if (!ac || !dest) return;
+          try {
+            const now = ac.currentTime;
+            const notes = tier >= 4
+              ? [523.25, 659.25, 783.99, 1046.5, 1318.51]
+              : (tier === 3 ? [440, 554.37, 659.25, 880] : [392, 493.88, 587.33, 783.99]);
+            notes.forEach((freq, idx) => {
+              const offset = idx * 0.048;
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = idx === notes.length - 1 ? 'sawtooth' : 'triangle';
+              osc.frequency.setValueAtTime(freq, now + offset);
+              gain.gain.setValueAtTime(idx === notes.length - 1 ? 0.24 : 0.28, now + offset);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + (idx === notes.length - 1 ? 0.28 : 0.14));
+              osc.connect(gain);
+              gain.connect(dest);
+              osc.start(now + offset);
+              osc.stop(now + offset + (idx === notes.length - 1 ? 0.3 : 0.15));
+            });
+          } catch (e) {}
         }
       };
     })();
@@ -21515,7 +21664,7 @@
           for (let i = 0; i < particles.length; i++) {
             if (particles[i].kind === 'glyph' && particles[i].isAura) auraCount++;
           }
-          if (auraCount >= 12) return;
+          if (auraCount >= (pt.maxAura || 12)) return;
         }
         if (particles.length >= MAX_PARTICLES) {
           if (pt.kind === 'glyph' && pt.isAura) return;
@@ -21536,10 +21685,79 @@
           ok: readVar('--ok', dark ? '#46C284' : '#2B8A56'),
           honey: readVar('--honey', dark ? '#F2C14E' : '#F7CA63'),
           peach: readVar('--peach', dark ? '#F0A070' : '#F2A679'),
+          lav: readVar('--lav', dark ? '#B7A5E6' : '#B9A4E0'),
+          sky: readVar('--sky', dark ? '#6FB4E8' : '#7AB8E8'),
           bad: readVar('--bad', dark ? '#E85454' : '#C83A3A'),
           ink: dark ? '#0A0A0A' : readVar('--ink', '#342923'),
           paper: dark ? '#18181B' : readVar('--card', '#FFFDF8')
         };
+      }
+
+      let confettiTextShapes = null;
+      function getConfettiShapes() {
+        if (confettiTextShapes) return confettiTextShapes;
+        if (typeof window.confetti === 'function' && typeof window.confetti.shapeFromText === 'function') {
+          try {
+            const tokens = ['ゴ', 'ド', 'メ', 'ラ', 'キ', '⚡', '🔥'];
+            confettiTextShapes = tokens.map(t => window.confetti.shapeFromText({ text: t, scalar: 1.8 }));
+            return confettiTextShapes;
+          } catch (e) {
+            confettiTextShapes = [];
+          }
+        }
+        return null;
+      }
+
+      function fireConfettiCannons(comboCount) {
+        const tc = getThemeVfxColors();
+        const palette = comboCount >= 15
+          ? [tc.peach, tc.honey, tc.lav, tc.sky, tc.ok]
+          : (comboCount >= 10 ? [tc.peach, tc.honey, tc.ok, tc.lav] : [tc.honey, tc.peach, tc.ok]);
+
+        if (typeof window.confetti === 'function') {
+          try {
+            const shapes = getConfettiShapes();
+            const baseOpts = {
+              colors: palette,
+              disableForReducedMotion: true,
+              zIndex: 2520,
+              scalar: comboCount >= 15 ? 1.35 : (comboCount >= 10 ? 1.2 : 1.05),
+              ticks: comboCount >= 15 ? 150 : 120,
+              ...(shapes && shapes.length ? { shapes } : {})
+            };
+
+            const shootSides = (count, spread, vel) => {
+              window.confetti({ ...baseOpts, particleCount: count, angle: 60, spread, startVelocity: vel, origin: { x: 0.04, y: 0.86 } });
+              window.confetti({ ...baseOpts, particleCount: count, angle: 120, spread, startVelocity: vel, origin: { x: 0.96, y: 0.86 } });
+            };
+
+            if (comboCount >= 15 && comboCount % 5 === 0) {
+              shootSides(36, 72, 58);
+              setTimeout(() => shootSides(30, 80, 54), 160);
+              setTimeout(() => {
+                shootSides(26, 85, 50);
+                window.confetti({ ...baseOpts, particleCount: 28, spread: 100, startVelocity: 46, origin: { x: 0.5, y: 0.72 } });
+              }, 340);
+            } else if (comboCount >= 15) {
+              shootSides(18, 62, 48);
+            } else if (comboCount === 10) {
+              shootSides(28, 68, 52);
+              setTimeout(() => {
+                shootSides(22, 74, 48);
+                window.confetti({ ...baseOpts, particleCount: 20, spread: 90, startVelocity: 42, origin: { x: 0.5, y: 0.78 } });
+              }, 170);
+            } else if (comboCount > 10) {
+              shootSides(14, 58, 44);
+            } else {
+              shootSides(16, 56, 45);
+            }
+            return;
+          } catch (e) {}
+        }
+
+        // Fallback thuần Canvas khi offline / chưa tải CDN
+        spawnGlyphBurst(window.innerWidth * 0.14, window.innerHeight * 0.78, comboCount, true);
+        spawnGlyphBurst(window.innerWidth * 0.86, window.innerHeight * 0.78, comboCount, true);
       }
 
       function ensureCanvas() {
@@ -21690,51 +21908,106 @@
       function spawnAuraGlyph(rect, comboCount) {
         if (!rect || rect.width <= 0 || rect.height <= 0) return;
         const tc = getThemeVfxColors();
-        let glyphs, palette, minSize, maxSize;
-        if (comboCount >= 6) {
-          glyphs = ['ゴ', 'ド', 'メ', 'ラ', 'ッ'];
+        let glyphs, palette, minSize, maxSize, rumble, maxAura, spawnDual = false;
+        if (comboCount >= 15) {
+          glyphs = ['ゴ', 'ド', 'メ', 'ラ', '極', '覇'];
+          palette = [tc.peach, tc.honey, tc.lav, tc.sky];
+          minSize = 22;
+          maxSize = 30;
+          rumble = 1.45;
+          maxAura = 18;
+          spawnDual = Math.random() < 0.45;
+        } else if (comboCount >= 10) {
+          glyphs = ['ゴ', 'ド', 'メ', 'ラ', '燃'];
           palette = [tc.peach, tc.honey, tc.ok];
-          minSize = 19;
-          maxSize = 25;
-        } else if (comboCount >= 4) {
+          minSize = 20;
+          maxSize = 27;
+          rumble = 1.15;
+          maxAura = 15;
+          spawnDual = Math.random() < 0.25;
+        } else if (comboCount >= 5) {
           glyphs = ['ゴ', 'ド', 'バ', 'チ'];
-          palette = [tc.honey, tc.ok];
-          minSize = 17;
-          maxSize = 22;
-        } else {
+          palette = [tc.honey, tc.peach];
+          minSize = 18;
+          maxSize = 23;
+          rumble = 0.75;
+          maxAura = 12;
+        } else if (comboCount >= 3) {
           glyphs = ['キ', 'ラ', 'ド', 'ン'];
           palette = [tc.ok, tc.honey];
-          minSize = 15;
-          maxSize = 19;
+          minSize = 16;
+          maxSize = 20;
+          rumble = 0.45;
+          maxAura = 10;
+        } else {
+          glyphs = ['キ', 'ラ'];
+          palette = [tc.ok];
+          minSize = 14;
+          maxSize = 18;
+          rumble = 0.25;
+          maxAura = 8;
         }
 
-        const isLeft = Math.random() < 0.5;
-        const offset = 12 + Math.random() * 16;
-        const sx = Math.max(18, Math.min(window.innerWidth - 18, isLeft ? rect.left - offset : rect.right + offset));
-        const sy = rect.top + rect.height * (0.18 + Math.random() * 0.68);
-        const fontSize = Math.round(minSize + Math.random() * (maxSize - minSize));
+        const emitOne = (forceLeft) => {
+          const isLeft = typeof forceLeft === 'boolean' ? forceLeft : (Math.random() < 0.5);
+          const offset = 12 + Math.random() * 18;
+          const sx = Math.max(18, Math.min(window.innerWidth - 18, isLeft ? rect.left - offset : rect.right + offset));
+          const sy = rect.top + rect.height * (0.15 + Math.random() * 0.72);
+          const fontSize = Math.round(minSize + Math.random() * (maxSize - minSize));
 
-        pushParticle({
-          kind: 'glyph',
-          isAura: true,
-          text: glyphs[Math.floor(Math.random() * glyphs.length)],
-          x: sx,
-          y: sy,
-          vx: (isLeft ? -1 : 1) * (0.12 + Math.random() * 0.22),
-          vy: -(0.55 + Math.random() * 0.5),
-          drag: 1,
-          g: 0,
-          rot: (Math.random() - 0.5) * 0.28,
-          vrot: (Math.random() - 0.5) * 0.015,
-          rumble: comboCount >= 4 ? (comboCount >= 6 ? 1.1 : 0.65) : 0.35,
-          fontSize,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          ink: tc.ink,
-          paper: tc.paper,
-          life: 0,
-          maxLife: 38 + Math.random() * 18
-        });
+          pushParticle({
+            kind: 'glyph',
+            isAura: true,
+            maxAura,
+            text: glyphs[Math.floor(Math.random() * glyphs.length)],
+            x: sx,
+            y: sy,
+            vx: (isLeft ? -1 : 1) * (0.12 + Math.random() * 0.24),
+            vy: -(0.58 + Math.random() * (comboCount >= 10 ? 0.75 : 0.5)),
+            drag: 1,
+            g: 0,
+            rot: (Math.random() - 0.5) * 0.28,
+            vrot: (Math.random() - 0.5) * 0.015,
+            rumble,
+            fontSize,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            ink: tc.ink,
+            paper: tc.paper,
+            life: 0,
+            maxLife: 38 + Math.random() * 18
+          });
+        };
+
+        if (spawnDual) {
+          emitOne(true);
+          emitOne(false);
+        } else {
+          emitOne();
+        }
         wakeLoop();
+      }
+
+      function spawnCardEdgeArc(rect, color) {
+        if (!rect || rect.width <= 0 || rect.height <= 0) return;
+        const side = Math.floor(Math.random() * 3); // 0: left, 1: right, 2: top
+        let x1, y1, x2, y2;
+        if (side === 0) {
+          x1 = rect.left - 3;
+          x2 = rect.left - 3;
+          y1 = rect.top + rect.height * (0.1 + Math.random() * 0.4);
+          y2 = y1 + 48 + Math.random() * 68;
+        } else if (side === 1) {
+          x1 = rect.right + 3;
+          x2 = rect.right + 3;
+          y1 = rect.top + rect.height * (0.1 + Math.random() * 0.4);
+          y2 = y1 + 48 + Math.random() * 68;
+        } else {
+          y1 = rect.top - 3;
+          y2 = rect.top - 3;
+          x1 = rect.left + rect.width * (0.1 + Math.random() * 0.45);
+          x2 = x1 + 64 + Math.random() * 90;
+        }
+        spawnLightning(x1, y1, x2, y2, color);
       }
 
       function spawnGlyphBurst(x, y, comboCount, isOverdrive) {
@@ -22233,41 +22506,105 @@
           const c = getRectCenter(originEl);
           const tc = getThemeVfxColors();
           const isOverdrive = level === 'overdrive';
-          const isTier3 = comboCount >= 6;
-          const isTier2 = comboCount >= 3;
+          const ringColor = comboCount >= 15
+            ? tc.lav
+            : (comboCount >= 5 ? tc.peach : (comboCount >= 3 ? tc.honey : tc.ok));
+          const maxR = comboCount >= 15 ? 124 : (comboCount >= 10 ? 114 : (comboCount >= 5 ? 102 : (comboCount >= 3 ? 90 : 78)));
 
-          spawnRing(c.x, c.y, isTier3 ? tc.peach : (isTier2 ? tc.honey : tc.ok), isTier3 ? 104 : (isTier2 ? 92 : 78), isTier3 ? 4.5 : 3.5);
-          if (isTier2) {
-            spawnRing(c.x, c.y, tc.ok, isTier3 ? 70 : 58, 2.5);
+          spawnRing(c.x, c.y, ringColor, maxR, comboCount >= 10 ? 5 : 3.5);
+          if (comboCount >= 3) {
+            spawnRing(c.x, c.y, comboCount >= 10 ? tc.honey : tc.ok, maxR * 0.68, 2.6);
+          }
+          if (comboCount >= 10) {
+            spawnRing(c.x, c.y, tc.ok, maxR * 1.22, 2);
           }
           spawnGlyphBurst(c.x, c.y, comboCount, isOverdrive);
         },
         verifyCorrect(btnEl, comboCount) {
           if (level === 'off') return;
           const c = getRectCenter(btnEl);
+          const tc = getThemeVfxColors();
           if (btnEl) btnEl.classList.remove('vfx-charged');
           pulseClass(btnEl, 'vfx-squash-pop', 270);
           this.celebrationBurst(btnEl, comboCount);
 
           if (level === 'overdrive') {
-            triggerImpactFlash();
             SoundFX.impactBoom();
-            spawnSpeedlines(c.x, c.y, comboCount >= 5 ? COLORS.warn : COLORS.ok, comboCount >= 3 ? 34 : 24, 14);
-            screenPunch(comboCount >= 5);
-            if (comboCount >= 5) {
+
+            if (comboCount >= 15) {
+              triggerImpactFlash();
               SoundFX.electricCrackle();
-              spawnLightning(c.x - 160, c.y - 95, c.x, c.y, COLORS.warn);
-              spawnLightning(c.x + 160, c.y - 95, c.x, c.y, COLORS.ok);
-              spawnWord(c.x, c.y - 52, `OVERDRIVE!! ${comboCount}x`, COLORS.warn, 1.38);
+              SoundFX.slash();
+              spawnSpeedlines(c.x, c.y, tc.lav, 64, 17);
+              screenPunch(true);
+              spawnSlash(c.x - 125, c.y + 62, c.x + 125, c.y - 62, tc.lav);
+              spawnSlash(c.x - 125, c.y - 62, c.x + 125, c.y + 62, tc.peach);
+              spawnLightning(c.x - 190, c.y - 110, c.x, c.y, tc.lav);
+              spawnLightning(c.x + 190, c.y - 110, c.x, c.y, tc.honey);
+              spawnLightning(c.x - 160, c.y + 80, c.x, c.y, tc.peach);
+              spawnLightning(c.x + 160, c.y + 80, c.x, c.y, tc.ok);
+              spawnWord(c.x, c.y - 58, `GODLIKE!! ${comboCount}x`, tc.lav, 1.48);
+              fireConfettiCannons(comboCount);
+              if (comboCount % 5 === 0) {
+                SoundFX.milestonePowerUp(4);
+                this.cutIn(`👑 GODLIKE!! ${comboCount}x`, 'LÃNH ĐỊA TOÀN TRI — KHÔNG THỂ CẢN PHÁ!', 'godlike');
+              }
+            } else if (comboCount >= 10) {
+              triggerImpactFlash();
+              SoundFX.electricCrackle();
+              SoundFX.slash();
+              spawnSpeedlines(c.x, c.y, tc.peach, 52, 16);
+              screenPunch(true);
+              spawnSlash(c.x - 105, c.y + 52, c.x + 105, c.y - 52, tc.peach);
+              spawnSlash(c.x - 105, c.y - 52, c.x + 105, c.y + 52, tc.honey);
+              spawnLightning(c.x - 175, c.y - 105, c.x, c.y, tc.peach);
+              spawnLightning(c.x + 175, c.y - 105, c.x, c.y, tc.honey);
+              spawnLightning(c.x, c.y - 135, c.x, c.y, tc.ok);
+              spawnWord(c.x, c.y - 54, `UNSTOPPABLE!! ${comboCount}x`, tc.peach, 1.4);
+              fireConfettiCannons(comboCount);
+              if (comboCount === 10) {
+                SoundFX.milestonePowerUp(3);
+                this.cutIn('🔥 UNSTOPPABLE!! 10x', 'CẢNH GIỚI THỨC TỈNH — CHÁY HẾT CỠ!', 'fever');
+              }
+            } else if (comboCount >= 5) {
+              triggerImpactFlash();
+              SoundFX.electricCrackle();
+              spawnSpeedlines(c.x, c.y, tc.honey, 42, 15);
+              screenPunch(true);
+              spawnLightning(c.x - 160, c.y - 95, c.x, c.y, tc.honey);
+              spawnLightning(c.x + 160, c.y - 95, c.x, c.y, tc.ok);
+              spawnWord(c.x, c.y - 52, `OVERDRIVE!! ${comboCount}x`, tc.honey, 1.35);
+              if (comboCount === 5) {
+                SoundFX.milestonePowerUp(2);
+                fireConfettiCannons(5);
+                this.cutIn('⚡ OVERDRIVE!! 5x', 'CHUỖI 5 CÂU ĐÚNG LIÊN TIẾP!', 'fever');
+              }
             } else if (comboCount >= 3) {
+              triggerImpactFlash();
               SoundFX.electricCrackle();
-              spawnLightning(c.x - 110, c.y - 65, c.x, c.y, COLORS.ok);
-              spawnWord(c.x, c.y - 46, `バチバチッ!! ${comboCount}x`, COLORS.ok, 1.22);
+              spawnSpeedlines(c.x, c.y, tc.ok, 32, 14);
+              screenPunch(false);
+              spawnLightning(c.x - 115, c.y - 68, c.x, c.y, tc.ok);
+              spawnWord(c.x, c.y - 46, `バチバチッ!! ${comboCount}x`, tc.ok, 1.22);
             } else {
-              spawnWord(c.x, c.y - 44, 'ドゴォン!!', COLORS.ok, 1.18);
+              triggerImpactFlash();
+              spawnSpeedlines(c.x, c.y, tc.ok, 24, 13);
+              screenPunch(false);
+              spawnWord(c.x, c.y - 44, 'ドゴォン!!', tc.ok, 1.18);
             }
           } else {
-            spawnWord(c.x, c.y - 34, comboCount >= 3 ? `ドン! ${comboCount}x` : 'ドン!', COLORS.ok, 0.96);
+            if (comboCount >= 15) {
+              spawnWord(c.x, c.y - 40, `GODLIKE! ${comboCount}x`, tc.lav, 1.15);
+              if (comboCount % 5 === 0) fireConfettiCannons(comboCount);
+            } else if (comboCount >= 10) {
+              spawnWord(c.x, c.y - 38, `UNSTOPPABLE! ${comboCount}x`, tc.peach, 1.1);
+              if (comboCount === 10) fireConfettiCannons(10);
+            } else if (comboCount >= 5) {
+              spawnWord(c.x, c.y - 36, `OVERDRIVE! ${comboCount}x`, tc.honey, 1.05);
+              if (comboCount === 5) fireConfettiCannons(5);
+            } else {
+              spawnWord(c.x, c.y - 34, comboCount >= 3 ? `ドン! ${comboCount}x` : 'ドン!', tc.ok, 0.96);
+            }
           }
         },
         verifyWrong(rowEl) {
@@ -22289,28 +22626,41 @@
           const card = document.getElementById('question-card');
           const bar = document.getElementById('progress-fill');
           const hud = document.getElementById('vfx-combo-hud');
+          const feverFrame = document.getElementById('vfx-fever-frame');
           if (auraEmberTimer) {
             clearInterval(auraEmberTimer);
             auraEmberTimer = null;
           }
-          if (card) card.classList.remove('vfx-aura-lv1', 'vfx-aura-lv2', 'vfx-aura-lv3');
+          if (card) card.classList.remove('vfx-aura-lv1', 'vfx-aura-lv2', 'vfx-aura-lv3', 'vfx-aura-lv4', 'vfx-aura-lv5');
           if (bar) bar.classList.remove('vfx-aura-bar');
+          if (feverFrame) feverFrame.classList.remove('is-fever-lv2', 'is-fever-lv3', 'is-fever-lv4');
 
           if (level === 'off' || comboCount < 2) {
             if (hud) {
-              hud.classList.remove('is-visible', 'is-lv2', 'is-lv3', 'is-pop');
+              hud.classList.remove('is-visible', 'is-lv2', 'is-lv3', 'is-lv4', 'is-lv5', 'is-pop');
             }
             return;
           }
 
           let lvText = `LV.1 · ${comboCount}x COMBO`;
           let lvClass = '';
-          if (comboCount >= 6) {
-            lvText = `LV.3 MAX · ${comboCount}x OVERDRIVE!`;
+          if (comboCount >= 15) {
+            lvText = `👑 LV.5 · ${comboCount}x GODLIKE!`;
+            lvClass = 'is-lv5';
+            if (card) card.classList.add('vfx-aura-lv5');
+            if (feverFrame) feverFrame.classList.add('is-fever-lv4');
+          } else if (comboCount >= 10) {
+            lvText = `💥 LV.4 · ${comboCount}x UNSTOPPABLE!`;
+            lvClass = 'is-lv4';
+            if (card) card.classList.add('vfx-aura-lv4');
+            if (feverFrame) feverFrame.classList.add('is-fever-lv3');
+          } else if (comboCount >= 5) {
+            lvText = `⚡ LV.3 · ${comboCount}x OVERDRIVE!`;
             lvClass = 'is-lv3';
             if (card) card.classList.add('vfx-aura-lv3');
-          } else if (comboCount >= 4) {
-            lvText = `LV.2 · ${comboCount}x COMBO`;
+            if (feverFrame) feverFrame.classList.add('is-fever-lv2');
+          } else if (comboCount >= 3) {
+            lvText = `🔥 LV.2 · ${comboCount}x ON FIRE`;
             lvClass = 'is-lv2';
             if (card) card.classList.add('vfx-aura-lv2');
           } else if (card) {
@@ -22327,8 +22677,8 @@
           const shouldSpawnAuraGlyphs = (level === 'overdrive' && comboCount >= 2) || (level === 'sakuga' && comboCount >= 3);
           if (shouldSpawnAuraGlyphs && card) {
             const intervalMs = level === 'overdrive'
-              ? (comboCount >= 6 ? 300 : (comboCount >= 4 ? 380 : 460))
-              : 520;
+              ? (comboCount >= 15 ? 190 : (comboCount >= 10 ? 240 : (comboCount >= 5 ? 300 : (comboCount >= 3 ? 380 : 460))))
+              : (comboCount >= 10 ? 380 : 500);
             auraEmberTimer = setInterval(() => {
               if (level === 'off' || document.hidden) return;
               const liveCard = document.getElementById('question-card');
@@ -22336,6 +22686,14 @@
               const r = liveCard.getBoundingClientRect();
               if (r.width <= 0 || r.bottom < 0 || r.top > window.innerHeight) return;
               spawnAuraGlyph(r, comboCount);
+              if (level === 'overdrive' && comboCount >= 5) {
+                const arcProb = comboCount >= 15 ? 0.52 : (comboCount >= 10 ? 0.35 : 0.22);
+                if (Math.random() < arcProb) {
+                  const tc = getThemeVfxColors();
+                  const arcCol = comboCount >= 15 ? tc.lav : (comboCount >= 10 ? tc.peach : tc.honey);
+                  spawnCardEdgeArc(r, arcCol);
+                }
+              }
             }, intervalMs);
           }
         },
@@ -22448,12 +22806,14 @@
           spawnPuffs(c.x, c.y, 4, '#FEF3C7', 0.65);
           spawnWord(c.x, c.y - 26, 'カチッ', COLORS.warn, 0.8);
         },
-        cutIn(title, subtitle, isPass) {
+        cutIn(title, subtitle, variant) {
           if (level !== 'overdrive') return;
           const el = document.getElementById('vfx-cutin-overlay');
           if (!el) return;
-          el.classList.remove('is-active', 'is-pass');
-          if (isPass) el.classList.add('is-pass');
+          el.classList.remove('is-active', 'is-pass', 'is-fever', 'is-godlike');
+          if (variant === true || variant === 'pass') el.classList.add('is-pass');
+          else if (variant === 'fever') el.classList.add('is-fever');
+          else if (variant === 'godlike') el.classList.add('is-godlike');
           el.innerHTML = `
             <div class="vfx-cutin-glint"></div>
             <div class="vfx-cutin-title">${escapeHtml(title)}</div>
