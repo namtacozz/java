@@ -3874,7 +3874,6 @@
         sub: 'Cửa sổ khởi động công khai • Cho phép Đăng nhập / Đăng ký / Khách',
         img: 'app_views/v01_login.png',
         patterns: [
-          { key: 'ch5:1. Visual Framework', how: 'Dùng chung bảng màu hồng/kem, font Segoe UI, SectionCard bo góc và logo XimiLib đồng bộ với toàn bộ ứng dụng.', boxes: [{ x: 4, y: 4.5, w: 92, h: 91 }] },
           { key: 'ch8:1. Forgiving Format', how: 'Ô tài khoản chấp nhận linh hoạt cả Tên đăng nhập, Email hoặc Số điện thoại trong một trường duy nhất.', boxes: [{ x: 52.5, y: 34.5, w: 40.8, h: 7 }] },
           { key: 'ch8:5. Input Prompt', how: 'Chữ gợi ý mờ ("Nhập tên đăng nhập...", "Nhập mật khẩu") nằm bên trong ô nhập và biến mất khi gõ.', boxes: [{ x: 52.5, y: 34.5, w: 40.8, h: 7 }, { x: 52.5, y: 47.5, w: 40.8, h: 7 }] },
           { key: 'ch8:9. Good Defaults', how: 'Checkbox "Ghi nhớ đăng nhập" được chọn sẵn và tự động điền lại tài khoản đăng nhập lần trước.', boxes: [{ x: 52.8, y: 56.2, w: 14.2, h: 3.8 }] },
@@ -3887,7 +3886,6 @@
         sub: 'Tạo tài khoản Độc giả mới • Kiểm tra hợp lệ tức thì',
         img: 'app_views/v02_register.png',
         patterns: [
-          { key: 'ch5:1. Visual Framework', how: 'Khung thẻ bo góc nền kem-hồng, phông chữ Segoe UI và bảng màu hồng chủ đạo đồng bộ với toàn bộ hệ thống XimiLib.', boxes: [{ x: 5, y: 7.5, w: 90, h: 87.5 }] },
           { key: 'ch5:3. Titled Sections', how: 'Chia form dài thành 3 phân mục đánh số (1. Thông tin cá nhân, 2. Thông tin liên hệ, 3. Tài khoản & Bảo mật) kèm đường kẻ.', boxes: [{ x: 8.5, y: 16.5, w: 83, h: 19 }, { x: 8.5, y: 36, w: 83, h: 19 }, { x: 8.5, y: 55.5, w: 83, h: 25 }] },
           { key: 'ch8:1. Forgiving Format', how: 'Trường SĐT và CCCD tự chuẩn hóa, loại bỏ dấu cách, dấu chấm hoặc gạch ngang khi kiểm tra.', boxes: [{ x: 50.8, y: 30.8, w: 40.2, h: 4.2 }, { x: 50.8, y: 42.2, w: 40.2, h: 4.8 }] },
           { key: 'ch8:5. Input Prompt', how: 'Chữ gợi ý mờ ("--/--/----", "Địa chỉ cư trú hiện tại") nằm trong ô nhập và biến mất khi người dùng nhập liệu.', boxes: [{ x: 9, y: 30.8, w: 40, h: 4.2 }, { x: 8.8, y: 50, w: 82.4, h: 4.5 }] },
@@ -3904,7 +3902,7 @@
         img: 'app_views/v03_staff_home.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'SidebarPanel cố định bên trái và TopBar (tìm kiếm toàn cục, chuông thông báo, nút lập phiếu) giữ nguyên xuyên suốt.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Vùng nội dung chính duy trì nhất quán nền hồng phấn nhạt, thẻ trắng bo góc và hệ thống màu sắc thương hiệu XimiLib.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:2. Center Stage', how: 'Không gian làm việc trung tâm bao quanh bởi Sidebar và TopBar, tập trung vào KPI và danh sách việc cần xử lý.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
           { key: 'ch4:2. Clear Entry Points', how: '4 thẻ KPI tương tác (Tổng đầu sách, Sách đang mượn, Độc giả, Phiếu quá hạn) đóng vai trò 4 lối vào chính.', boxes: [{ x: 19.2, y: 17.5, w: 78.8, h: 10.3 }] },
           { key: 'ch6:3. Action Panel', how: 'Thẻ "Thao tác nhanh" bày sẵn 4 nút nghiệp vụ hay dùng nhất để kích hoạt bằng 1 cú nhấp chuột.', boxes: [{ x: 64.5, y: 50, w: 33.5, h: 15 }] },
@@ -3924,7 +3922,7 @@
           { key: 'ch5:2. Center Stage', how: 'Vùng trung tâm hiển thị tình trạng sách đang mượn và lời kêu gọi "Khám phá kho sách" khi trống.', boxes: [{ x: 19.6, y: 24.5, w: 78, h: 33.7 }] },
           { key: 'ch5:3. Titled Sections', how: 'Phân tách hai khu vực rõ ràng: "Sách bạn đang mượn" và "Sách mới nhập & Nổi bật".', boxes: [{ x: 19.6, y: 20.8, w: 78, h: 2.8 }, { x: 19.6, y: 62.5, w: 78, h: 4 }] },
           { key: 'ch6:2. Hover Tools', how: 'Mỗi bìa sách ở băng chuyền bên dưới chỉ bật lớp phủ nút thao tác khi rê chuột vào.', boxes: [{ x: 19.5, y: 68, w: 78, h: 30 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Giữ nguyên bộ khung màu sắc, thẻ bo góc và kiểu chữ nhất quán với giao diện nhân viên.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch8:5. Input Prompt', how: 'Thanh tìm kiếm toàn cục trên TopBar có chữ gợi ý "Tìm kiếm sách, tác giả, thể loại..." bên trong ô nhập.', boxes: [{ x: 31.8, y: 2.6, w: 51.3, h: 5.5 }] }
         ]
       },
@@ -3934,7 +3932,7 @@
         img: 'app_views/v05_catalog_books.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar cố định bên trái (mục Kho sách đang sáng) kết hợp TopBar toàn cục ở trên giữ nguyên xuyên suốt.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Giữ nguyên ngôn ngữ thiết kế thẻ bo góc, bảng màu hồng-trắng và phông chữ thống nhất toàn ứng dụng.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:2. Center Stage', how: 'Bảng danh mục sách chiếm trọn vùng trung tâm để thủ thư tra cứu và thao tác trực tiếp.', boxes: [{ x: 19.3, y: 31, w: 78.2, h: 61.5 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'TabBar ngang chuyển đổi 3 màn hình con (Kho sách | Quản lý thể loại | Thùng rác & Khôi phục) ngay trong một vùng.', boxes: [{ x: 18.5, y: 11, w: 32, h: 6.6 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Đường dẫn phân cấp "Trang chủ > Kho Sách" cho biết vị trí hiện tại và bấm quay về Trang chủ được.', boxes: [{ x: 19.5, y: 19.8, w: 11.5, h: 3.2 }] },
@@ -3955,7 +3953,7 @@
         img: 'app_views/v06_catalog_categories.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar trái và TopBar phía trên luôn cố định để chuyển nhanh sang các phân hệ khác.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Vùng làm việc duy trì nhất quán bảng màu, thẻ bo góc và kiểu bảng chuẩn của XimiLib.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:2. Center Stage', how: 'Bảng danh sách thể loại sách đặt tại trung tâm màn hình làm vùng tương tác chính.', boxes: [{ x: 19.5, y: 33.5, w: 77.8, h: 61.5 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'Đang mở tab thứ 2 ("Quản lý thể loại") thuộc cụm Kho sách.', boxes: [{ x: 18.5, y: 11, w: 32, h: 6.6 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Breadcrumbs hiển thị ngữ cảnh Trang chủ > Quản lý thể loại.', boxes: [{ x: 19.5, y: 19.8, w: 15, h: 3.2 }] },
@@ -3973,7 +3971,7 @@
         img: 'app_views/v07_catalog_trash.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar trái và TopBar trên giữ nguyên vị trí điều hướng toàn cục khi đang ở tab Thùng rác.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Khung nền, thẻ trắng bo góc và bảng dữ liệu giữ đồng bộ trực quan với các tab khác trong Kho sách.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'Tab thứ 3 trong cụm Kho sách giữ nguyên thanh điều hướng phụ ở trên.', boxes: [{ x: 18.5, y: 11, w: 32, h: 6.6 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Hiển thị đường dẫn phân cấp Trang chủ > Thùng rác & Khôi phục.', boxes: [{ x: 19.5, y: 19.8, w: 16, h: 3.2 }] },
           { key: 'ch7:4. Dynamic Queries', how: 'Ô tìm kiếm tức thì lọc nhanh các đầu sách nằm trong thùng rác.', boxes: [{ x: 76.3, y: 20.1, w: 17.2, h: 5.1 }] },
@@ -3987,7 +3985,7 @@
         img: 'app_views/v08_circ_desk.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar trái (mục Mượn – Trả sáng) và TopBar trên luôn hiện diện xuyên suốt quy trình lập phiếu.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Giao diện Bàn lưu hành sử dụng thống nhất bảng màu hồng-kem, thẻ bo góc và hệ thống nút chuẩn XimiLib.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:2. Center Stage', how: 'Thẻ Wizard "Thông Tin Phiếu Mượn" chiếm trọn vùng trung tâm để nhân viên tập trung hoàn tất từng bước.', boxes: [{ x: 20, y: 36, w: 77.3, h: 59 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'Chuyển đổi giữa 2 tác vụ lưu hành: Bàn lưu hành | Xử lý trả & Bồi hoàn.', boxes: [{ x: 18.5, y: 11, w: 22.5, h: 6.6 }] },
           { key: 'ch4:7. Sequence Map', how: 'Thanh stepper ngang đánh dấu Bước 1 đã xong (tích xanh), Bước 2 đang làm (hồng), Bước 3 chờ.', boxes: [{ x: 20, y: 28, w: 77.3, h: 6.5 }] },
@@ -4007,7 +4005,7 @@
         img: 'app_views/v09_circ_return.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Thanh điều hướng bên trái (sidebar) và thanh công cụ trên cùng (TopBar) giữ nguyên xuyên suốt toàn bộ ứng dụng.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Khung giao diện thống nhất (bảng màu hồng phấn/trắng, thẻ bo góc, hệ thống chữ) bao quanh vùng nội dung.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'Tab thứ 2 trong cụm Mượn – Trả.', boxes: [{ x: 19.3, y: 12.2, w: 21, h: 5.3 }] },
           { key: 'ch4:7. Sequence Map', how: 'Thanh Sequence Map hiển thị 3 bước: Bạn đọc → Chọn sách → Tình trạng.', boxes: [{ x: 19.1, y: 28, w: 77.8, h: 6.2 }] },
           { key: 'ch3:5. Wizard', how: 'Điều phối quy trình nhận trả nhiều bước với nút "← Quay lại" và xác nhận hoàn tất.', boxes: [{ x: 19.1, y: 36, w: 33.4, h: 59.8 }] },
@@ -4028,7 +4026,7 @@
         img: 'app_views/v10_patrons.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar điều hướng bên trái (đang chọn "Hồ sơ độc giả & Thẻ") và TopBar phía trên.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Bộ khung bố cục, màu sắc và thẻ bảng nhất quán với toàn hệ thống.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Đường dẫn Trang chủ > Hồ sơ độc giả & Quản lý thẻ.', boxes: [{ x: 19.5, y: 14.8, w: 18.5, h: 2.8 }] },
           { key: 'ch7:4. Dynamic Queries', how: 'Ô tìm kiếm debounce 300ms kết hợp bộ lọc trạng thái thẻ cập nhật bảng ngay lập tức.', boxes: [{ x: 67, y: 15, w: 29.9, h: 5.8 }] },
           { key: 'ch8:5. Input Prompt', how: 'Văn bản gợi ý trong ô tìm kiếm toàn cục và ô tìm độc giả ("Tìm theo tên, email, số thẻ...").', boxes: [{ x: 32.5, y: 5.5, w: 48.5, h: 4.8 }, { x: 67.3, y: 15.5, w: 18.5, h: 4.8 }] },
@@ -4045,7 +4043,7 @@
         img: 'app_views/v11_reports.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar điều hướng (đang chọn "Thống kê thư viện") và TopBar cố định.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Hệ thống thẻ KPI, biểu đồ, bộ lọc và bảng dùng chung khung thị giác XimiLib.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Hiển thị đường dẫn Trang chủ > Thống kê thư viện.', boxes: [{ x: 19.5, y: 14.8, w: 14.5, h: 2.8 }] },
           { key: 'ch5:3. Titled Sections', how: 'Khối biểu đồ có tiêu đề rõ ràng "XU HƯỚNG MƯỢN SÁCH & DOANH THU PHẠT" kèm chú giải.', boxes: [{ x: 49, y: 22.5, w: 47.9, h: 21.3 }] },
           { key: 'ch7:12. Multi-Y Graph', how: 'TrendChartPanel dùng chung trục X (ngày) với 2 trục Y: trái là Lượt mượn (cột), phải là Tiền phạt (đường).', boxes: [{ x: 49, y: 22.5, w: 47.9, h: 21.3 }] },
@@ -4069,7 +4067,7 @@
         img: 'app_views/v12_admin_rbac.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar điều hướng (đang chọn "Quản trị hệ thống") và TopBar cố định.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Khung giao diện thống nhất về thẻ KPI, thanh tìm kiếm và bảng phân quyền.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'TabBar chuyển đổi giữa Tài khoản & Phân quyền (RBAC) và Cài đặt quy định.', boxes: [{ x: 19.5, y: 12.2, w: 27, h: 5.3 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Breadcrumbs chỉ đường Trang chủ > Tài khoản & Phân quyền.', boxes: [{ x: 19.5, y: 20, w: 21.5, h: 2.8 }] },
           { key: 'ch7:4. Dynamic Queries', how: 'Tìm kiếm tên/email và lọc theo vai trò cập nhật bảng tài khoản tức thì.', boxes: [{ x: 21, y: 43.5, w: 41.5, h: 5.3 }] },
@@ -4086,7 +4084,7 @@
         img: 'app_views/v13_admin_settings.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar điều hướng (đang chọn "Quản trị hệ thống") và TopBar cố định.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Giữ nguyên khung màu sắc, thanh tab và kiểu chữ đồng bộ với các màn hình quản trị.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'Đang ở tab thứ 2 ("Cài đặt quy định") của khu vực Quản trị hệ thống.', boxes: [{ x: 18, y: 11, w: 30, h: 6.6 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Hiển thị đường dẫn Trang chủ > Cài đặt quy định.', boxes: [{ x: 19.5, y: 19.5, w: 23, h: 3.5 }] },
           { key: 'ch5:9. Property Sheet', how: 'Bảng cấu hình 3 cột (Mã Tham Số | Giá Trị Quy Định | Mô Tả Nghiệp Vụ) cho phép sửa giá trị trực tiếp trên dòng.', boxes: [{ x: 19, y: 31, w: 78, h: 64.5 }] },
@@ -4105,7 +4103,7 @@
         img: 'app_views/v14_feedback.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar điều hướng (đang chọn "Hộp thư góp ý") và TopBar cố định.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Khung giao diện thống nhất về bảng màu, bo góc và phân cấp chữ.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Đường dẫn Trang chủ > Hộp thư góp ý.', boxes: [{ x: 19.5, y: 14.5, w: 23, h: 3.5 }] },
           { key: 'ch3:1. Two-Panel Selector', how: 'Hiển thị đồng thời bảng danh sách góp ý bên trái và nội dung chi tiết góp ý đang chọn bên phải.', boxes: [{ x: 19, y: 30, w: 78, h: 65.5 }] },
           { key: 'ch5:6. Movable Panels', how: 'Thanh chia JSplitPane ở giữa cho phép người dùng kéo-thả thay đổi độ rộng giữa hai khung.', boxes: [{ x: 65, y: 30, w: 2, h: 65.5 }] },
@@ -4125,7 +4123,7 @@
         img: 'app_views/v15_reader_loans.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar rút gọn dành cho Độc giả (đang chọn "Phiếu mượn của tôi") và TopBar kèm nút "Thẻ Thư Viện".', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Giữ nguyên ngôn ngữ thiết kế bo góc, màu pastel và kiểu chữ đồng bộ.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'TabBar của Độc giả chuyển qua lại giữa "Phiếu mượn đang giữ" và "Đăng ký mượn mới".', boxes: [{ x: 18, y: 11, w: 26, h: 6.6 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Hiển thị đường dẫn Trang chủ > Phiếu mượn của tôi.', boxes: [{ x: 19.5, y: 19.5, w: 15, h: 3.5 }] },
           { key: 'ch7:4. Dynamic Queries', how: 'Ô tìm kiếm mã phiếu/tên sách và bộ lọc trạng thái cập nhật bảng tức thì.', boxes: [{ x: 67, y: 20, w: 27, h: 5 }] },
@@ -4141,7 +4139,7 @@
         img: 'app_views/v16_reader_borrow.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Sidebar Độc giả và TopBar cố định xuyên suốt.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Hệ thống thẻ hai cột, màu sắc và typography đồng bộ toàn ứng dụng.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'Tab thứ 2 trong khu vực Phiếu mượn của tôi.', boxes: [{ x: 18, y: 11, w: 26, h: 6.6 }] },
           { key: 'ch3:1. Two-Panel Selector', how: 'Chia đôi 2 cột đồng thời: bên trái chọn đầu sách từ danh sách tìm kiếm, bên phải xem chi tiết & xác nhận đăng ký.', boxes: [{ x: 19, y: 25, w: 78, h: 70 }] },
           { key: 'ch5:3. Titled Sections', how: 'Chia rõ hai phần được đánh số và đặt tiêu đề: "1. Tìm & Chọn đầu sách muốn mượn" và "2. Thông tin đăng ký & Xác nhận".', boxes: [{ x: 19.5, y: 28.5, w: 38, h: 4.5 }, { x: 59.5, y: 28.5, w: 37, h: 4.5 }] },
@@ -4162,7 +4160,7 @@
         sub: 'Kho sách → Tab 1 • Bố cục lưới bìa sách co giãn theo cửa sổ & Hover Tools',
         img: 'app_views/v17_catalog_grid.png',
         patterns: [
-          { key: 'ch5:1. Visual Framework', how: 'Khung giao diện nhất quán gồm thanh điều hướng trái, thanh tiêu đề trên cùng và vùng nội dung chính.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch4:1. Global Navigation', how: 'Thanh điều hướng dọc cố định bên trái và TopBar trên cùng giữ nguyên xuyên suốt toàn ứng dụng.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'Thanh thẻ chuyển đổi giữa Kho sách, Quản lý thể loại và Thùng rác & Khôi phục.', boxes: [{ x: 19.5, y: 12, w: 29.5, h: 5.5 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Đường dẫn phân cấp "Trang chủ > Kho Sách" giúp định vị vị trí hiện tại.', boxes: [{ x: 19.8, y: 20.2, w: 11.5, h: 2.2 }] },
@@ -4180,7 +4178,6 @@
         img: 'app_views/v18_book_detail_modal.png',
         patterns: [
           { key: 'ch4:6. Modal Panel', how: 'Hộp thoại nổi "Chi Tiết Sách" nằm giữa màn hình trên nền mờ, khóa tương tác bên ngoài để tập trung vào đầu sách đang xem.', boxes: [{ x: 22.5, y: 5.5, w: 55, h: 93.5 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Hộp thoại sử dụng đồng bộ bảng màu hồng/kem, thẻ bo góc và kiểu chữ của hệ thống XimiLib.', boxes: [{ x: 22.5, y: 5.5, w: 55, h: 93.5 }] },
           { key: 'ch4:10. Escape Hatch', how: 'Nút đóng "×" ở góc trên bên phải hộp thoại bị khóa điều hướng cho phép thoát an toàn về Kho sách.', boxes: [{ x: 72.8, y: 7.8, w: 2.4, h: 3.8 }] },
           { key: 'ch3:7. Intriguing Branches', how: 'Khu vực "Khám phá thêm:" với hai nhãn gợi ý "Cùng tác giả: Isaac Asimov" và "Cùng thể loại: Khoa học viễn tưởng" dẫn sang các nhánh tra cứu liên quan.', boxes: [{ x: 24.5, y: 80.2, w: 38.5, h: 3.8 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'Ba thẻ nội dung "Tóm tắt nội dung", "Vị trí Kệ sách & Tồn kho" và "Đánh giá & Bình luận" giúp phân tách thông tin chi tiết gọn gàng.', boxes: [{ x: 24, y: 35, w: 35.5, h: 4.5 }] },
@@ -4194,7 +4191,6 @@
         img: 'app_views/v19_book_form_modal.png',
         patterns: [
           { key: 'ch4:6. Modal Panel', how: 'Hộp thoại biểu mẫu "+ Thêm Sách Mới" đặt giữa màn hình trên nền làm mờ, khóa thao tác bên ngoài.', boxes: [{ x: 30.2, y: 18.8, w: 39.6, h: 65 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Hộp thoại biểu mẫu sử dụng thống nhất bảng màu hồng/kem, thẻ bo góc và kiểu chữ chuẩn XimiLib.', boxes: [{ x: 30.2, y: 18.8, w: 39.6, h: 65 }] },
           { key: 'ch4:10. Escape Hatch', how: 'Nút đóng "×" ở góc trên phải và nút "Cancel" cho phép thoát khỏi hộp thoại modal an toàn.', boxes: [{ x: 65.2, y: 21.8, w: 2.2, h: 3.5 }, { x: 61.8, y: 78, w: 5.4, h: 3.2 }] },
           { key: 'ch6:8. Cancelability', how: 'Nút "Cancel" và nút "×" cho phép hủy bỏ thao tác thêm/sửa sách đang nhập dở mà không lưu thay đổi.', boxes: [{ x: 65.2, y: 21.8, w: 2.2, h: 3.5 }, { x: 61.8, y: 78, w: 5.4, h: 3.2 }] },
           { key: 'ch5:7. Right/Left Alignment', how: 'Nhãn trường căn lề phải ("Tên đầu sách (*):", "Thể loại:", "Tác giả (*):", ...) thẳng trục với các ô nhập liệu căn lề trái.', boxes: [{ x: 40.5, y: 28, w: 28, h: 47.5 }] },
@@ -4210,7 +4206,7 @@
         sub: 'Mượn – Trả → Tab 1 Bước 3 • Gợi ý tự động mã vạch / tên sách tức thì',
         img: 'app_views/v20_circ_step3_auto.png',
         patterns: [
-          { key: 'ch5:1. Visual Framework', how: 'Khung giao diện nhất quán gồm thanh điều hướng trái, thanh tiêu đề trên và vùng thao tác lưu hành.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch4:1. Global Navigation', how: 'Thanh điều hướng dọc bên trái đánh dấu mục "Mượn – Trả" và TopBar cố định.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
           { key: 'ch5:4. Card Stack (Tabs)', how: 'Hai thẻ chuyển đổi giữa "Bàn lưu hành" và "Xử lý trả & Bồi hoàn".', boxes: [{ x: 19.8, y: 12.2, w: 21.5, h: 5.2 }] },
           { key: 'ch4:7. Sequence Map', how: 'Thanh tiến trình 3 bước (✓ Thẻ bạn đọc → ✓ Hình thức → 3 Chọn sách) cho biết vị trí hiện tại.', boxes: [{ x: 19.8, y: 29.2, w: 77.5, h: 5.2 }] },
@@ -4230,7 +4226,6 @@
         img: 'app_views/v21_circ_confirm_modal.png',
         patterns: [
           { key: 'ch4:6. Modal Panel', how: 'Hộp thoại nổi "Xác Nhận Thông Tin Phiếu Mượn" phủ nền mờ ở giữa màn hình, khóa tương tác nền để kiểm tra trước khi lưu.', boxes: [{ x: 28.4, y: 19.2, w: 43.2, h: 64.1 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Hộp thoại xác nhận dùng đồng bộ bảng màu hồng/kem, thẻ bo góc và kiểu chữ của hệ thống XimiLib.', boxes: [{ x: 28.4, y: 19.2, w: 43.2, h: 64.1 }] },
           { key: 'ch6:6. Preview', how: 'Khối xem trước toàn bộ thông tin phiếu mượn (bạn đọc, mã thẻ, hình thức, ngày lập/hạn trả và danh sách sách).', boxes: [{ x: 28.4, y: 26.8, w: 43.2, h: 45.4 }] },
           { key: 'ch8:9. Good Defaults', how: 'Hiển thị sẵn giá trị mặc định hợp lý cho Hình thức mượn (14 ngày) và Ngày lập / Hạn trả.', boxes: [{ x: 50, y: 34, w: 12.5, h: 5.5 }] },
           { key: 'ch5:3. Titled Sections', how: 'Tiêu đề phân mục "Danh sách sách (0 cuốn):" tách biệt phần thông tin độc giả phía trên với bảng sách bên dưới.', boxes: [{ x: 29.5, y: 42.2, w: 41, h: 30 }] },
@@ -4246,7 +4241,7 @@
         img: 'app_views/v22_reports_brushing.png',
         patterns: [
           { key: 'ch4:1. Global Navigation', how: 'Thanh điều hướng dọc bên trái với mục "Thống kê thư viện" được tô sáng và TopBar cố định.', boxes: [{ x: 0, y: 0, w: 17.7, h: 100 }, { x: 17.7, y: 0, w: 82.3, h: 10.8 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Khung giao diện tổng thể gồm sidebar trái cố định và thanh header trên cùng.', boxes: [{ x: 17.7, y: 10.8, w: 82.3, h: 89.2 }] },
+          { key: 'ch5:1. Visual Framework', how: 'Bộ khung cố định toàn màn hình (Sidebar trái + TopBar trên + bảng màu hồng/kem, font Segoe UI và thẻ bo góc) giữ nhất quán xuyên suốt các trang, chỉ thay đổi phần nội dung vùng giữa.', boxes: [{ x: 0.4, y: 0.5, w: 99.2, h: 99 }] },
           { key: 'ch4:8. Breadcrumbs', how: 'Đường dẫn phân cấp "Trang chủ > Thống kê thư viện" ngay phía trên tiêu đề báo cáo.', boxes: [{ x: 19.9, y: 15, w: 13.5, h: 2.3 }] },
           { key: 'ch5:2. Center Stage', how: 'Vùng làm việc chính bên phải sidebar hiển thị toàn bộ thẻ KPI, biểu đồ xu hướng và bảng chi tiết.', boxes: [{ x: 19.8, y: 14.5, w: 78.2, h: 72 }] },
           { key: 'ch7:3. Data Spotlight', how: 'Trên biểu đồ, cột ngày 24/12 đang chọn được làm nổi bật rõ nét trong khi các cột ngày khác làm mờ nhẹ để giữ bối cảnh so sánh.', boxes: [{ x: 52, y: 28, w: 41.8, h: 15 }] },
@@ -4268,7 +4263,6 @@
         img: 'app_views/v23_user_profile_modal.png',
         patterns: [
           { key: 'ch4:6. Modal Panel', how: 'Hộp thoại nổi "Thông Tin Tài Khoản" nằm trên lớp phủ tối ở giữa màn hình, khóa thao tác bên ngoài.', boxes: [{ x: 32.3, y: 16.5, w: 35.4, h: 70.3 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Hộp thoại sử dụng thống nhất bảng màu hồng/kem, thẻ bo góc và kiểu chữ chuẩn XimiLib.', boxes: [{ x: 32.3, y: 16.5, w: 35.4, h: 70.3 }] },
           { key: 'ch5:3. Titled Sections', how: 'Tiêu đề "Đổi Mật Khẩu Tài Khoản" tách biệt phần thông tin định danh ở trên với biểu mẫu mật khẩu ở dưới.', boxes: [{ x: 33.5, y: 39.8, w: 33, h: 31.8 }] },
           { key: 'ch5:7. Right/Left Alignment', how: 'Biểu mẫu căn lề phải cho các nhãn ("Mật khẩu hiện tại:", "Mật khẩu mới:", ...) và căn thẳng lề trái cho 3 ô nhập liệu.', boxes: [{ x: 37.5, y: 50.8, w: 26.8, h: 15 }] },
           { key: 'ch8:5. Input Prompt', how: 'Văn bản gợi ý mờ bên trong 3 trường nhập ("Mật khẩu đang dùng", "Tối thiểu 8 ký tự", "Nhập lại mật khẩu mới").', boxes: [{ x: 46.2, y: 50.8, w: 18.1, h: 15 }] },
@@ -4284,7 +4278,6 @@
         img: 'app_views/v24_vietqr_modal.png',
         patterns: [
           { key: 'ch4:6. Modal Panel', how: 'Hộp thoại nổi "Thanh Toán Phí Phạt Qua VietQR" đặt trên nền mờ tối ở giữa màn hình, khóa tương tác bên ngoài.', boxes: [{ x: 30.6, y: 7.7, w: 38.8, h: 86.2 }] },
-          { key: 'ch5:1. Visual Framework', how: 'Hộp thoại thanh toán dùng đồng bộ bảng màu hồng/kem, thẻ bo góc và kiểu chữ chuẩn XimiLib.', boxes: [{ x: 30.6, y: 7.7, w: 38.8, h: 86.2 }] },
           { key: 'ch6:6. Preview', how: 'Hiển thị trước số tiền cần thu (50.000 đ), mã QR MB Bank và đầy đủ thông tin chuyển khoản đối soát trước khi xác nhận.', boxes: [{ x: 32.5, y: 17.5, w: 35, h: 65.5 }] },
           { key: 'ch6:7. Progress Indicator', how: 'Dòng trạng thái "Chế độ quầy: Thủ thư đối soát và xác nhận thu tiền." báo hiệu bước chờ đối soát giao dịch tại quầy.', boxes: [{ x: 39.8, y: 83.4, w: 20.4, h: 2.1 }] },
           { key: 'ch6:4. Prominent "Done" Button', how: 'Nút "Ok" có viền hồng đậm nổi bật để xác nhận hoàn tất thu tiền phạt.', boxes: [{ x: 55.5, y: 89.2, w: 5.5, h: 2.8 }] },
