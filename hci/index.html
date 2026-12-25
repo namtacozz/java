@@ -372,7 +372,7 @@
       top: 14px;
       z-index: 40;
       margin: 0 64px 16px 0;
-      padding: 10px 16px 13px;
+      padding: 10px 16px;
       background: var(--card);
       border: 2.5px solid var(--line);
       border-radius: 16px;
@@ -384,68 +384,6 @@
       flex-wrap: wrap;
       gap: 10px;
       transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
-    }
-
-    .chapter-progress {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 4px;
-      background: var(--band);
-    }
-
-    .chapter-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--matcha);
-      transition: width 220ms var(--ease-out);
-    }
-
-    .rail-mastery {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 2px solid var(--line);
-      background: var(--matcha-soft);
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .mastery-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 2px solid var(--line-soft);
-      background: var(--card);
-      color: var(--ink-2);
-      font-family: var(--font-ui);
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1.25;
-      cursor: pointer;
-      transition: background-color 120ms, border-color 120ms, color 120ms;
-    }
-
-    .mastery-btn:hover {
-      background: var(--hover);
-      border-color: var(--line);
-      color: var(--ink);
-    }
-
-    .mastery-btn.on {
-      background: var(--matcha-soft);
-      border-color: var(--line);
-      color: var(--ink);
-    }
-
-    .card.is-mastered {
-      border-color: var(--matcha);
     }
 
     body.quiz-mode .card-title {
@@ -488,75 +426,6 @@
 
     .card.card-pulse {
       animation: cardPulse 1.3s var(--ease-out);
-    }
-
-    /* Flashcard Active-Recall Modal */
-    .fc-dialog {
-      max-width: 680px;
-      max-height: 92vh;
-    }
-
-    .fc-scope {
-      display: inline-flex;
-      border: 2px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--card);
-    }
-
-    .fc-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .fc-prompt-note {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-2);
-    }
-
-    .fc-answer {
-      display: none;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 2.5px solid var(--line);
-      background: var(--threshold);
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .fc-answer.open {
-      display: flex;
-    }
-
-    .fc-answer-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .fc-cite-mini {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 2px solid var(--line-soft);
-      background: var(--card);
-    }
-
-    .fc-cite-mini img {
-      width: 112px;
-      height: 68px;
-      object-fit: contain;
-      border-radius: 8px;
-      border: 1.5px solid var(--line);
-      background: var(--band);
-      flex-shrink: 0;
     }
 
     .chapter-heading h2 {
@@ -1488,10 +1357,24 @@
     }
 
     /* XimiLib Soi App (Full Page View) */
+    body.mode-xray .main-wrap {
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    body.mode-xray .main {
+      max-width: none;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
     .xray-page {
       background: var(--card);
-      border: 2.5px solid var(--line);
-      border-radius: 18px;
+      height: 100%;
+      border: none;
+      border-radius: 0;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -1538,17 +1421,21 @@
     }
 
     .xray-body {
+      flex: 1;
+      min-height: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
-      align-items: start;
+      grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr);
+      align-items: stretch;
     }
 
     .xray-stage {
       background: var(--canvas);
-      padding: 16px;
+      padding: 10px 14px;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
+      min-height: 0;
+      overflow: hidden;
       border-right: 2px solid var(--line);
     }
 
@@ -1556,8 +1443,9 @@
       position: relative;
       display: inline-block;
       max-width: 100%;
+      max-height: 100%;
       border: 2.5px solid var(--line);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: visible;
       background: var(--card);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
@@ -1566,10 +1454,10 @@
     .xray-canvas img {
       display: block;
       max-width: 100%;
-      max-height: calc(100vh - 205px);
+      max-height: calc(100vh - 140px);
       width: auto;
       height: auto;
-      border-radius: 12px;
+      border-radius: 10px;
       user-select: none;
     }
 
@@ -1630,10 +1518,11 @@
       background: var(--card);
       display: flex;
       flex-direction: column;
+      height: 100%;
       min-height: 0;
       overflow-y: auto;
       padding: 14px 16px;
-      gap: 12px;
+      gap: 10px;
     }
 
     .xray-view-meta h3 {
@@ -1682,10 +1571,6 @@
       color: var(--on-accent);
     }
 
-    .xray-pat-btn.is-done {
-      border-color: var(--matcha);
-    }
-
     .xray-detail {
       border: 2px solid var(--line);
       border-radius: 14px;
@@ -1694,7 +1579,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: auto;
+      margin-top: 0;
     }
 
     .xray-detail-head {
@@ -1729,6 +1614,7 @@
     }
 
     @media (max-width: 960px) {
+      body.mode-xray .main-wrap { height: auto; overflow: visible; }
       .xray-body { grid-template-columns: 1fr; overflow-y: auto; }
       .xray-stage { border-right: none; border-bottom: 2px solid var(--line); min-height: 260px; }
       .xray-canvas img { max-height: 44vh; }
@@ -1781,7 +1667,6 @@
       <span>HCI</span>
       <span class="rail-brand-bar" aria-hidden="true"></span>
     </button>
-    <div id="railMasteryBadge" class="rail-mastery" title="Tiến độ đã thuộc">0/62</div>
     <a href="../index.html" class="nav-tile" title="Quay lại Lịch thi" style="text-decoration:none;">
       <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       <span>Lịch thi</span>
@@ -1791,10 +1676,6 @@
     <button id="xrayBtn" class="nav-tile" type="button" title="Soi Pattern trên 16 màn hình XimiLib">
       <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
       <span>Soi App</span>
-    </button>
-    <button id="flashcardBtn" class="nav-tile" type="button" title="Luyện Flashcard (Active Recall)" aria-haspopup="dialog" aria-controls="flashcardModal">
-      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
-      <span>Ôn thi</span>
     </button>
     <button id="settingsBtn" class="nav-tile" type="button" title="Cài đặt hiển thị" aria-haspopup="dialog" aria-controls="settingsModal">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1866,13 +1747,6 @@
               </div>
               <input id="setAppOnly" class="toggle-switch" type="checkbox" />
             </label>
-            <label class="setting-row" for="setUnmasteredOnly">
-              <div class="setting-info">
-                <span class="setting-name">Chỉ hiện pattern chưa thuộc</span>
-                <span class="setting-desc">Tạm ẩn các mẫu bạn đã bấm "✓ Đã thuộc" để tập trung ôn phần còn lại.</span>
-              </div>
-              <input id="setUnmasteredOnly" class="toggle-switch" type="checkbox" />
-            </label>
             <label class="setting-row" for="setShowCitations">
               <div class="setting-info">
                 <span class="setting-name">Hiển thị ảnh trích dẫn XimiLib</span>
@@ -1942,62 +1816,8 @@
         </div>
       </div>
       <div class="settings-footer">
-        <div class="row">
-          <button id="settingsReset" class="btn-sm" type="button">Đặt lại mặc định</button>
-          <button id="resetMasteryBtn" class="btn-sm btn-danger" type="button">Xóa tiến độ thuộc</button>
-        </div>
+        <button id="settingsReset" class="btn-sm" type="button">Đặt lại mặc định</button>
         <button id="settingsDone" class="btn-sm btn-primary" type="button">Xong</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="flashcardModal" class="settings-backdrop" role="dialog" aria-modal="true" aria-labelledby="fcTitle">
-    <div class="settings-dialog fc-dialog">
-      <div class="settings-bar">
-        <span id="fcTitle" class="settings-title">Luyện Flashcard (Active Recall)</span>
-        <div class="row">
-          <div id="fcScope" class="fc-scope" role="group" aria-label="Phạm vi ôn tập">
-            <button class="seg-btn active" type="button" data-scope="unmastered">Chưa thuộc</button>
-            <button class="seg-btn" type="button" data-scope="app">XimiLib</button>
-            <button class="seg-btn" type="button" data-scope="all">Tất cả</button>
-          </div>
-          <span id="fcCounter" class="chapter-pill">1 / 62</span>
-          <button id="fcClose" class="btn-sm" type="button">× Đóng</button>
-        </div>
-      </div>
-      <div class="settings-body">
-        <div class="fc-meta">
-          <div class="row">
-            <span id="fcChapterPill" class="card-group">Ch. 3</span>
-            <span id="fcGroupPill" class="card-group">Nhóm</span>
-          </div>
-          <span class="fc-prompt-note">Nhìn mô hình bên dưới &amp; đoán tên Pattern!</span>
-        </div>
-        <div id="fcDemoStage" class="demo-stage" style="border:2px solid var(--line);border-radius:14px;min-height:150px"></div>
-        <div id="fcCiteMini" class="fc-cite-mini" style="display:none">
-          <img id="fcCiteImg" src="" alt="" />
-          <div>
-            <div style="font-size:11.5px;font-weight:800;color:var(--ink)">Gợi ý từ XimiLib: <span id="fcCiteScreen"></span></div>
-            <div class="muted" id="fcCiteCaption"></div>
-          </div>
-        </div>
-        <div id="fcAnswer" class="fc-answer">
-          <h3 id="fcAnsTitle" class="fc-answer-title"></h3>
-          <p id="fcAnsDesc" class="card-desc" style="margin:0"></p>
-          <div style="border-top:2px dashed var(--line-soft);padding-top:6px;font-size:13px">
-            <strong>Lưu ý phân biệt:</strong> <span id="fcAnsConfusion"></span>
-          </div>
-        </div>
-      </div>
-      <div class="settings-footer">
-        <button id="fcSkip" class="btn-sm" type="button">Bỏ qua →</button>
-        <div id="fcPreFlipBtns" class="row">
-          <button id="fcFlipBtn" class="btn-sm btn-primary" type="button">Xem đáp án (Space)</button>
-        </div>
-        <div id="fcPostFlipBtns" class="row" style="display:none">
-          <button id="fcAgainBtn" class="btn-sm btn-danger" type="button">Chưa nhớ · Ôn lại (1)</button>
-          <button id="fcKnowBtn" class="btn-sm" style="background:var(--matcha-soft)" type="button">Đã thuộc ✓ (2)</button>
-        </div>
       </div>
     </div>
   </div>
@@ -3552,20 +3372,6 @@
       }
     };
 
-    const MASTERED_KEY = 'hci_mastered_v1';
-    function loadMastered() {
-      try {
-        const raw = localStorage.getItem(MASTERED_KEY);
-        return new Set(raw ? JSON.parse(raw) : []);
-      } catch (e) {
-        return new Set();
-      }
-    }
-    let masteredSet = loadMastered();
-    function saveMastered() {
-      try { localStorage.setItem(MASTERED_KEY, JSON.stringify([...masteredSet])); } catch (e) {}
-    }
-
     function patternSlug(key) {
       return key.replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
     }
@@ -3595,22 +3401,6 @@
       });
     }
 
-    function updateMasteryUI() {
-      const badge = document.getElementById('railMasteryBadge');
-      if (badge) badge.textContent = `${masteredSet.size}/${PATTERNS.length}`;
-      CHAPTERS.forEach(ch => {
-        const sec = document.getElementById(`section-${ch.id}`);
-        if (!sec) return;
-        const chAll = PATTERNS.filter(p => p.ch === ch.id);
-        const chDone = chAll.filter(p => masteredSet.has(`${p.ch}:${p.name}`)).length;
-        const chApp = chAll.filter(p => Boolean(XIMILIB_REFS[`${p.ch}:${p.name}`])).length;
-        const pill = sec.querySelector('.chapter-pill');
-        const fill = sec.querySelector('.chapter-progress-fill');
-        if (pill) pill.textContent = `${chDone}/${chAll.length} thuộc · ${chApp} XimiLib`;
-        if (fill) fill.style.width = `${Math.round((chDone / chAll.length) * 100)}%`;
-      });
-    }
-
     function jumpToPattern(targetKey) {
       if (pageMode !== 'patterns') setPageMode('patterns');
       let targetCard = document.getElementById(`card-${patternSlug(targetKey)}`);
@@ -3618,9 +3408,8 @@
         searchQuery = '';
         searchInput.value = '';
         floatingSearch.classList.remove('has-query');
-        if (settings.appOnly || settings.unmasteredOnly) {
+        if (settings.appOnly) {
           settings.appOnly = false;
-          settings.unmasteredOnly = false;
           saveSettings();
           applySettings(true);
         } else {
@@ -3641,7 +3430,6 @@
     let searchQuery = '';
     let quizMode = false;
     let appOnlyMode = false;
-    let unmasteredOnlyMode = false;
 
     function getPreferredTheme() {
       const saved = localStorage.getItem('hci_cozy_theme');
@@ -3660,6 +3448,7 @@
     function setPageMode(mode) {
       pageMode = mode;
       const isXray = mode === 'xray';
+      document.body.classList.toggle('mode-xray', isXray);
       document.getElementById('contentRoot').hidden = isXray;
       document.getElementById('floatingSearch').style.display = isXray ? 'none' : '';
       document.getElementById('xrayPageView').hidden = !isXray;
@@ -3753,7 +3542,6 @@
           const key = `${p.ch}:${p.name}`;
           const ref = XIMILIB_REFS[key];
           if (appOnlyMode && !ref) return false;
-          if (unmasteredOnlyMode && masteredSet.has(key)) return false;
           if (!q) return true;
           const refText = ref ? `${ref.screen} ${ref.note} ${ref.caption}`.toLowerCase() : '';
           return p.name.toLowerCase().includes(q)
@@ -3766,7 +3554,6 @@
         totalShown += list.length;
 
         const chAll = PATTERNS.filter(p => p.ch === ch.id);
-        const chDone = chAll.filter(p => masteredSet.has(`${p.ch}:${p.name}`)).length;
         const chApp = chAll.filter(p => Boolean(XIMILIB_REFS[`${p.ch}:${p.name}`])).length;
 
         const section = document.createElement('section');
@@ -3778,8 +3565,7 @@
         heading.className = 'chapter-heading';
         heading.innerHTML = `
           <h2>${ch.title}</h2>
-          <span class="chapter-pill">${chDone}/${chAll.length} thuộc · ${chApp} XimiLib</span>
-          <div class="chapter-progress"><div class="chapter-progress-fill" style="width:${Math.round((chDone / chAll.length) * 100)}%"></div></div>
+          <span class="chapter-pill">${chApp}/${chAll.length} có trong XimiLib</span>
         `;
         section.appendChild(heading);
 
@@ -3792,25 +3578,21 @@
           const numLabel = titleParts.length ? `#${numPart.padStart(2, '0')}` : '';
           const pKey = `${p.ch}:${p.name}`;
           const ref = XIMILIB_REFS[pKey];
-          const isMastered = masteredSet.has(pKey);
 
           const card = document.createElement('article');
           const isFeatured = idx === 0;
           card.id = `card-${patternSlug(pKey)}`;
-          card.className = `card ${isFeatured ? 'featured' : ''} ${isMastered ? 'is-mastered' : ''}`;
+          card.className = `card ${isFeatured ? 'featured' : ''}`;
 
           const statusPillHtml = ref
             ? `<span class="app-status-pill present">✓ Có trong XimiLib</span>`
             : `<span class="app-status-pill absent">Chưa áp dụng</span>`;
-
-          const masteryBtnHtml = `<button type="button" class="mastery-btn ${isMastered ? 'on' : ''}">${isMastered ? '✓ Đã thuộc' : '○ Thuộc'}</button>`;
 
           const leftHtml = `
             <div class="card-head">
               <div class="card-head-top">
                 <span class="card-group">${p.group}</span>
                 <div class="card-head-meta">
-                  ${masteryBtnHtml}
                   ${statusPillHtml}
                   <span class="card-index">${numLabel}</span>
                 </div>
@@ -3858,20 +3640,6 @@
           }
           const titleEl = card.querySelector('.card-title');
           titleEl.onclick = () => { if (quizMode) titleEl.classList.toggle('revealed'); };
-          const masteryBtn = card.querySelector('.mastery-btn');
-          masteryBtn.onclick = () => {
-            const nowOn = !masteredSet.has(pKey);
-            if (nowOn) masteredSet.add(pKey); else masteredSet.delete(pKey);
-            saveMastered();
-            if (unmasteredOnlyMode && nowOn) {
-              renderContent();
-            } else {
-              card.classList.toggle('is-mastered', nowOn);
-              masteryBtn.classList.toggle('on', nowOn);
-              masteryBtn.textContent = nowOn ? '✓ Đã thuộc' : '○ Thuộc';
-              updateMasteryUI();
-            }
-          };
           card.querySelectorAll('.pattern-xref').forEach(btn => {
             btn.onclick = (e) => {
               e.stopPropagation();
@@ -3885,8 +3653,6 @@
         section.appendChild(grid);
         root.appendChild(section);
       });
-
-      updateMasteryUI();
 
       const appCount = Object.keys(XIMILIB_REFS).length;
       const searchCountPill = document.getElementById('searchCountPill');
@@ -3962,7 +3728,6 @@
     const settingsBtn = document.getElementById('settingsBtn');
     const settingsBtnText = document.getElementById('settingsBtnText');
     const setAppOnly = document.getElementById('setAppOnly');
-    const setUnmasteredOnly = document.getElementById('setUnmasteredOnly');
     const setShowCitations = document.getElementById('setShowCitations');
     const setShowDemos = document.getElementById('setShowDemos');
     const setShowConfusion = document.getElementById('setShowConfusion');
@@ -3971,7 +3736,6 @@
     const SETTINGS_KEY = 'hci_visual_settings';
     const DEFAULT_SETTINGS = {
       appOnly: false,
-      unmasteredOnly: false,
       showCitations: true,
       showDemos: true,
       showConfusion: true,
@@ -4006,7 +3770,6 @@
     function updateSettingsIndicator() {
       let activeChanges = 0;
       if (settings.appOnly) activeChanges++;
-      if (settings.unmasteredOnly) activeChanges++;
       if (!settings.showCitations) activeChanges++;
       if (!settings.showDemos) activeChanges++;
       if (!settings.showConfusion) activeChanges++;
@@ -4030,9 +3793,7 @@
 
     function applySettings(shouldRender = false) {
       const prevAppOnly = appOnlyMode;
-      const prevUnmasteredOnly = unmasteredOnlyMode;
       appOnlyMode = Boolean(settings.appOnly);
-      unmasteredOnlyMode = Boolean(settings.unmasteredOnly);
 
       document.body.classList.toggle('hide-citations', !settings.showCitations);
       document.body.classList.toggle('hide-demos', !settings.showDemos);
@@ -4047,7 +3808,6 @@
       if (settings.fontSize === 'lg') document.body.classList.add('font-lg');
 
       setAppOnly.checked = settings.appOnly;
-      setUnmasteredOnly.checked = settings.unmasteredOnly;
       setShowCitations.checked = settings.showCitations;
       setShowDemos.checked = settings.showDemos;
       setShowConfusion.checked = settings.showConfusion;
@@ -4059,7 +3819,7 @@
 
       updateSettingsIndicator();
 
-      if (shouldRender || prevAppOnly !== appOnlyMode || prevUnmasteredOnly !== unmasteredOnlyMode) {
+      if (shouldRender || prevAppOnly !== appOnlyMode) {
         renderContent();
       }
     }
@@ -4081,121 +3841,10 @@
     settingsModal.onclick = (e) => { if (e.target === settingsModal) closeSettings(); };
 
     setAppOnly.onchange = () => { settings.appOnly = setAppOnly.checked; saveSettings(); applySettings(true); };
-    setUnmasteredOnly.onchange = () => { settings.unmasteredOnly = setUnmasteredOnly.checked; saveSettings(); applySettings(true); };
     setShowCitations.onchange = () => { settings.showCitations = setShowCitations.checked; saveSettings(); applySettings(); };
     setShowDemos.onchange = () => { settings.showDemos = setShowDemos.checked; saveSettings(); applySettings(); };
     setShowConfusion.onchange = () => { settings.showConfusion = setShowConfusion.checked; saveSettings(); applySettings(); };
     setQuizMode.onchange = () => setQuizState(setQuizMode.checked);
-
-    document.getElementById('resetMasteryBtn').onclick = () => {
-      masteredSet.clear();
-      saveMastered();
-      renderContent();
-    };
-
-    // Flashcard Active Recall Modal
-    const fcModal = document.getElementById('flashcardModal');
-    let fcScope = 'unmastered';
-    let fcDeck = [];
-    let fcIdx = 0;
-    let fcFlipped = false;
-
-    function buildFcDeck() {
-      let pool = PATTERNS.filter(p => {
-        const key = `${p.ch}:${p.name}`;
-        if (fcScope === 'unmastered') return !masteredSet.has(key);
-        if (fcScope === 'app') return Boolean(XIMILIB_REFS[key]);
-        return true;
-      });
-      if (!pool.length) pool = [...PATTERNS];
-      fcDeck = [...pool];
-      for (let i = fcDeck.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
-      }
-      fcIdx = 0;
-    }
-
-    function renderFlashcard() {
-      if (!fcDeck.length) buildFcDeck();
-      const p = fcDeck[fcIdx];
-      const key = `${p.ch}:${p.name}`;
-      const ref = XIMILIB_REFS[key];
-      const chObj = CHAPTERS.find(c => c.id === p.ch);
-      const cleanTitle = p.name.replace(/^\d+\.\s*/, '');
-
-      document.getElementById('fcCounter').textContent = `${fcIdx + 1} / ${fcDeck.length}`;
-      document.getElementById('fcChapterPill').textContent = chObj ? chObj.short : p.ch;
-      document.getElementById('fcGroupPill').textContent = p.group;
-
-      const stage = document.getElementById('fcDemoStage');
-      stage.innerHTML = '';
-      p.render(stage);
-
-      const citeBox = document.getElementById('fcCiteMini');
-      if (ref) {
-        citeBox.style.display = 'flex';
-        document.getElementById('fcCiteImg').src = ref.img;
-        document.getElementById('fcCiteScreen').textContent = ref.screen;
-        document.getElementById('fcCiteCaption').textContent = ref.caption;
-      } else {
-        citeBox.style.display = 'none';
-      }
-
-      document.getElementById('fcAnsTitle').textContent = cleanTitle;
-      document.getElementById('fcAnsDesc').textContent = p.desc;
-      document.getElementById('fcAnsConfusion').textContent = p.confusion;
-
-      fcFlipped = false;
-      document.getElementById('fcAnswer').classList.remove('open');
-      document.getElementById('fcPreFlipBtns').style.display = 'flex';
-      document.getElementById('fcPostFlipBtns').style.display = 'none';
-    }
-
-    function flipFlashcard() {
-      fcFlipped = true;
-      document.getElementById('fcAnswer').classList.add('open');
-      document.getElementById('fcPreFlipBtns').style.display = 'none';
-      document.getElementById('fcPostFlipBtns').style.display = 'flex';
-    }
-
-    function gradeFlashcard(known) {
-      const p = fcDeck[fcIdx];
-      const key = `${p.ch}:${p.name}`;
-      if (known) {
-        masteredSet.add(key);
-        saveMastered();
-        renderContent();
-      } else {
-        fcDeck.push(p);
-      }
-      fcIdx = (fcIdx + 1) % fcDeck.length;
-      renderFlashcard();
-    }
-
-    function openFlashcard() {
-      buildFcDeck();
-      renderFlashcard();
-      fcModal.classList.add('open');
-    }
-
-    function closeFlashcard() {
-      fcModal.classList.remove('open');
-    }
-
-    document.getElementById('flashcardBtn').onclick = openFlashcard;
-    document.getElementById('fcClose').onclick = closeFlashcard;
-    fcModal.onclick = (e) => { if (e.target === fcModal) closeFlashcard(); };
-    document.getElementById('fcFlipBtn').onclick = flipFlashcard;
-    document.getElementById('fcSkip').onclick = () => { fcIdx = (fcIdx + 1) % fcDeck.length; renderFlashcard(); };
-    document.getElementById('fcAgainBtn').onclick = () => gradeFlashcard(false);
-    document.getElementById('fcKnowBtn').onclick = () => gradeFlashcard(true);
-    document.querySelectorAll('#fcScope .seg-btn').forEach(b => b.onclick = () => {
-      fcScope = b.dataset.scope;
-      document.querySelectorAll('#fcScope .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.scope === fcScope));
-      buildFcDeck();
-      renderFlashcard();
-    });
 
     document.querySelectorAll('#setLayout .seg-btn').forEach(b => b.onclick = () => {
       settings.layout = b.dataset.val;
@@ -4464,7 +4113,6 @@
       if (!p) return;
       const chObj = CHAPTERS.find(c => c.id === p.ch);
       const cleanTitle = p.name.replace(/^\d+\.\s*/, '');
-      const isMastered = masteredSet.has(item.key);
 
       xrayDetail.innerHTML = `
         <div class="xray-detail-head">
@@ -4475,7 +4123,6 @@
             </div>
             <h4 class="xray-detail-title">${cleanTitle}</h4>
           </div>
-          <button type="button" id="xrayMasteryBtn" class="mastery-btn ${isMastered ? 'on' : ''}">${isMastered ? '✓ Đã thuộc' : '○ Thuộc'}</button>
         </div>
         <div class="xray-detail-how"><strong>Trong màn hình này:</strong> ${item.how}</div>
         <p class="xray-detail-txt"><strong>Lý thuyết:</strong> ${p.desc}</p>
@@ -4484,15 +4131,6 @@
           <button type="button" id="xrayJumpCardBtn" class="btn-sm btn-primary">Xem thẻ &amp; demo gốc →</button>
         </div>
       `;
-
-      document.getElementById('xrayMasteryBtn').onclick = () => {
-        const nowOn = !masteredSet.has(item.key);
-        if (nowOn) masteredSet.add(item.key); else masteredSet.delete(item.key);
-        saveMastered();
-        renderContent();
-        renderXrayPatList();
-        updateXrayHighlight();
-      };
 
       document.getElementById('xrayJumpCardBtn').onclick = () => {
         jumpToPattern(item.key);
@@ -4506,8 +4144,7 @@
         const p = PATTERNS.find(x => `${x.ch}:${x.name}` === item.key);
         const cleanTitle = p ? p.name.replace(/^\d+\.\s*/, '') : item.key;
         const chTag = item.key.split(':')[0].replace('ch', 'C');
-        const isDone = masteredSet.has(item.key);
-        return `<button type="button" class="xray-pat-btn ${idx === activeIdx ? 'active' : ''} ${isDone ? 'is-done' : ''}" data-pidx="${idx}">${isDone ? '✓ ' : ''}${chTag} · ${cleanTitle}</button>`;
+        return `<button type="button" class="xray-pat-btn ${idx === activeIdx ? 'active' : ''}" data-pidx="${idx}">${chTag} · ${cleanTitle}</button>`;
       }).join('');
 
       xrayPatList.querySelectorAll('.xray-pat-btn').forEach(btn => {
@@ -4577,21 +4214,10 @@
     };
 
     document.addEventListener('keydown', (e) => {
-      if (pageMode === 'xray' && !fcModal.classList.contains('open') && !settingsModal.classList.contains('open') && !lightbox.classList.contains('open')) {
+      if (pageMode === 'xray' && !settingsModal.classList.contains('open') && !lightbox.classList.contains('open')) {
         if (e.key === 'Escape') { setPageMode('patterns'); return; }
         if (e.key === 'ArrowLeft') { e.preventDefault(); document.getElementById('xrayPrev').click(); return; }
         if (e.key === 'ArrowRight') { e.preventDefault(); document.getElementById('xrayNext').click(); return; }
-      }
-      if (fcModal.classList.contains('open')) {
-        if (e.key === 'Escape') { closeFlashcard(); return; }
-        if (e.key === ' ' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-          e.preventDefault();
-          if (!fcFlipped) flipFlashcard();
-          return;
-        }
-        if (fcFlipped && (e.key === '1' || e.key === 'ArrowLeft')) { e.preventDefault(); gradeFlashcard(false); return; }
-        if (fcFlipped && (e.key === '2' || e.key === 'ArrowRight')) { e.preventDefault(); gradeFlashcard(true); return; }
-        return;
       }
       if (e.key === 'Escape' && settingsModal.classList.contains('open')) {
         closeSettings();
