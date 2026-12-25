@@ -1482,7 +1482,6 @@
     }
 
     .xray-box.is-active {
-      z-index: 5;
       border: 3px solid var(--coral);
       background: rgba(247, 202, 99, 0.20);
       box-shadow: 0 0 0 3px rgba(52, 41, 35, 0.28);
@@ -4392,13 +4391,14 @@
       });
 
       xrayOverlay.classList.toggle('show-all', xrayShowAll);
-      xrayOverlay.innerHTML = v.patterns.map((item, idx) => {
+      const sortedBoxes = v.patterns.flatMap((item, idx) => {
         const p = PATTERNS.find(x => `${x.ch}:${x.name}` === item.key);
         const cleanTitle = p ? p.name.replace(/^\d+\.\s*/, '') : item.key;
-        return item.boxes.map(b =>
-          `<div class="xray-box" data-pidx="${idx}" data-near-top="${b.y < 8 ? 'true' : 'false'}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"><span class="xray-box-tag">${cleanTitle}</span></div>`
-        ).join('');
-      }).join('');
+        return item.boxes.map(b => ({ idx, cleanTitle, b, area: b.w * b.h }));
+      }).sort((a, b) => b.area - a.area);
+      xrayOverlay.innerHTML = sortedBoxes.map(({ idx, cleanTitle, b }, rank) =>
+        `<div class="xray-box" data-pidx="${idx}" data-near-top="${b.y < 8 ? 'true' : 'false'}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;z-index:${10 + rank}"><span class="xray-box-tag">${cleanTitle}</span></div>`
+      ).join('');
 
       xrayOverlay.querySelectorAll('.xray-box').forEach(box => {
         const idx = Number(box.dataset.pidx);
