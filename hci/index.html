@@ -153,21 +153,21 @@
       outline-offset: 2px;
     }
 
-    /* Left Navigation Rail (96px) */
+    /* Left Navigation Rail (84px, zero-scrollbar compact stack) */
     .rail {
-      width: 96px;
+      width: 84px;
       background: var(--rail);
       border-right: 2.5px solid var(--line);
-      padding: 16px 8px;
+      padding: 8px 6px;
       position: sticky;
       top: 0;
       height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 3px;
       flex-shrink: 0;
-      overflow-y: auto;
+      overflow: hidden;
       transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
     }
 
@@ -175,15 +175,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 3px;
       width: 100%;
     }
 
     .nav-tile {
-      width: 68px;
-      min-height: 64px;
-      padding: 8px 4px;
-      border-radius: 14px;
+      width: 62px;
+      min-height: 40px;
+      padding: 4px 2px;
+      border-radius: 11px;
       border: 2px solid transparent;
       background: transparent;
       color: var(--ink);
@@ -192,11 +192,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 2px;
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.15;
       transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), transform 120ms var(--ease-out);
     }
 
@@ -209,13 +209,13 @@
 
     .nav-tile.active {
       background: var(--honey);
-      border: 3px solid var(--line-active);
+      border: 2.5px solid var(--line-active);
       color: var(--on-accent);
     }
 
     .nav-tile svg {
-      width: 22px;
-      height: 22px;
+      width: 17px;
+      height: 17px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2.2;
@@ -1316,9 +1316,10 @@
 
     /* Rail HCI Brand Logo */
     .rail-brand {
-      width: 68px;
-      min-height: 52px;
-      border-radius: 14px;
+      width: 62px;
+      min-height: 34px;
+      padding: 4px 2px;
+      border-radius: 11px;
       border: 2.5px solid var(--line);
       background: var(--card);
       color: var(--ink);
@@ -1328,12 +1329,12 @@
       justify-content: center;
       gap: 2px;
       font-family: var(--font-ui);
-      font-size: 18px;
+      font-size: 14px;
       font-weight: 800;
       letter-spacing: 0.06em;
       line-height: 1;
       cursor: pointer;
-      box-shadow: 0 3px 0 var(--line-soft);
+      box-shadow: 0 2px 0 var(--line-soft);
       transition: transform 120ms var(--ease-out), background-color 120ms var(--ease-out);
       flex-shrink: 0;
     }
@@ -1486,31 +1487,38 @@
       background: var(--coral-soft);
     }
 
-    /* XimiLib Soi App (Screen Inspector) Modal */
-    .xray-dialog {
-      max-width: 1340px;
-      height: 92vh;
-      max-height: 92vh;
+    /* XimiLib Soi App (Full Page View) */
+    .xray-page {
+      background: var(--card);
+      border: 2.5px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .xray-page[hidden] {
+      display: none;
     }
 
     .xray-view-tabs {
       display: flex;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
       padding: 8px 16px;
       background: var(--input);
       border-bottom: 2px solid var(--line);
-      overflow-x: auto;
       flex-shrink: 0;
     }
 
     .xray-view-tab {
-      padding: 5px 11px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 2px solid var(--line-soft);
       background: var(--card);
       color: var(--ink-2);
       font-family: var(--font-ui);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -1530,19 +1538,16 @@
     }
 
     .xray-body {
-      flex: 1;
-      min-height: 0;
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      overflow: hidden;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+      align-items: start;
     }
 
     .xray-stage {
       background: var(--canvas);
       padding: 16px;
-      overflow: auto;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       border-right: 2px solid var(--line);
     }
@@ -1553,7 +1558,7 @@
       max-width: 100%;
       border: 2.5px solid var(--line);
       border-radius: 14px;
-      overflow: hidden;
+      overflow: visible;
       background: var(--card);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
     }
@@ -1561,9 +1566,10 @@
     .xray-canvas img {
       display: block;
       max-width: 100%;
-      max-height: calc(92vh - 165px);
+      max-height: calc(100vh - 205px);
       width: auto;
       height: auto;
+      border-radius: 12px;
       user-select: none;
     }
 
@@ -1782,7 +1788,7 @@
     </a>
     <div id="chapterNav" class="rail-nav"></div>
     <div class="rail-spacer"></div>
-    <button id="xrayBtn" class="nav-tile" type="button" title="Soi Pattern trên 16 màn hình XimiLib" aria-haspopup="dialog" aria-controls="xrayModal">
+    <button id="xrayBtn" class="nav-tile" type="button" title="Soi Pattern trên 16 màn hình XimiLib">
       <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
       <span>Soi App</span>
     </button>
@@ -1808,6 +1814,35 @@
   <div class="main-wrap">
     <main class="main">
       <div id="contentRoot"></div>
+      <section id="xrayPageView" class="xray-page" hidden aria-label="Soi App XimiLib — Học Pattern trực tiếp trên 16 màn hình">
+        <div class="settings-bar">
+          <span class="settings-title">Soi App XimiLib — Học Pattern trực tiếp trên 16 màn hình</span>
+          <div class="row" style="flex-wrap:wrap">
+            <button id="xrayShowAll" class="btn-sm" type="button">Hiện tất cả khung</button>
+            <button id="xrayPrev" class="btn-sm" type="button">← Trước</button>
+            <span id="xrayViewCounter" class="chapter-pill">1 / 16</span>
+            <button id="xrayNext" class="btn-sm" type="button">Sau →</button>
+            <button id="xrayBackBtn" class="btn-sm btn-primary" type="button">← Về 62 Patterns</button>
+          </div>
+        </div>
+        <div id="xrayViewTabs" class="xray-view-tabs" role="tablist" aria-label="Danh sách màn hình XimiLib"></div>
+        <div class="xray-body">
+          <div class="xray-stage">
+            <div class="xray-canvas">
+              <img id="xrayImg" src="" alt="" />
+              <div id="xrayOverlay" class="xray-overlay"></div>
+            </div>
+          </div>
+          <aside class="xray-sidebar">
+            <div class="xray-view-meta">
+              <h3 id="xrayViewTitle"></h3>
+              <p id="xrayViewSub"></p>
+            </div>
+            <div id="xrayPatList" class="xray-pat-list"></div>
+            <div id="xrayDetail" class="xray-detail"></div>
+          </aside>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -1963,38 +1998,6 @@
           <button id="fcAgainBtn" class="btn-sm btn-danger" type="button">Chưa nhớ · Ôn lại (1)</button>
           <button id="fcKnowBtn" class="btn-sm" style="background:var(--matcha-soft)" type="button">Đã thuộc ✓ (2)</button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="xrayModal" class="settings-backdrop" role="dialog" aria-modal="true" aria-labelledby="xrayModalTitle">
-    <div class="settings-dialog xray-dialog">
-      <div class="settings-bar">
-        <span id="xrayModalTitle" class="settings-title">Soi App XimiLib — Học Pattern trực tiếp trên 16 màn hình</span>
-        <div class="row">
-          <button id="xrayShowAll" class="btn-sm" type="button">Hiện tất cả khung</button>
-          <button id="xrayPrev" class="btn-sm" type="button">← Trước</button>
-          <span id="xrayViewCounter" class="chapter-pill">1 / 16</span>
-          <button id="xrayNext" class="btn-sm" type="button">Sau →</button>
-          <button id="xrayClose" class="btn-sm" type="button">× Đóng</button>
-        </div>
-      </div>
-      <div id="xrayViewTabs" class="xray-view-tabs" role="tablist" aria-label="Danh sách màn hình XimiLib"></div>
-      <div class="xray-body">
-        <div class="xray-stage">
-          <div class="xray-canvas">
-            <img id="xrayImg" src="" alt="" />
-            <div id="xrayOverlay" class="xray-overlay"></div>
-          </div>
-        </div>
-        <aside class="xray-sidebar">
-          <div class="xray-view-meta">
-            <h3 id="xrayViewTitle"></h3>
-            <p id="xrayViewSub"></p>
-          </div>
-          <div id="xrayPatList" class="xray-pat-list"></div>
-          <div id="xrayDetail" class="xray-detail"></div>
-        </aside>
       </div>
     </div>
   </div>
@@ -3609,6 +3612,7 @@
     }
 
     function jumpToPattern(targetKey) {
+      if (pageMode !== 'patterns') setPageMode('patterns');
       let targetCard = document.getElementById(`card-${patternSlug(targetKey)}`);
       if (!targetCard) {
         searchQuery = '';
@@ -3651,23 +3655,42 @@
       syncSegmented('setTheme', theme);
     }
 
+    let pageMode = 'patterns';
+
+    function setPageMode(mode) {
+      pageMode = mode;
+      const isXray = mode === 'xray';
+      document.getElementById('contentRoot').hidden = isXray;
+      document.getElementById('floatingSearch').style.display = isXray ? 'none' : '';
+      document.getElementById('xrayPageView').hidden = !isXray;
+      document.getElementById('xrayBtn').classList.toggle('active', isXray);
+      if (isXray) {
+        document.querySelectorAll('#chapterNav .nav-tile').forEach(b => b.classList.remove('active'));
+        renderXrayView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setActiveNavChapter(activeChapter);
+      }
+    }
+
     function setActiveNavChapter(chId) {
       activeChapter = chId;
       document.querySelectorAll('#chapterNav .nav-tile').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.ch === chId);
+        btn.classList.toggle('active', pageMode === 'patterns' && btn.dataset.ch === chId);
       });
     }
 
     function renderNav() {
       const nav = document.getElementById('chapterNav');
       const chBtns = CHAPTERS.map(c => `
-        <button class="nav-tile ${activeChapter === c.id ? 'active' : ''}" data-ch="${c.id}" title="${c.title}">
+        <button class="nav-tile ${pageMode === 'patterns' && activeChapter === c.id ? 'active' : ''}" data-ch="${c.id}" title="${c.title}">
           <svg viewBox="0 0 24 24">${ICONS[c.id]}</svg>
           <span>${c.short}</span>
         </button>`).join('');
       nav.innerHTML = chBtns;
       nav.querySelectorAll('.nav-tile').forEach(b => b.onclick = () => {
         const chId = b.dataset.ch;
+        if (pageMode !== 'patterns') setPageMode('patterns');
         setActiveNavChapter(chId);
         const target = document.getElementById(`section-${chId}`);
         if (target) {
@@ -3678,7 +3701,7 @@
     }
 
     function updateScrollSpy() {
-      if (Date.now() < scrollSpyLockUntil) return;
+      if (pageMode !== 'patterns' || Date.now() < scrollSpyLockUntil) return;
       const sections = [...document.querySelectorAll('.chapter-section')];
       if (!sections.length) return;
 
@@ -3712,6 +3735,7 @@
     }, { passive: true });
 
     document.getElementById('railBrandBtn').onclick = () => {
+      if (pageMode !== 'patterns') setPageMode('patterns');
       setActiveNavChapter('ch3');
       scrollSpyLockUntil = Date.now() + 650;
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4202,12 +4226,12 @@
         sub: 'Cửa sổ khởi động công khai • Cho phép Đăng nhập / Đăng ký / Khách',
         img: 'app_views/v01_login.png',
         patterns: [
-          { key: 'ch5:1. Visual Framework', how: 'Dùng chung bảng màu hồng/kem, font Segoe UI, SectionCard bo góc và logo XimiLib đồng bộ với toàn bộ ứng dụng.', boxes: [{ x: 3, y: 4, w: 94, h: 92 }] },
-          { key: 'ch8:1. Forgiving Format', how: 'Ô tài khoản chấp nhận linh hoạt cả Tên đăng nhập, Email hoặc Số điện thoại trong một trường duy nhất.', boxes: [{ x: 52, y: 31, w: 41, h: 12 }] },
-          { key: 'ch8:5. Input Prompt', how: 'Chữ gợi ý mờ ("Nhập tên đăng nhập...", "Nhập mật khẩu") nằm bên trong ô nhập và biến mất khi gõ.', boxes: [{ x: 52, y: 35, w: 41, h: 8 }, { x: 52, y: 48, w: 41, h: 8 }] },
-          { key: 'ch8:9. Good Defaults', how: 'Checkbox "Ghi nhớ đăng nhập" được chọn sẵn và tự động điền lại tài khoản đăng nhập lần trước.', boxes: [{ x: 52, y: 58, w: 20, h: 5 }] },
-          { key: 'ch6:4. Prominent "Done" Button', how: 'Nút "ĐĂNG NHẬP" dùng màu chủ đạo đậm, kích thước lớn nổi bật ở cuối form.', boxes: [{ x: 52, y: 65, w: 41, h: 8 }] },
-          { key: 'ch4:10. Escape Hatch', how: 'Nút "Đăng nhập với tư cách Khách" cho phép thoát khỏi cổng xác thực để vào thẳng Kho Sách xem trước.', boxes: [{ x: 52, y: 80, w: 41, h: 7 }] }
+          { key: 'ch5:1. Visual Framework', how: 'Dùng chung bảng màu hồng/kem, font Segoe UI, SectionCard bo góc và logo XimiLib đồng bộ với toàn bộ ứng dụng.', boxes: [{ x: 4, y: 4.5, w: 92, h: 91 }] },
+          { key: 'ch8:1. Forgiving Format', how: 'Ô tài khoản chấp nhận linh hoạt cả Tên đăng nhập, Email hoặc Số điện thoại trong một trường duy nhất.', boxes: [{ x: 52.5, y: 31, w: 41, h: 7.5 }] },
+          { key: 'ch8:5. Input Prompt', how: 'Chữ gợi ý mờ ("Nhập tên đăng nhập...", "Nhập mật khẩu") nằm bên trong ô nhập và biến mất khi gõ.', boxes: [{ x: 52.5, y: 31, w: 41, h: 7.5 }, { x: 52.5, y: 46.5, w: 41, h: 7.5 }] },
+          { key: 'ch8:9. Good Defaults', how: 'Checkbox "Ghi nhớ đăng nhập" được chọn sẵn và tự động điền lại tài khoản đăng nhập lần trước.', boxes: [{ x: 52.5, y: 56, w: 18, h: 4.2 }] },
+          { key: 'ch6:4. Prominent "Done" Button', how: 'Nút "ĐĂNG NHẬP" dùng màu chủ đạo đậm, kích thước lớn nổi bật ở cuối form.', boxes: [{ x: 52.5, y: 63.5, w: 41, h: 7.5 }] },
+          { key: 'ch4:10. Escape Hatch', how: 'Nút "Đăng nhập với tư cách Khách" cho phép thoát khỏi cổng xác thực để vào thẳng Kho Sách xem trước.', boxes: [{ x: 58, y: 83, w: 30, h: 5.5 }] }
         ]
       },
       {
@@ -4215,13 +4239,13 @@
         sub: 'Tạo tài khoản Độc giả mới • Kiểm tra hợp lệ tức thì',
         img: 'app_views/v02_register.png',
         patterns: [
-          { key: 'ch5:3. Titled Sections', how: 'Chia form dài thành 3 phân mục đánh số (1. Thông tin cá nhân, 2. Thông tin liên hệ, 3. Tài khoản & Bảo mật) kèm đường kẻ.', boxes: [{ x: 8, y: 15, w: 84, h: 18 }, { x: 8, y: 34, w: 84, h: 20 }, { x: 8, y: 55, w: 84, h: 25 }] },
-          { key: 'ch8:1. Forgiving Format', how: 'Trường SĐT và CCCD tự chuẩn hóa, loại bỏ dấu cách, dấu chấm hoặc gạch ngang khi kiểm tra.', boxes: [{ x: 49, y: 24, w: 42, h: 9 }, { x: 49, y: 38, w: 42, h: 9 }] },
-          { key: 'ch8:7. Dropdown Chooser', how: 'Ô Ngày sinh gắn DatePicker mở bảng lịch trực quan để chọn ngày sinh.', boxes: [{ x: 9, y: 24, w: 39, h: 9 }] },
-          { key: 'ch8:4. Input Hints', how: 'PasswordPolicyChecklist hiển thị 4 điều kiện mật khẩu bên ngoài ô nhập và cập nhật dấu tích theo từng ký tự gõ.', boxes: [{ x: 9, y: 74, w: 82, h: 6 }] },
-          { key: 'ch8:10. Same-Page Error Messages', how: 'Đánh dấu viền đỏ ngay tại ô Email sai định dạng và hiện câu báo lỗi ngay dưới form, giữ nguyên các ô đã nhập đúng.', boxes: [{ x: 9, y: 38, w: 39, h: 9 }, { x: 9, y: 81, w: 82, h: 4 }] },
-          { key: 'ch6:4. Prominent "Done" Button', how: 'Nút "TẠO TÀI KHOẢN" màu hồng chủ đạo nổi bật ở cuối biểu mẫu.', boxes: [{ x: 9, y: 85, w: 82, h: 7 }] },
-          { key: 'ch4:10. Escape Hatch', how: 'Liên kết "Đăng nhập ngay" ở đáy form giúp quay về màn hình Đăng nhập bất kỳ lúc nào.', boxes: [{ x: 35, y: 92, w: 30, h: 4 }] }
+          { key: 'ch5:3. Titled Sections', how: 'Chia form dài thành 3 phân mục đánh số (1. Thông tin cá nhân, 2. Thông tin liên hệ, 3. Tài khoản & Bảo mật) kèm đường kẻ.', boxes: [{ x: 8.5, y: 16.5, w: 83, h: 19 }, { x: 8.5, y: 36, w: 83, h: 19 }, { x: 8.5, y: 55.5, w: 83, h: 25 }] },
+          { key: 'ch8:1. Forgiving Format', how: 'Trường SĐT và CCCD tự chuẩn hóa, loại bỏ dấu cách, dấu chấm hoặc gạch ngang khi kiểm tra.', boxes: [{ x: 50, y: 27, w: 41, h: 8 }, { x: 50, y: 39.5, w: 41, h: 8 }] },
+          { key: 'ch8:7. Dropdown Chooser', how: 'Ô Ngày sinh gắn DatePicker mở bảng lịch trực quan để chọn ngày sinh.', boxes: [{ x: 9, y: 27, w: 39, h: 8 }] },
+          { key: 'ch8:4. Input Hints', how: 'PasswordPolicyChecklist hiển thị 4 điều kiện mật khẩu bên ngoài ô nhập và cập nhật dấu tích theo từng ký tự gõ.', boxes: [{ x: 9, y: 74, w: 82, h: 6.5 }] },
+          { key: 'ch8:10. Same-Page Error Messages', how: 'Đánh dấu viền đỏ ngay tại ô Email sai định dạng và hiện câu báo lỗi ngay dưới form, giữ nguyên các ô đã nhập đúng.', boxes: [{ x: 9, y: 39.5, w: 39, h: 8 }, { x: 18, y: 80.8, w: 64, h: 3.2 }] },
+          { key: 'ch6:4. Prominent "Done" Button', how: 'Nút "TẠO TÀI KHOẢN" màu hồng chủ đạo nổi bật ở cuối biểu mẫu.', boxes: [{ x: 18.5, y: 84, w: 62.5, h: 6 }] },
+          { key: 'ch4:10. Escape Hatch', how: 'Liên kết "Đăng nhập ngay" ở đáy form giúp quay về màn hình Đăng nhập bất kỳ lúc nào.', boxes: [{ x: 46, y: 90.5, w: 20, h: 3.5 }] }
         ]
       },
       {
@@ -4408,7 +4432,6 @@
       }
     ];
 
-    const xrayModal = document.getElementById('xrayModal');
     const xrayImg = document.getElementById('xrayImg');
     const xrayOverlay = document.getElementById('xrayOverlay');
     const xrayPatList = document.getElementById('xrayPatList');
@@ -4472,7 +4495,6 @@
       };
 
       document.getElementById('xrayJumpCardBtn').onclick = () => {
-        closeXray();
         jumpToPattern(item.key);
       };
     }
@@ -4513,15 +4535,13 @@
       xrayViewTabs.querySelectorAll('.xray-view-tab').forEach(t => {
         t.onclick = () => { xrayViewIdx = Number(t.dataset.vidx); renderXrayView(); };
       });
-      const activeTab = xrayViewTabs.querySelector('.xray-view-tab.active');
-      if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
 
       xrayOverlay.classList.toggle('show-all', xrayShowAll);
       xrayOverlay.innerHTML = v.patterns.map((item, idx) => {
         const p = PATTERNS.find(x => `${x.ch}:${x.name}` === item.key);
         const cleanTitle = p ? p.name.replace(/^\d+\.\s*/, '') : item.key;
         return item.boxes.map(b =>
-          `<div class="xray-box" data-pidx="${idx}" data-near-top="${b.y < 10 ? 'true' : 'false'}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"><span class="xray-box-tag">${cleanTitle}</span></div>`
+          `<div class="xray-box" data-pidx="${idx}" data-near-top="${b.y < 8 ? 'true' : 'false'}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%"><span class="xray-box-tag">${cleanTitle}</span></div>`
         ).join('');
       }).join('');
 
@@ -4536,18 +4556,10 @@
       updateXrayHighlight();
     }
 
-    function openXray() {
-      renderXrayView();
-      xrayModal.classList.add('open');
-    }
-
-    function closeXray() {
-      xrayModal.classList.remove('open');
-    }
-
-    document.getElementById('xrayBtn').onclick = openXray;
-    document.getElementById('xrayClose').onclick = closeXray;
-    xrayModal.onclick = (e) => { if (e.target === xrayModal) closeXray(); };
+    document.getElementById('xrayBtn').onclick = () => {
+      setPageMode(pageMode === 'xray' ? 'patterns' : 'xray');
+    };
+    document.getElementById('xrayBackBtn').onclick = () => setPageMode('patterns');
     document.getElementById('xrayPrev').onclick = () => {
       xrayViewIdx = (xrayViewIdx - 1 + XIMILIB_VIEWS.length) % XIMILIB_VIEWS.length;
       renderXrayView();
@@ -4565,11 +4577,10 @@
     };
 
     document.addEventListener('keydown', (e) => {
-      if (xrayModal.classList.contains('open')) {
-        if (e.key === 'Escape') { closeXray(); return; }
+      if (pageMode === 'xray' && !fcModal.classList.contains('open') && !settingsModal.classList.contains('open') && !lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') { setPageMode('patterns'); return; }
         if (e.key === 'ArrowLeft') { e.preventDefault(); document.getElementById('xrayPrev').click(); return; }
         if (e.key === 'ArrowRight') { e.preventDefault(); document.getElementById('xrayNext').click(); return; }
-        return;
       }
       if (fcModal.classList.contains('open')) {
         if (e.key === 'Escape') { closeFlashcard(); return; }
